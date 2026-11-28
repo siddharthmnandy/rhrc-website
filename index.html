@@ -190,6 +190,19 @@ footer svg.logo-f{width:180px;color:#fff;margin-bottom:14px}
 footer h3{font:700 14px Montserrat,sans-serif;margin:0 0 10px}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .legal{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 22px;border-top:1px solid rgb(255 255 255/.14);padding-top:20px;font-size:13px;color:#9fb6d8}
+/* headline block wipe (line by line) */
+.ln{position:relative;display:inline-block}
+.ln::after{content:"";position:absolute;inset:-.04em -.06em;background:var(--ind);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.navy .ln::after,.hero .ln::after{background:#fff}
+.wiping .ln{color:transparent}
+.wiping .ln.go{animation:txt .9s var(--ease) forwards;animation-delay:var(--d)}
+.wiping .ln.go::after{animation:bar .9s var(--ease) forwards;animation-delay:var(--d)}
+@keyframes bar{0%{transform:scaleX(0);transform-origin:left}46%{transform:scaleX(1);transform-origin:left}54%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+@keyframes txt{0%,49%{color:transparent}50%,100%{color:inherit}}
+/* photos come into focus */
+.focus img{filter:blur(18px) saturate(.6);transform:scale(1.1);transition:filter 1.4s var(--ease),transform 1.6s var(--ease)}
+.focus.in img{filter:none;transform:none}
+@media(hover:hover){.focus.in.duo img{filter:contrast(1.08) brightness(.94)}.focus.in.duo:hover img{filter:none;transform:scale(1.035)}}
 /* page switching: a navy panel sweeps across */
 section.page{display:none}section.page.on{display:block}
 .wipe{position:fixed;inset:0;z-index:50;background:var(--navy);pointer-events:none;clip-path:inset(0 100% 0 0)}
@@ -310,7 +323,7 @@ section.page{display:none}section.page.on{display:block}
 <section class="page" id="p-research">
  <div class="phead navy topo"><div class="wrap">
   <div><h1>From a question to a finished project</h1><p class="lead">Every member follows the same path, from learning the fundamentals to presenting original work.</p></div>
-  <figure class="duo"><img decoding="async" src="img/speaker-findings.webp" alt="An RHRC executive presenting a slide about sharing research findings" style="object-position:50% 30%"></figure>
+  <figure class="duo"><img decoding="async" src="img/research-slide.webp" alt="An RHRC executive presenting the research and mentorship timeline" style="object-position:50% 35%"></figure>
  </div></div>
  <div class="band"><div class="wrap">
   <div class="track">
@@ -323,7 +336,7 @@ section.page{display:none}section.page.on{display:block}
  </div></div>
  <div class="band" style="padding-top:0"><div class="wrap cols">
   <div><h3>Our ethics commitment</h3><p>RHRC is developing written ethics policies with our mentors so every project respects participants, data and academic integrity.</p></div>
-  <div><figure class="duo" style="aspect-ratio:16/10;border-radius:14px;margin:0 0 18px"><img decoding="async" src="img/guest-speaker.webp" alt="A guest speaker at an RHRC meeting" loading="lazy" style="object-position:50% 30%"></figure><h3>Are you a researcher?</h3><p>We're looking for professors, graduate students and organizations willing to mentor a student or speak at a meeting.</p><a class="btn" href="#contact">Get in touch</a></div>
+  <div><figure class="duo" style="aspect-ratio:16/10;border-radius:14px;margin:0 0 18px"><img decoding="async" src="img/member-smile.webp" alt="An RHRC member at Cohort 1 Launch Day" loading="lazy" style="object-position:25% 30%"></figure><h3>Are you a researcher?</h3><p>We're looking for professors, graduate students and organizations willing to mentor a student or speak at a meeting.</p><a class="btn" href="#contact">Get in touch</a></div>
  </div></div>
 </section>
 
@@ -400,7 +413,7 @@ section.page{display:none}section.page.on{display:block}
     <dt>Instagram</dt><dd><a href="https://www.instagram.com/rhrc.yqr/" target="_blank" rel="noopener">@rhrc.yqr</a></dd>
     <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/company/regina-highschool-research-club-rhrc/" target="_blank" rel="noopener">Regina Highschool Research Club</a></dd>
     <dt>Meetings</dt><dd>Weekly, 5:30 to 7:30 pm, at the Research and Innovation Centre, University of Regina</dd>
-    <dt>Schools</dt><dd>Founded at Campbell Collegiate in Regina Public Schools, with staff advisor Paul Gullacher. Students from any Regina school can join, and we'd love help starting a chapter at yours.</dd>
+    <dt>Schools</dt><dd>Founded at Campbell Collegiate in Regina Public Schools, with staff advisor Paul G. Students from any Regina school can join, and we'd love help starting a chapter at yours.</dd>
    </dl>
    <a class="btn" style="margin-top:30px" href="mailto:rhrc.yqr@gmail.com?subject=I%20want%20to%20join%20RHRC">Email us to join</a>
   </div>
@@ -439,13 +452,13 @@ document.getElementById('gal').innerHTML=gal.map(([f,c,a])=>`<figure class="duo 
 
 const team=[
  ['Founders',[['Kavya G.','Founder'],['Charles P.','Founder'],['Eason W.','Founder']]],
- ['President',[['Sidd','President']]],
+ ['President',[['Siddharth N.','President']]],
  ['Event Directors',[['Samawya S.',''],['Kavya K.','']]],
  ['Secretaries',[['Khairi S.',''],['Rama A.','']]],
  ['Outreach Directors',[['Misbah S.',''],['Ammar S.',''],['Reem S.',''],['Adi G.','']]],
  ['Treasurers',[['Aya N.',''],['Saeed A.','']]],
  ['Marketing Directors',[['Charles S.',''],['Priyansh G.','']]],
- ['Staff Advisor',[['Paul Gullacher','Campbell Collegiate']]]
+ ['Staff Advisor',[['Paul G.','Campbell Collegiate']]]
 ];
 document.getElementById('teamList').innerHTML=team.map(([g,ps])=>`<div class="r"><h3>${esc(g)}</h3><ul>${ps.map(([n,r])=>`<li>${esc(n)}${r&&r!=='Founder'&&r!=='President'?`<small>${esc(r)}</small>`:''}</li>`).join('')}</ul></div>`).join('');
 
@@ -484,6 +497,18 @@ const onScroll=()=>{const y=scrollY;hdr.classList.toggle('scrolled',y>10);const 
  const bg=document.querySelector('.page.on .hero .bgp');if(bg&&y<900)bg.style.translate=`0 ${y*.22}px`};
 addEventListener('scroll',onScroll,{passive:true});
 
+// motion
+const wipeText=el=>{if(el.dataset.w)return;el.dataset.w=1;const orig=el.innerHTML;const words=el.textContent.trim().split(/\s+/);
+ el.textContent='';const spans=words.map((w,i)=>{const sp=document.createElement('span');sp.textContent=w;el.append(sp);if(i<words.length-1)el.append(' ');return sp});
+ const lines=[];let top=null;for(const sp of spans){if(sp.offsetTop!==top){lines.push([]);top=sp.offsetTop}lines[lines.length-1].push(sp.textContent)}
+ el.textContent='';lines.forEach((l,i)=>{const ln=document.createElement('span');ln.className='ln';ln.textContent=l.join(' ');ln.style.setProperty('--d',(i*0.12)+'s');el.append(ln);if(i<lines.length-1)el.append(' ')});
+ el.classList.add('wiping');requestAnimationFrame(()=>el.querySelectorAll('.ln').forEach(l=>l.classList.add('go')));
+ setTimeout(()=>{el.innerHTML=orig;el.classList.remove('wiping')},900+lines.length*120+200)};
+let mio=null;
+const motion=()=>{if(reduce||!('IntersectionObserver' in window))return;if(mio)mio.disconnect();
+ mio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const t=e.target;mio.unobserve(t);if(t.matches('h1,h2'))wipeText(t);else t.classList.add('in')}},{rootMargin:'0px 0px -12% 0px',threshold:.15});
+ document.querySelectorAll('section.page.on h1,section.page.on h2,footer h2').forEach(h=>{delete h.dataset.w;mio.observe(h)});
+ document.querySelectorAll('section.page.on .duo:not(.fan .duo),section.page.on .tl .ph').forEach(f=>{f.classList.add('focus');f.classList.remove('in');mio.observe(f)})};
 const pages=['home','research','grants','team','newsletter','calendar','contact'];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const meta={home:['RHRC | Regina High School Research Club','The Regina High School Research Club (RHRC) is a student-led organization connecting Regina high school students with university researchers.'],
@@ -499,7 +524,7 @@ const show=(h,anchor)=>{document.title=meta[h][0];md.setAttribute('content',meta
  for(const p of pages)document.getElementById('p-'+p).classList.toggle('on',p===h);
  for(const a of document.querySelectorAll('.links a,.menu ul a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h);
  if(anchor)setTimeout(()=>anchor.scrollIntoView({behavior:'auto'}),20);else window.scrollTo(0,0);
- cur=h;onScroll()};
+ cur=h;onScroll();requestAnimationFrame(motion)};
 const route=()=>{let h=location.hash.slice(1)||'home';let anchor=null;
  if(!pages.includes(h)){anchor=document.getElementById(h);h=anchor&&anchor.closest('section.page')?anchor.closest('section.page').id.slice(2):'home'}
  menu.classList.remove('open');
