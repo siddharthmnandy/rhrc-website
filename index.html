@@ -93,7 +93,7 @@ header.scrolled{box-shadow:0 6px 24px rgb(6 25 60/.08)}
 .duo img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .6s}
 @media(hover:hover){.duo img{filter:contrast(1.08) brightness(.94)}.duo:hover img{filter:none}}
 @media(hover:hover){.duo::after{content:"";position:absolute;inset:0;background:var(--tint);mix-blend-mode:color;opacity:.85;transition:opacity .6s var(--ease);pointer-events:none}
-.duo:hover::after{opacity:0}.duo:hover img{transform:scale(1.035)}}
+.duo:hover::after{opacity:0}.duo:not(.px):hover img{transform:scale(1.035)}}
 @media(hover:none){.hov{display:none}}
 figcaption{font-size:13px;color:var(--mut);padding-top:10px}
 /* hero */
@@ -155,6 +155,8 @@ figcaption{font-size:13px;color:var(--mut);padding-top:10px}
 .track div:nth-child(2) h3{border-color:#0d3f8a}.track div:nth-child(3) h3{border-color:#17339c}.track div:nth-child(4) h3{border-color:#2029a8}.track div:nth-child(5) h3{border-color:var(--ind)}
 .track div:last-child,.track div:last-child h3{padding-right:0;margin-right:0}
 .track p{color:var(--mut);font-size:15px;margin:0}
+.partner{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.pbox{padding:22px 0;border-top:1px solid var(--line)}.pbox:last-child{border-bottom:1px solid var(--line)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px 48px}
 .cols>div{border-top:1px solid var(--line);padding-top:20px}
 .cols p{color:var(--mut)}
@@ -195,14 +197,15 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .ln::after{content:"";position:absolute;inset:-.04em -.06em;background:var(--ind);transform:scaleX(0);transform-origin:left;pointer-events:none}
 .navy .ln::after,.hero .ln::after{background:#fff}
 .wiping .ln{color:transparent}
-.wiping .ln.go{animation:txt .9s var(--ease) forwards;animation-delay:var(--d)}
-.wiping .ln.go::after{animation:bar .9s var(--ease) forwards;animation-delay:var(--d)}
+.wiping .ln.go{animation:txt .75s var(--ease) forwards;animation-delay:var(--d)}
+.wiping .ln.go::after{animation:bar .75s cubic-bezier(.65,0,.35,1) forwards;animation-delay:var(--d)}
+.pre{color:transparent}
 @keyframes bar{0%{transform:scaleX(0);transform-origin:left}46%{transform:scaleX(1);transform-origin:left}54%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
 @keyframes txt{0%,49%{color:transparent}50%,100%{color:inherit}}
-/* photos come into focus */
-.focus img{filter:blur(18px) saturate(.6);transform:scale(1.1);transition:filter 1.4s var(--ease),transform 1.6s var(--ease)}
-.focus.in img{filter:none;transform:none}
-@media(hover:hover){.focus.in.duo img{filter:contrast(1.08) brightness(.94)}.focus.in.duo:hover img{filter:none;transform:scale(1.035)}}
+/* photos drift slightly slower than the page (parallax) */
+.px img{scale:1.12;transition:transform 1.2s var(--ease),filter .6s,scale 1.2s var(--ease);will-change:translate}
+@media(hover:hover){.px:hover img{scale:1.16}}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 /* page switching: a navy panel sweeps across */
 section.page{display:none}section.page.on{display:block}
 .wipe{position:fixed;inset:0;z-index:50;background:var(--navy);pointer-events:none;clip-path:inset(0 100% 0 0)}
@@ -221,7 +224,7 @@ section.page{display:none}section.page.on{display:block}
 .progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--ind);transform-origin:left;transform:scaleX(0);z-index:40}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:980px){.links{display:none}.track{grid-template-columns:minmax(0,1fr);gap:30px}.track div{padding:0}.track h3{min-height:0;margin:0 0 10px;padding:0 0 10px}}
-@media(max-width:760px){.about,.phead .wrap,.split,.give,footer .foot{grid-template-columns:minmax(0,1fr)}.offer{grid-template-columns:minmax(0,1fr)}
+.dummy{}@media(max-width:760px){.partner,.about,.phead .wrap,.split,.give,footer .foot{grid-template-columns:minmax(0,1fr)}.offer{grid-template-columns:minmax(0,1fr)}
 .gal{grid-template-columns:1fr 1fr;grid-template-rows:200px 160px 160px}.gal .g1{grid-row:span 1;grid-column:span 2}.gal .g4{grid-column:span 2}
 .strip{grid-template-columns:1fr 1fr}.roster .r{grid-template-columns:minmax(0,1fr)}.ev li{grid-template-columns:minmax(0,1fr);gap:2px}.brand span{display:none}}
 @media(max-width:560px){.fan{grid-template-columns:1fr 1fr}.fan .b{grid-column:1/-1;order:-1}.bar .btn.ind{display:none}}
@@ -280,7 +283,7 @@ section.page{display:none}section.page.on{display:block}
   <div>
    <h2>Research shouldn't wait until university</h2>
    <p class="statement">We give high school students the chance to explore their interests, build original projects, and work alongside university researchers, academics and industry professionals.</p>
-   <p class="lead">RHRC was founded in 2026. In our first term we grew to more than 45 student researchers, led by a student executive team of 12, with one goal: making academic research accessible to students in Regina and beyond.</p>
+   <p class="lead">RHRC was founded in 2026. In our first term we grew to more than 45 student researchers, led by a student executive team of 12, with one goal: making academic research accessible to students in Regina and beyond. The club is supervised by a staff advisor at Campbell Collegiate.</p>
    <div class="offer">
     <div><h3>Mentorship</h3><p>Guidance from university researchers and professionals.</p></div>
     <div><h3>Workshops</h3><p>The scientific method, ethics and research design, hands-on.</p></div>
@@ -297,7 +300,7 @@ section.page{display:none}section.page.on{display:block}
    <figure class="duo"><img decoding="async" src="img/glasses.webp" alt="An RHRC member at a meeting" loading="lazy"></figure>
    <figure class="duo"><img decoding="async" src="img/peace.webp" alt="An RHRC member at a meeting" loading="lazy"></figure>
    <figure class="duo"><img decoding="async" src="img/hoodie.webp" alt="An RHRC member at a meeting" loading="lazy"></figure>
-   <figure class="duo"><img decoding="async" src="img/mentor.webp" alt="A guest speaker at Launch Day" loading="lazy" style="object-position:62% 50%"></figure>
+   <figure class="duo"><img decoding="async" src="img/speaker-findings.webp" alt="An RHRC executive presenting at Launch Day" loading="lazy" style="object-position:55% 40%"></figure>
   </div>
  </div></div>
 
@@ -334,9 +337,12 @@ section.page{display:none}section.page.on{display:block}
    <div><h3>Publish and present</h3><p>Work is shared through presentations, science fairs and RHRC publications.</p></div>
   </div>
  </div></div>
- <div class="band" style="padding-top:0"><div class="wrap cols">
-  <div><h3>Our ethics commitment</h3><p>RHRC is developing written ethics policies with our mentors so every project respects participants, data and academic integrity.</p></div>
-  <div><figure class="duo" style="aspect-ratio:16/10;border-radius:14px;margin:0 0 18px"><img decoding="async" src="img/member-smile.webp" alt="An RHRC member at Cohort 1 Launch Day" loading="lazy" style="object-position:25% 30%"></figure><h3>Are you a researcher?</h3><p>We're looking for professors, graduate students and organizations willing to mentor a student or speak at a meeting.</p><a class="btn" href="#contact">Get in touch</a></div>
+  <div class="band" style="padding-top:0"><div class="wrap partner">
+  <figure class="duo" style="aspect-ratio:4/3;border-radius:18px"><img decoding="async" src="img/member-smile.webp" alt="An RHRC member at Cohort 1 Launch Day" loading="lazy" style="object-position:25% 30%"></figure>
+  <div>
+   <div class="pbox"><h3>Are you a researcher?</h3><p>We're looking for professors, graduate students and organizations willing to mentor a student or speak at a meeting. Mentors choose how much time they give, and every project follows our ethics guidelines.</p><a class="btn" href="#contact">Get in touch</a></div>
+   <div class="pbox"><h3>Our ethics commitment</h3><p style="margin:0">RHRC is developing written ethics policies with our mentors and staff advisor so every project respects participants, data and academic integrity.</p></div>
+  </div>
  </div></div>
 </section>
 
@@ -430,6 +436,10 @@ section.page{display:none}section.page.on{display:block}
  <div class="legal"><span>© 2026 Regina High School Research Club</span><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a></div>
 </div></footer>
 
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script>
+addEventListener('DOMContentLoaded',()=>{if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){window.lenis=new Lenis({duration:1.1,smoothWheel:true});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}});
+</script>
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -494,21 +504,25 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.classList.remov
 
 const hdr=document.querySelector('header'),prog=document.getElementById('prog');
 const onScroll=()=>{const y=scrollY;hdr.classList.toggle('scrolled',y>10);const max=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${max>0?y/max:0})`;
- const bg=document.querySelector('.page.on .hero .bgp');if(bg&&y<900)bg.style.translate=`0 ${y*.22}px`};
+ const bg=document.querySelector('.page.on .hero .bgp');if(bg&&y<900)bg.style.translate=`0 ${y*.22}px`;if(typeof parallax==='function')parallax()};
 addEventListener('scroll',onScroll,{passive:true});
 
 // motion
-const wipeText=el=>{if(el.dataset.w)return;el.dataset.w=1;const orig=el.innerHTML;const words=el.textContent.trim().split(/\s+/);
+const wipeText=(el,delay=0)=>{if(el.dataset.w)return;el.dataset.w=1;el.classList.remove('pre');const orig=el.innerHTML;const words=el.textContent.trim().split(/\s+/);
  el.textContent='';const spans=words.map((w,i)=>{const sp=document.createElement('span');sp.textContent=w;el.append(sp);if(i<words.length-1)el.append(' ');return sp});
  const lines=[];let top=null;for(const sp of spans){if(sp.offsetTop!==top){lines.push([]);top=sp.offsetTop}lines[lines.length-1].push(sp.textContent)}
- el.textContent='';lines.forEach((l,i)=>{const ln=document.createElement('span');ln.className='ln';ln.textContent=l.join(' ');ln.style.setProperty('--d',(i*0.12)+'s');el.append(ln);if(i<lines.length-1)el.append(' ')});
+ el.textContent='';lines.forEach((l,i)=>{const ln=document.createElement('span');ln.className='ln';ln.textContent=l.join(' ');ln.style.setProperty('--d',(delay+i*.09)+'s');el.append(ln);if(i<lines.length-1)el.append(' ')});
  el.classList.add('wiping');requestAnimationFrame(()=>el.querySelectorAll('.ln').forEach(l=>l.classList.add('go')));
- setTimeout(()=>{el.innerHTML=orig;el.classList.remove('wiping')},900+lines.length*120+200)};
-let mio=null;
-const motion=()=>{if(reduce||!('IntersectionObserver' in window))return;if(mio)mio.disconnect();
- mio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const t=e.target;mio.unobserve(t);if(t.matches('h1,h2'))wipeText(t);else t.classList.add('in')}},{rootMargin:'0px 0px -12% 0px',threshold:.15});
- document.querySelectorAll('section.page.on h1,section.page.on h2,footer h2').forEach(h=>{delete h.dataset.w;mio.observe(h)});
- document.querySelectorAll('section.page.on .duo:not(.fan .duo),section.page.on .tl .ph').forEach(f=>{f.classList.add('focus');f.classList.remove('in');mio.observe(f)})};
+ setTimeout(()=>{el.innerHTML=orig;el.classList.remove('wiping')},(delay+.75+lines.length*.09)*1000+120)};
+let mio=null,pxEls=[];
+// headings already on screen are never hidden; ones further down wipe in the moment their top edge appears
+const motion=(fromRoute)=>{pxEls=[...document.querySelectorAll('section.page.on .duo:not(.fan .duo)')];
+ if(matchMedia('(hover:hover) and (min-width:761px)').matches&&!reduce)pxEls.forEach(f=>f.classList.add('px'));else pxEls=[];
+ if(reduce||!('IntersectionObserver' in window))return;if(mio)mio.disconnect();
+ mio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){mio.unobserve(e.target);wipeText(e.target)}},{rootMargin:'0px 0px -2% 0px',threshold:0});
+ for(const h of document.querySelectorAll('section.page.on h1,section.page.on h2')){if(h.closest('.hero'))continue;delete h.dataset.w;
+  const r=h.getBoundingClientRect();if(r.top<innerHeight){if(fromRoute)wipeText(h,.12)}else{h.classList.add('pre');mio.observe(h)}}};
+const parallax=()=>{const vh=innerHeight;for(const f of pxEls){const r=f.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const k=((r.top+r.height/2)-vh/2)/vh;f.firstElementChild.style.translate=`0 ${(k*-6).toFixed(2)}%`}};
 const pages=['home','research','grants','team','newsletter','calendar','contact'];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const meta={home:['RHRC | Regina High School Research Club','The Regina High School Research Club (RHRC) is a student-led organization connecting Regina high school students with university researchers.'],
@@ -523,12 +537,12 @@ let cur=null;
 const show=(h,anchor)=>{document.title=meta[h][0];md.setAttribute('content',meta[h][1]);
  for(const p of pages)document.getElementById('p-'+p).classList.toggle('on',p===h);
  for(const a of document.querySelectorAll('.links a,.menu ul a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h);
- if(anchor)setTimeout(()=>anchor.scrollIntoView({behavior:'auto'}),20);else window.scrollTo(0,0);
- cur=h;onScroll();requestAnimationFrame(motion)};
+ if(anchor)setTimeout(()=>window.lenis?lenis.scrollTo(anchor,{immediate:true,offset:-80}):anchor.scrollIntoView({behavior:'auto'}),20);else window.lenis?lenis.scrollTo(0,{immediate:true}):window.scrollTo(0,0);
+ const fromRoute=cur!==null;cur=h;onScroll();motion(fromRoute);parallax()};
 const route=()=>{let h=location.hash.slice(1)||'home';let anchor=null;
  if(!pages.includes(h)){anchor=document.getElementById(h);h=anchor&&anchor.closest('section.page')?anchor.closest('section.page').id.slice(2):'home'}
  menu.classList.remove('open');
- if(cur===h){if(anchor)anchor.scrollIntoView({behavior:reduce?'auto':'smooth'});return}
+ if(cur===h){if(anchor)window.lenis?lenis.scrollTo(anchor,{offset:-80}):anchor.scrollIntoView({behavior:reduce?'auto':'smooth'});return}
  if(cur&&!reduce){wipe.classList.remove('go');void wipe.offsetWidth;wipe.classList.add('go');setTimeout(()=>show(h,anchor),400)}else show(h,anchor)};
 window.addEventListener('hashchange',route);route();
 }
