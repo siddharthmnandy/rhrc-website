@@ -50,7 +50,14 @@ img{display:block;max-width:100%}
 .lead{font-size:18px;color:var(--mut)}.small{font-size:13px;color:var(--mut)}
 .statement{font:600 clamp(22px,2.7vw,32px)/1.32 Montserrat,sans-serif;letter-spacing:-.01em;max-width:30ch;margin:0 0 .8em;text-wrap:pretty}
 .navy{background:var(--navy);color:#e6eefa}.navy h1,.navy h2,.navy h3{color:#fff}.navy p,.navy .lead{color:#c3d4ec}.navy a:not(.btn){color:#fff}
-.grid-bg{background-image:linear-gradient(rgb(255 255 255/.06) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.06) 1px,transparent 1px);background-size:80px 80px}
+.topo{position:relative;isolation:isolate;overflow:hidden}
+.topo::before{content:"";position:absolute;inset:-4%;z-index:-1;background:url(img/contours.svg) center/cover no-repeat;opacity:.13;pointer-events:none;animation:drift 60s ease-in-out infinite alternate}
+.topo.ink::before{background-image:url(img/contours-ink.svg);opacity:.07}
+.topo.alt::before{transform:scaleX(-1);animation-name:drift2}
+@keyframes drift{from{translate:-1.5% -1%}to{translate:1.5% 1%}}
+@keyframes drift2{from{transform:scaleX(-1) translate(-1.5%,1%)}to{transform:scaleX(-1) translate(1.5%,-1%)}}
+.hero .topo-l{position:absolute;inset:-4%;z-index:0;background:url(img/contours.svg) center/cover no-repeat;opacity:.22;pointer-events:none;animation:drift 50s ease-in-out infinite alternate}
+.hero>*:not(.bgp):not(.topo-l){position:relative;z-index:1}
 .rule{border:0;border-top:1px solid var(--line);margin:0}
 /* header */
 header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .35s}
@@ -239,7 +246,7 @@ section.page{display:none}section.page.on{display:block}
 <!-- HOME -->
 <section class="page" id="p-home">
  <div class="hero">
-  <div class="bgp" aria-hidden="true"></div>
+  <div class="bgp" aria-hidden="true"></div><div class="topo-l" aria-hidden="true"></div>
   <svg class="logo-xl" viewBox="0 0 1054 381" role="img" aria-label="rhrc"><g fill="currentColor">
    <path class="L" d="M0,381V211A134,134 0 0 1 134,77H192V202H150Q134,202 134,218V381Z"/>
    <path class="L" d="M202,381V0H340V77H377A140,140 0 0 1 517,217V381H384V222A19.5,19.5 0 0 0 345,222V381Z"/>
@@ -251,12 +258,12 @@ section.page{display:none}section.page.on{display:block}
   <div class="row"><a class="btn white" href="#contact">Join RHRC</a><a class="tlink" href="#research">See how it works</a></div>
  </div>
  <div class="fan">
-  <figure class="duo a"><img decoding="async" src="img/presenter.webp" alt="An RHRC executive leading a planning meeting"></figure>
-  <figure class="duo b"><img decoding="async" src="img/room.webp" alt="Students filling a classroom for RHRC's Cohort 1 Launch Day"></figure>
+  <figure class="duo a"><img decoding="async" src="img/speaker-mic.webp" alt="An RHRC executive speaking at Cohort 1 Launch Day"></figure>
+  <figure class="duo b"><img decoding="async" src="img/welcome.webp" alt="An RHRC executive welcoming members beside a slide reading Welcome to rhrc" style="object-position:40% 50%"></figure>
   <figure class="duo c"><img decoding="async" src="img/listening.webp" alt="RHRC members listening during a meeting"></figure>
  </div>
 
- <div class="band"><div class="wrap about">
+ <div class="band topo ink"><div class="wrap about">
   <div>
    <h2>Research shouldn't wait until university</h2>
    <p class="statement">We give high school students the chance to explore their interests, build original projects, and work alongside university researchers, academics and industry professionals.</p>
@@ -268,10 +275,10 @@ section.page{display:none}section.page.on{display:block}
     <div><h3>Presenting your work</h3><p>Opportunities to share findings at fairs and in print.</p></div>
    </div>
   </div>
-  <figure class="duo" style="margin-top:8px"><img decoding="async" src="img/activity.webp" alt="RHRC members working through an activity together" loading="lazy"><figcaption style="position:absolute;left:0;right:0;bottom:0;padding:14px 16px;color:#fff;background:linear-gradient(transparent,rgb(6 20 45/.7));z-index:1">Working through an icebreaker at Cohort 1 Launch Day</figcaption></figure>
+  <figure class="duo" style="margin-top:8px"><img decoding="async" src="img/speaker-timeline.webp" alt="An RHRC executive presenting the research timeline at Launch Day" loading="lazy" style="object-position:68% 50%"><figcaption style="position:absolute;left:0;right:0;bottom:0;padding:14px 16px;color:#fff;background:linear-gradient(transparent,rgb(6 20 45/.7));z-index:1">Walking new members through the research timeline at Cohort 1 Launch Day</figcaption></figure>
  </div></div>
 
- <div class="band navy"><div class="wrap">
+ <div class="band navy topo alt"><div class="wrap">
   <div class="head"><h2 style="margin:0">The people behind RHRC</h2><a class="tlink" href="#team">Meet the whole team</a></div>
   <div class="strip">
    <figure class="duo"><img decoding="async" src="img/glasses.webp" alt="An RHRC member at a meeting" loading="lazy"></figure>
@@ -281,7 +288,7 @@ section.page{display:none}section.page.on{display:block}
   </div>
  </div></div>
 
- <div class="band navy grid-bg" style="border-top:1px solid rgb(255 255 255/.08)"><div class="wrap">
+ <div class="band navy topo" style="border-top:1px solid rgb(255 255 255/.08)"><div class="wrap">
   <div class="head"><div><h2 style="margin:0 0 8px">How we got here</h2><p class="lead">From a planning whiteboard to a room full of researchers in under three months.</p></div>
    <div class="ctrl"><button id="prev" aria-label="Previous milestone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" aria-label="Next milestone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
   <div class="tl" id="tl" tabindex="0" aria-label="RHRC timeline"></div>
@@ -293,7 +300,7 @@ section.page{display:none}section.page.on{display:block}
   <div class="follow"><span class="small">Follow along</span><a href="https://www.instagram.com/rhrc.yqr/" target="_blank" rel="noopener">Instagram @rhrc.yqr</a><a href="https://www.linkedin.com/company/regina-highschool-research-club-rhrc/" target="_blank" rel="noopener">LinkedIn</a></div>
  </div></div>
 
- <div class="band navy" id="donate"><div class="wrap give">
+ <div class="band navy topo alt" id="donate"><div class="wrap give">
   <div><h2>Help keep RHRC free for every student</h2><p class="lead" style="margin:0">Donations pay for research materials, workshops and events. Businesses and organizations can also sponsor an event or a whole cohort.</p></div>
   <div class="row" style="justify-content:flex-start"><a class="btn outline" href="mailto:rhrc.yqr@gmail.com?subject=Donating%20to%20RHRC">Donate</a><a class="tlink" href="#grants">Sponsor RHRC</a></div>
  </div></div>
@@ -301,9 +308,9 @@ section.page{display:none}section.page.on{display:block}
 
 <!-- RESEARCH -->
 <section class="page" id="p-research">
- <div class="phead navy grid-bg"><div class="wrap">
+ <div class="phead navy topo"><div class="wrap">
   <div><h1>From a question to a finished project</h1><p class="lead">Every member follows the same path, from learning the fundamentals to presenting original work.</p></div>
-  <figure class="duo"><img decoding="async" src="img/meeting-room.webp" alt="RHRC executives meeting around a table" style="object-position:50% 45%"></figure>
+  <figure class="duo"><img decoding="async" src="img/speaker-findings.webp" alt="An RHRC executive presenting a slide about sharing research findings" style="object-position:50% 30%"></figure>
  </div></div>
  <div class="band"><div class="wrap">
   <div class="track">
@@ -316,13 +323,13 @@ section.page{display:none}section.page.on{display:block}
  </div></div>
  <div class="band" style="padding-top:0"><div class="wrap cols">
   <div><h3>Our ethics commitment</h3><p>RHRC is developing written ethics policies with our mentors so every project respects participants, data and academic integrity.</p></div>
-  <div><h3>Are you a researcher?</h3><p>We're looking for professors, graduate students and organizations willing to mentor a student or speak at a meeting.</p><a class="btn" href="#contact">Get in touch</a></div>
+  <div><figure class="duo" style="aspect-ratio:16/10;border-radius:14px;margin:0 0 18px"><img decoding="async" src="img/guest-speaker.webp" alt="A guest speaker at an RHRC meeting" loading="lazy" style="object-position:50% 30%"></figure><h3>Are you a researcher?</h3><p>We're looking for professors, graduate students and organizations willing to mentor a student or speak at a meeting.</p><a class="btn" href="#contact">Get in touch</a></div>
  </div></div>
 </section>
 
 <!-- GRANTS -->
 <section class="page" id="p-grants">
- <div class="phead navy grid-bg"><div class="wrap">
+ <div class="phead navy topo"><div class="wrap">
   <div><h1>RHRC is free for students, and funding keeps it that way</h1><p class="lead">Every dollar goes into research and programming for Regina students.</p></div>
   <figure class="duo"><img decoding="async" src="img/crowd.webp" alt="Students mingling at an RHRC meeting"></figure>
  </div></div>
@@ -341,9 +348,9 @@ section.page{display:none}section.page.on{display:block}
 
 <!-- TEAM -->
 <section class="page" id="p-team">
- <div class="phead navy grid-bg"><div class="wrap">
+ <div class="phead navy topo"><div class="wrap">
   <div><h1>Run by students, for students</h1><p class="lead">Twelve executives across events, outreach, finance, marketing and records, supported by a staff advisor.</p></div>
-  <figure class="duo"><img decoding="async" src="img/execs.webp" alt="Four RHRC executives waving at Launch Day" style="object-position:50% 70%"></figure>
+  <figure class="duo"><img decoding="async" src="img/pool.webp" alt="RHRC executives laughing over a game of pool at a team social"></figure>
  </div></div>
  <div class="band"><div class="wrap roster" id="teamList"></div></div>
  <div class="band navy"><div class="wrap give">
@@ -402,7 +409,7 @@ section.page{display:none}section.page.on{display:block}
 </div></div></section>
 </main>
 
-<footer class="band navy"><div class="wrap foot">
+<footer class="band navy topo"><div class="wrap foot">
  <div><svg class="logo-f" viewBox="0 0 1054 482" aria-hidden="true"><use href="#rhrc-full"/></svg><p>A student-led research club in Regina, Saskatchewan.</p></div>
  <div><h3>Explore</h3><ul><li><a href="#research">Research</a></li><li><a href="#grants">Grants</a></li><li><a href="#team">Meet the Team</a></li><li><a href="#newsletter">Newsletter</a></li><li><a href="#calendar">Calendar</a></li></ul></div>
  <div><h3>Connect</h3><ul><li><a href="mailto:rhrc.yqr@gmail.com">rhrc.yqr@gmail.com</a></li><li><a href="https://www.instagram.com/rhrc.yqr/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/company/regina-highschool-research-club-rhrc/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="#contact">Schools &amp; Contact</a></li></ul></div>
@@ -427,7 +434,7 @@ const step=d=>tl.scrollBy({left:d*(tl.querySelector('article').offsetWidth+28),b
 document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
 tl.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 
-const gal=[['meeting-room.webp','g1','An executive planning meeting'],['room.webp','g2','A full room at Launch Day'],['crowd.webp','g3','Members meeting each other'],['execs.webp','g4','RHRC executives at Launch Day']];
+const gal=[['meeting-room.webp','g1','An executive planning meeting'],['room.webp','g2','A full room at Launch Day'],['execs.webp','g3','RHRC executives waving at Launch Day'],['crowd.webp','g4','Members meeting each other at Launch Day']];
 document.getElementById('gal').innerHTML=gal.map(([f,c,a])=>`<figure class="duo ${c}"><img decoding="async" src="img/${f}" alt="${esc(a)}" loading="lazy"></figure>`).join('');
 
 const team=[
