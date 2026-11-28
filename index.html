@@ -3,8 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RHRC Regina Research</title>
-<meta name="description" content="Regina High School Research Club: a student-led community making academic research accessible to high school students in Regina. Research. Discover. Innovate.">
+<title>RHRC | Regina High School Research Club</title>
+<meta name="description" content="The Regina High School Research Club (RHRC) is a student-led organization connecting Regina high school students with university researchers. Research. Discover. Innovate.">
+<meta name="theme-color" content="#0b274f">
+<link rel="canonical" href="https://siddharthmnandy.github.io/rhrc-website/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RHRC">
+<meta property="og:title" content="RHRC | Regina High School Research Club">
+<meta property="og:description" content="Every breakthrough begins with a question. A student-led research community for Regina high school students.">
+<meta property="og:url" content="https://siddharthmnandy.github.io/rhrc-website/">
+<meta property="og:image" content="https://siddharthmnandy.github.io/rhrc-website/og-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RHRC logo with the line: Every breakthrough begins with a question.">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RHRC | Regina High School Research Club">
+<meta name="twitter:description" content="Every breakthrough begins with a question. A student-led research community for Regina high school students.">
+<meta name="twitter:image" content="https://siddharthmnandy.github.io/rhrc-website/og-image.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Regina High School Research Club","alternateName":"RHRC","url":"https://siddharthmnandy.github.io/rhrc-website/","logo":"https://siddharthmnandy.github.io/rhrc-website/apple-touch-icon.png","email":"rhrc.yqr@gmail.com","foundingDate":"2026","address":{"@type":"PostalAddress","addressLocality":"Regina","addressRegion":"SK","addressCountry":"CA"},"sameAs":["https://www.instagram.com/rhrc.yqr/","https://www.linkedin.com/company/regina-highschool-research-club-rhrc/"]}</script>
+<link rel="preload" as="image" href="img/meeting-room.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -55,7 +75,7 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 .menu ul a:hover,.menu ul a[aria-current]{background:var(--sky);color:var(--link)}
 /* hero */
 .hero{background:#0b274f;isolation:isolate}
-.hero .duo{position:absolute;inset:0;z-index:-1;background:url(img/meeting-room.jpg) center 40%/cover;isolation:isolate}
+.hero .duo{position:absolute;inset:0;z-index:-1;background:url(img/meeting-room.webp) center 40%/cover;isolation:isolate}
 .hero .duo::before{content:"";position:absolute;inset:0;background:#0d5fb8;mix-blend-mode:color}
 .hero .duo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(0 55 105/.62),rgb(0 50 100/.74) 55%,#0b274f)}
 .hero{text-align:center;padding:clamp(56px,8vw,110px) 16px clamp(150px,18vw,230px);position:relative;overflow:hidden}
@@ -139,6 +159,10 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 form{display:grid;gap:12px}
 label{font-weight:600;font-size:14px}
 input,select{width:100%;min-height:46px;font:16px Inter,sans-serif;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.err{display:block;min-height:0;font-size:13px;color:light-dark(#b3261e,#ffb4ab);margin-top:4px}
+input[aria-invalid=true]{border-color:light-dark(#b3261e,#ffb4ab);box-shadow:0 0 0 3px light-dark(rgb(179 38 30/.12),rgb(255 180 171/.15))}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.legal{display:flex;flex-wrap:wrap;gap:6px 18px}
 .ok{display:none;padding:14px;border-radius:12px;background:var(--sky)}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:0}dt{font-weight:600}dd{margin:0;color:var(--mut);overflow-wrap:anywhere}
 .cta{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;border-radius:26px;padding:clamp(28px,4vw,48px)}
@@ -254,9 +278,9 @@ header{transition:box-shadow .35s,background .35s}header.scrolled{box-shadow:0 8
   </div>
  </div>
  <div class="fan">
-  <figure class="a"><img src="img/presenter.jpg" alt="An RHRC executive leading a planning meeting"></figure>
-  <figure class="b"><img src="img/room.jpg" alt="Students filling a classroom for RHRC's Cohort 1 Launch Day"><figcaption>Cohort 1 Launch Day, November 2026</figcaption></figure>
-  <figure class="c"><img src="img/listening.jpg" alt="RHRC members listening during a meeting"></figure>
+  <figure class="a"><img decoding="async" src="img/presenter.webp" alt="An RHRC executive leading a planning meeting"></figure>
+  <figure class="b"><img decoding="async" src="img/room.webp" alt="Students filling a classroom for RHRC's Cohort 1 Launch Day"><figcaption>Cohort 1 Launch Day, November 2026</figcaption></figure>
+  <figure class="c"><img decoding="async" src="img/listening.webp" alt="RHRC members listening during a meeting"></figure>
  </div>
 
  <div class="band"><div class="wrap two">
@@ -268,7 +292,7 @@ header{transition:box-shadow .35s,background .35s}header.scrolled{box-shadow:0 8
    <p>Our mission is to empower the next generation of researchers by transforming curiosity into meaningful discoveries, and ideas into impact.</p>
    <div class="stats"><div><b>45+</b><span class="small">student researchers</span></div><div><b>12</b><span class="small">student executives</span></div><div><b>2026</b><span class="small">founded in Regina</span></div></div>
   </div>
-  <div class="photo" style="aspect-ratio:4/5"><img src="img/activity.jpg" alt="RHRC members working through an activity together" loading="lazy"><span class="pin">Cohort 1 Launch Day</span></div>
+  <div class="photo" style="aspect-ratio:4/5"><img decoding="async" src="img/activity.webp" alt="RHRC members working through an activity together" loading="lazy"><span class="pin">Cohort 1 Launch Day</span></div>
  </div>
  <div class="wrap pillars">
   <div><h3>Mentorship</h3><p>Guidance from university researchers and professionals.</p></div>
@@ -280,10 +304,10 @@ header{transition:box-shadow .35s,background .35s}header.scrolled{box-shadow:0 8
  <div class="faces"><div class="wrap">
   <div class="tlhead"><div><p class="kick">The people behind it</p><h2>Curious minds, all across Regina</h2></div><a class="btn line" href="#team">Meet the team</a></div>
   <div class="strip">
-   <figure><img src="img/glasses.jpg" alt="An RHRC member at a meeting" loading="lazy"></figure>
-   <figure><img src="img/peace.jpg" alt="An RHRC member at a meeting" loading="lazy"></figure>
-   <figure><img src="img/hoodie.jpg" alt="An RHRC member at a meeting" loading="lazy"></figure>
-   <figure><img src="img/mentor.jpg" alt="A guest speaker at Launch Day" loading="lazy" style="object-position:62% 50%"></figure>
+   <figure><img decoding="async" src="img/glasses.webp" alt="An RHRC member at a meeting" loading="lazy"></figure>
+   <figure><img decoding="async" src="img/peace.webp" alt="An RHRC member at a meeting" loading="lazy"></figure>
+   <figure><img decoding="async" src="img/hoodie.webp" alt="An RHRC member at a meeting" loading="lazy"></figure>
+   <figure><img decoding="async" src="img/mentor.webp" alt="A guest speaker at Launch Day" loading="lazy" style="object-position:62% 50%"></figure>
   </div>
  </div></div>
 
@@ -305,14 +329,14 @@ header{transition:box-shadow .35s,background .35s}header.scrolled{box-shadow:0 8
 
  <div class="band" id="donate" style="padding-top:0"><div class="wrap cta bp">
   <div><p class="kick">Support student research</p><h2 style="margin:0 0 10px">Help keep RHRC free for every student</h2><p style="margin:0">Donations fund research materials, workshops and events. Businesses and organizations can sponsor an event or a cohort.</p></div>
-  <div class="row"><a class="btn light" href="mailto:rhrc.yqr@gmail.com?subject=Donating%20to%20RHRC">Donate</a><a class="btn line" href="#grants">Sponsor RHRC</a></div>
+  <div class="row"><a class="btn line" href="mailto:rhrc.yqr@gmail.com?subject=Donating%20to%20RHRC">Donate</a><a class="btn line" href="#grants">Sponsor RHRC</a></div>
  </div></div>
 </section>
 
 <!-- RESEARCH -->
 <section class="page" id="p-research">
  <div class="phead bp"><div class="wrap rise"><div><p class="kick">Research</p><h1>Real projects, guided by real researchers</h1><p class="lead">Every member follows the same path, from learning the fundamentals to presenting original work.</p></div>
-  <div class="photo"><img src="img/meeting-room.jpg" alt="RHRC executives meeting around a table" style="object-position:50% 45%"></div></div></div>
+  <div class="photo"><img decoding="async" src="img/meeting-room.webp" alt="RHRC executives meeting around a table" style="object-position:50% 45%"></div></div></div>
  <div class="band"><div class="wrap two" style="align-items:start">
   <ol class="steps">
    <li><div><h3>Learn the fundamentals</h3><p>Weekly sessions on the scientific method, research ethics and research design, with hands-on activities and guest speakers.</p></div></li>
@@ -331,7 +355,7 @@ header{transition:box-shadow .35s,background .35s}header.scrolled{box-shadow:0 8
 <!-- GRANTS -->
 <section class="page" id="p-grants">
  <div class="phead bp"><div class="wrap rise"><div><p class="kick">Grants &amp; Funding</p><h1>RHRC is free for students. Funding keeps it that way.</h1><p class="lead">Every dollar goes straight into research and programming for Regina students.</p></div>
-  <div class="photo"><img src="img/crowd.jpg" alt="Students mingling at an RHRC meeting"></div></div></div>
+  <div class="photo"><img decoding="async" src="img/crowd.webp" alt="Students mingling at an RHRC meeting"></div></div></div>
  <div class="band"><div class="wrap">
   <div class="grid">
    <div class="card"><span class="chip">What funding covers</span><p style="margin:12px 0 0">Research materials, workshop supplies, guest speakers, and club-fair and science-fair costs.</p></div>
@@ -345,8 +369,9 @@ header{transition:box-shadow .35s,background .35s}header.scrolled{box-shadow:0 8
 <!-- TEAM -->
 <section class="page" id="p-team">
  <div class="phead bp"><div class="wrap rise"><div><p class="kick">Meet the Team</p><h1>Run by students, for students</h1><p class="lead">Twelve executives across events, outreach, finance, marketing and records, supported by a staff advisor.</p></div>
-  <div class="photo"><img src="img/execs.jpg" alt="Four RHRC executives waving at Launch Day" style="object-position:50% 70%"></div></div></div>
- <div class="band" style="padding-top:20px"><div class="wrap team" id="teamList"></div></div>
+  <div class="photo"><img decoding="async" src="img/execs.webp" alt="Four RHRC executives waving at Launch Day" style="object-position:50% 70%"></div></div></div>
+ <div class="band" style="padding-top:20px"><div class="wrap team" id="teamList"></div>
+ <div class="wrap cta bp" style="margin-top:48px"><div><h2 style="margin:0 0 8px">Want to get involved?</h2><p style="margin:0">Join as a member, or help run RHRC as a future executive.</p></div><a class="btn light" href="#contact">Join RHRC</a></div></div>
 </section>
 
 <!-- NEWSLETTER -->
@@ -354,14 +379,15 @@ header{transition:box-shadow .35s,background .35s}header.scrolled{box-shadow:0 8
  <div>
   <p class="kick">Newsletter</p><h1>The RHRC monthly</h1>
   <p class="lead">A short update on meetings, member research and what's coming up.</p>
-  <article class="card" style="padding:0;overflow:hidden"><img src="img/icebreaker.jpg" alt="Members comparing notes during an icebreaker" style="aspect-ratio:16/9;object-fit:cover;width:100%" loading="lazy">
+  <article class="card" style="padding:0;overflow:hidden"><img decoding="async" src="img/icebreaker.webp" alt="Members comparing notes during an icebreaker" style="aspect-ratio:16/9;object-fit:cover;width:100%" loading="lazy">
    <div style="padding:22px"><span class="chip">November 2026</span><h3 style="margin-top:10px">Cohort 1 is officially launched</h3><p style="margin:0">Our first member meeting brought students together to meet the team and learn how to get involved. General meetings now run weekly, and December focuses on the scientific method and research ethics, including a guest speaker.</p></div></article>
  </div>
  <div class="card" style="position:sticky;top:96px">
   <h3>Get the newsletter</h3>
-  <form id="nl">
-   <div><label for="nlName">Name</label><input id="nlName" required autocomplete="name"></div>
-   <div><label for="nlEmail">Email</label><input id="nlEmail" type="email" required autocomplete="email"></div>
+  <form id="nl" novalidate>
+   <div><label for="nlName">Name</label><input id="nlName" name="name" required minlength="2" maxlength="80" autocomplete="name" aria-describedby="nlNameErr"><span class="err" id="nlNameErr" aria-live="polite"></span></div>
+   <div><label for="nlEmail">Email</label><input id="nlEmail" name="email" type="email" required maxlength="120" autocomplete="email" aria-describedby="nlEmailErr"><span class="err" id="nlEmailErr" aria-live="polite"></span></div>
+   <div class="hp" aria-hidden="true"><label for="nlWeb">Website</label><input id="nlWeb" name="website" tabindex="-1" autocomplete="off"></div>
    <div><label for="nlWho">I am a…</label><select id="nlWho"><option>Student</option><option>Parent or guardian</option><option>Teacher</option><option>Researcher or professor</option><option>Community member</option></select></div>
    <button class="btn" type="submit">Subscribe</button>
    <div class="ok" id="nlOk" role="status"></div>
@@ -376,11 +402,12 @@ header{transition:box-shadow .35s,background .35s}header.scrolled{box-shadow:0 8
  <div class="two" style="align-items:start;margin-top:12px">
   <ul class="ev" id="events"></ul>
   <div class="card tint">
-   <h3>Google Calendar</h3>
-   <p>Subscribe to the RHRC calendar to get every meeting and event on your phone.</p>
+   <h3>Never miss a meeting</h3>
+   <p>Get meeting reminders and event updates in your inbox.</p>
+   <a class="btn" href="#newsletter" style="margin-bottom:12px">Get reminders</a>
    <!-- On the live site, paste the Google Calendar embed here:
    <iframe src="https://calendar.google.com/calendar/embed?src=YOUR_CALENDAR_ID&ctz=America%2FRegina" style="border:0;width:100%;height:600px"></iframe> -->
-   <a class="btn" href="https://calendar.google.com/" target="_blank" rel="noopener">Open Google Calendar</a>
+   <p class="small" style="margin:0">Our shared calendar link is coming soon.</p>
   </div>
  </div>
 </div></div></section>
@@ -392,7 +419,7 @@ header{transition:box-shadow .35s,background .35s}header.scrolled{box-shadow:0 8
   <div style="display:grid;gap:14px">
    <h2 style="font-size:24px;margin:0">Participating schools</h2>
    <div class="card"><h3>Campbell Collegiate</h3><p style="margin:0">Founding school · Regina Public Schools<br><span class="small">Staff advisor: Paul Gullacher</span></p></div>
-   <div class="card" style="padding:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)"><img src="img/ric.jpg" alt="Research and Innovation Centre sign at the University of Regina" style="width:100%;height:100%;object-fit:cover"><div style="padding:20px"><h3>Where we meet</h3><p style="margin:0">Research and Innovation Centre, University of Regina. Weekly, 5:30–7:30 pm.</p></div></div>
+   <div class="card" style="padding:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)"><img decoding="async" src="img/ric.webp" alt="Research and Innovation Centre sign at the University of Regina" style="width:100%;height:100%;object-fit:cover"><div style="padding:20px"><h3>Where we meet</h3><p style="margin:0">Research and Innovation Centre, University of Regina. Weekly, 5:30–7:30 pm.</p></div></div>
    <div class="card tint"><h3>Your school next?</h3><p style="margin:0">RHRC is open to students across Regina. If your school isn't listed you can still join, and we'd love help starting a chapter.</p></div>
   </div>
   <div style="display:grid;gap:14px">
@@ -414,7 +441,7 @@ header{transition:box-shadow .35s,background .35s}header.scrolled{box-shadow:0 8
  <div><b style="color:#fff;font-family:Montserrat">Explore</b><p><a href="#research">Research</a><br><a href="#grants">Grants</a><br><a href="#team">Meet the Team</a><br><a href="#newsletter">Newsletter</a><br><a href="#calendar">Calendar</a></p></div>
  <div><b style="color:#fff;font-family:Montserrat">Connect</b><p>rhrc.yqr@gmail.com<br><a href="https://www.instagram.com/rhrc.yqr/" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.linkedin.com/company/regina-highschool-research-club-rhrc/" target="_blank" rel="noopener">LinkedIn</a><br><a href="#contact">Schools &amp; Contact</a></p></div>
  <!-- Reserved: Google AdSense / sponsor slot (to be explored) -->
- <p class="small" style="grid-column:1/-1;color:#8fb0da;margin:0;border-top:1px solid rgb(255 255 255/.12);padding-top:18px">© 2026 Regina High School Research Club</p>
+ <div class="small legal" style="grid-column:1/-1;color:#8fb0da;margin:0;border-top:1px solid rgb(255 255 255/.12);padding-top:18px"><span>© 2026 Regina High School Research Club</span><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a></div>
 </div></footer>
 
 <script>
@@ -422,20 +449,20 @@ header{transition:box-shadow .35s,background .35s}header.scrolled{box-shadow:0 8
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const timeline=[
  {when:'Fall 2026',title:'RHRC is founded',text:'Students launch a club to make academic research accessible to every Regina high schooler.',photo:''},
- {when:'October 13, 2026',title:'Building the founding team',text:'We put out the call for secretaries, treasurers, marketing, events and outreach. The exec grows to 12.',photo:'img/join-team.jpg'},
- {when:'November 6, 2026',title:'Planning in full swing',text:'Executives map out fundraising, workshops and how the first cohort will run.',photo:'img/whiteboard.jpg'},
- {when:'November 13, 2026',title:'First member meeting announced',text:'Research opportunities, academic mentors, projects and leadership, all on the agenda.',photo:'img/first-meeting.jpg'},
- {when:'November 20, 2026',title:'Cohort 1 Launch Day',text:'45+ students fill the room to meet the team and kick off their research journey.',photo:'img/crowd.jpg'},
+ {when:'October 13, 2026',title:'Building the founding team',text:'We put out the call for secretaries, treasurers, marketing, events and outreach. The exec grows to 12.',photo:'img/join-team.webp'},
+ {when:'November 6, 2026',title:'Planning in full swing',text:'Executives map out fundraising, workshops and how the first cohort will run.',photo:'img/whiteboard.webp'},
+ {when:'November 13, 2026',title:'First member meeting announced',text:'Research opportunities, academic mentors, projects and leadership, all on the agenda.',photo:'img/first-meeting.webp'},
+ {when:'November 20, 2026',title:'Cohort 1 Launch Day',text:'45+ students fill the room to meet the team and kick off their research journey.',photo:'img/crowd.webp'},
  {when:'Spring 2027',title:'Coffeehouse and science fair',text:'A Coffeehouse fundraiser in February and member projects at the science fair in March.',photo:''}
 ];
 const tl=document.getElementById('tl');
-tl.innerHTML=timeline.map(t=>`<article><div class="ph${t.photo?'':' empty'}">${t.photo?`<img src="${esc(t.photo)}" alt="${esc(t.title)}" loading="lazy">`:`<span>${esc(t.when)}</span>`}</div><div class="when">${esc(t.when)}</div><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p></article>`).join('');
+tl.innerHTML=timeline.map(t=>`<article><div class="ph${t.photo?'':' empty'}">${t.photo?`<img decoding="async" src="${esc(t.photo)}" alt="${esc(t.title)}" loading="lazy">`:`<span>${esc(t.when)}</span>`}</div><div class="when">${esc(t.when)}</div><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p></article>`).join('');
 const step=d=>tl.scrollBy({left:d*(tl.querySelector('article').offsetWidth+20),behavior:'smooth'});
 document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
 tl.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 
-const gal=[['meeting-room.jpg','t','An executive planning meeting'],['room.jpg','w','A full room at Launch Day'],['execs.jpg','w','RHRC executives'],['crowd.jpg','w','Members meeting each other'],['icebreaker.jpg','','An icebreaker activity']];
-document.getElementById('gal').innerHTML=gal.map(([f,c,a])=>`<a class="${c}" href="https://www.instagram.com/rhrc.yqr/" target="_blank" rel="noopener"><img src="img/${f}" alt="${esc(a)}" loading="lazy"></a>`).join('');
+const gal=[['meeting-room.webp','t','An executive planning meeting'],['room.webp','w','A full room at Launch Day'],['execs.webp','w','RHRC executives'],['crowd.webp','w','Members meeting each other'],['icebreaker.webp','','An icebreaker activity']];
+document.getElementById('gal').innerHTML=gal.map(([f,c,a])=>`<a class="${c}" href="https://www.instagram.com/rhrc.yqr/" target="_blank" rel="noopener"><img decoding="async" src="img/${f}" alt="${esc(a)}" loading="lazy"></a>`).join('');
 
 const team=[
  {group:'Founders',people:[['Kavya G.','Founder'],['Charles P.','Founder'],['Eason W.','Founder']]},
@@ -460,9 +487,18 @@ const events=[
 ];
 document.getElementById('events').innerHTML=events.map(([d,t,x])=>`<li><time>${esc(d)}</time><div><h3>${esc(t)}</h3><p>${esc(x)}</p></div></li>`).join('');
 
-document.getElementById('nl').addEventListener('submit',e=>{
- e.preventDefault();const n=document.getElementById('nlName').value.trim();const ok=document.getElementById('nlOk');
- const body=encodeURIComponent(`Please add me to the RHRC newsletter.\nName: ${n}\nEmail: ${document.getElementById('nlEmail').value}\nI am a: ${document.getElementById('nlWho').value}`);
+const nl=document.getElementById('nl'),t0=Date.now();
+const fld=[['nlName',v=>v.length<2?'Please enter your name.':''],['nlEmail',v=>!v?'Please enter your email.':!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'That email doesn\'t look right. Check for typos.':'']];
+const check=id=>{const [k,fn]=fld.find(f=>f[0]===id);const el=document.getElementById(k);const m=fn(el.value.trim());el.setAttribute('aria-invalid',m?'true':'false');document.getElementById(k+'Err').textContent=m;return !m};
+for(const [k] of fld){const el=document.getElementById(k);el.addEventListener('blur',()=>{if(el.value)check(k)});el.addEventListener('input',()=>{if(el.getAttribute('aria-invalid')==='true')check(k)})}
+nl.addEventListener('submit',e=>{
+ e.preventDefault();const ok=document.getElementById('nlOk');
+ const valid=fld.map(([k])=>check(k)).every(Boolean);
+ if(!valid){document.querySelector('#nl [aria-invalid=true]').focus();return}
+ // spam checks: hidden honeypot filled, or submitted faster than a human could
+ if(document.getElementById('nlWeb').value||Date.now()-t0<2500){ok.style.display='block';ok.textContent='Thanks!';return}
+ const n=document.getElementById('nlName').value.trim();
+ const body=encodeURIComponent(`Please add me to the RHRC newsletter.\nName: ${n}\nEmail: ${document.getElementById('nlEmail').value.trim()}\nI am a: ${document.getElementById('nlWho').value}`);
  ok.style.display='block';ok.innerHTML=`Thanks, ${esc(n)}! To finish, <a href="mailto:rhrc.yqr@gmail.com?subject=Newsletter%20signup&body=${body}">send your signup email</a> to rhrc.yqr@gmail.com.`;
 });
 
@@ -489,7 +525,15 @@ addEventListener('scroll',onScroll,{passive:true});
 const pages=['home','research','grants','team','newsletter','calendar','contact'];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cur=null;
-const show=(h,anchor)=>{for(const p of pages){const el=document.getElementById('p-'+p);el.classList.remove('out');el.classList.toggle('on',p===h)}
+const meta={home:['RHRC | Regina High School Research Club','The Regina High School Research Club (RHRC) is a student-led organization connecting Regina high school students with university researchers. Research. Discover. Innovate.'],
+ research:['Research | RHRC','How RHRC works: learn research fundamentals, find your question, work with a university mentor, then publish and present your project.'],
+ grants:['Grants & Funding | RHRC','How RHRC is funded, what donations cover, and how businesses and organizations can sponsor student research in Regina.'],
+ team:['Meet the Team | RHRC','Meet the student founders, president and executives who run the Regina High School Research Club.'],
+ newsletter:['Newsletter | RHRC','Sign up for the RHRC monthly newsletter: meetings, member research and upcoming events.'],
+ calendar:['Calendar | RHRC','Upcoming RHRC meetings and events: workshops, the Coffeehouse fundraiser and the science fair.'],
+ contact:['Schools & Contact | RHRC','Participating schools, where RHRC meets, and how to contact or join the Regina High School Research Club.']};
+const md=document.querySelector('meta[name=description]');
+const show=(h,anchor)=>{document.title=meta[h][0];md.setAttribute('content',meta[h][1]);for(const p of pages){const el=document.getElementById('p-'+p);el.classList.remove('out');el.classList.toggle('on',p===h)}
  for(const a of document.querySelectorAll('.links a,.menu ul a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h);
  if(anchor)setTimeout(()=>anchor.scrollIntoView({behavior:reduce?'auto':'smooth'}),60);else window.scrollTo(0,0);
  cur=h;watch();countUp();onScroll()};
@@ -503,5 +547,7 @@ markRv();
 window.addEventListener('hashchange',route);route();
 }
 </script>
+<!-- Analytics: cookieless GoatCounter (no cookie banner needed). Off until you set your code, e.g. "rhrc" for rhrc.goatcounter.com -->
+<script>{const GC='';if(GC){const g=document.createElement('script');g.async=true;g.dataset.goatcounter=`https://${GC}.goatcounter.com/count`;g.src='https://gc.zgo.at/count.js';document.body.appendChild(g);addEventListener('hashchange',()=>window.goatcounter&&goatcounter.count&&goatcounter.count({path:location.pathname+location.hash}))}}</script>
 </body>
 </html>
