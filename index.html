@@ -221,7 +221,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .answer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease),opacity .5s;opacity:0;max-width:600px;margin:0 auto}
 .answer>div{overflow:hidden}
 .answer.open{grid-template-rows:1fr;opacity:1}
-.answer>div>*:first-child{margin-top:26px}
+.answer>div>*:first-child{margin-top:24px}
 .coord{font:600 12px/1 Inter,sans-serif;letter-spacing:.04em;color:#9fc6ff!important;margin-bottom:10px!important;font-variant-numeric:tabular-nums}
 .ans-h{font-size:clamp(22px,2.6vw,30px)!important;margin:0 0 8px!important;font-weight:700!important}
 .answer p{margin-bottom:20px!important}
@@ -399,7 +399,6 @@ section.page{display:none}section.page.on{display:block}
    <button class="btn white" type="submit">Map it</button>
   </form>
   <div class="answer" id="answer" aria-live="polite"><div>
-   <p class="coord" id="ansCoord"></p>
    <h2 class="ans-h" id="ansField"></h2>
    <p id="ansText"></p>
    <div class="row"><a class="btn white" href="#contact">Join RHRC</a><a class="tlink" href="#research">See the full path</a></div>
@@ -768,7 +767,6 @@ const classify=q=>{const w=q.toLowerCase().replace(/[^a-z\s]/g,' ').split(/\s+/)
  form.addEventListener('submit',e=>{e.preventDefault();const q=inp.value.trim();
   if(q.length<6){inp.focus();toast('Type a question first, even a rough one.');return}
   const f=classify(q);const r=inp.getBoundingClientRect();
-  document.getElementById('ansCoord').textContent=`Pinned near ${(50.4452+Math.random()*.02).toFixed(4)}° N, ${(104.6189+Math.random()*.02).toFixed(4)}° W`;
   document.getElementById('ansField').textContent=f?`That's a ${f.name.toLowerCase()} question.`:'That could become research in more than one field.';
   document.getElementById('ansText').textContent=f?f.how:'Good questions often cross fields. At RHRC you would narrow it down with a mentor until it is something you can actually test.';
   ans.classList.add('open');document.getElementById('askTry').hidden=true;MAP&&MAP.pin(q,r.left+r.width/2,r.top+r.height/2);toast('Your question is pinned to the map.');inp.value='';
