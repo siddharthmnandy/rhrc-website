@@ -40,6 +40,7 @@
 --line:light-dark(#d3deec,#1f3c68);--soft:light-dark(#f2f6fb,#0b2142);--link:light-dark(#0a5a9c,#8cc2ff);--ease:cubic-bezier(.16,1,.3,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Montserrat,Inter,sans-serif;font-weight:800;line-height:1.06;margin:0 0 .45em;text-wrap:balance;letter-spacing:-.015em}
@@ -71,6 +72,7 @@ header.scrolled{box-shadow:0 6px 24px rgb(6 25 60/.08)}
 .links a::after{content:"";position:absolute;left:12px;right:12px;bottom:5px;height:2px;background:var(--link);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
 .links a:hover::after,.links a[aria-current]::after{transform:scaleX(1)}.links a[aria-current]{color:var(--link)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:1.5px solid var(--cob);background:var(--cob);color:#fff;font:700 15px Montserrat,sans-serif;text-decoration:none;cursor:pointer;transition:transform .3s var(--ease),background .3s,color .3s,box-shadow .3s}
+.btn{transition:transform .3s var(--ease),background .3s,color .3s,box-shadow .3s,translate .45s var(--ease)}.btn.mag{transition:transform .3s var(--ease),background .3s,color .3s,box-shadow .3s,translate .12s linear}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgb(0 50 110/.22)}
 .btn.white{background:#fff;color:var(--navy);border-color:#fff}
 .btn.outline{background:transparent;color:#fff;border-color:rgb(255 255 255/.6)}.btn.outline:hover{background:#fff;color:var(--navy)}
@@ -91,9 +93,11 @@ header.scrolled{box-shadow:0 6px 24px rgb(6 25 60/.08)}
 /* duotone photos: blue until hovered */
 .duo{position:relative;overflow:hidden;background:var(--navy);margin:0}
 .duo img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .6s}
-@media(hover:hover){.duo img{filter:contrast(1.08) brightness(.94)}.duo:hover img{filter:none}}
+@media(hover:hover){.duo img{filter:contrast(1.08) brightness(.94)}}
 @media(hover:hover){.duo::after{content:"";position:absolute;inset:0;background:var(--tint);mix-blend-mode:color;opacity:.85;transition:opacity .6s var(--ease);pointer-events:none}
-.duo:hover::after{opacity:0}.duo:not(.px):hover img{transform:scale(1.035)}}
+.duo::after{-webkit-mask:radial-gradient(circle var(--hole) at var(--mx,50%) var(--my,50%),#0000 0,#0000 45%,#000 100%);mask:radial-gradient(circle var(--hole) at var(--mx,50%) var(--my,50%),#0000 0,#0000 45%,#000 100%);transition:opacity .6s var(--ease),--hole .7s var(--ease)}
+.duo:hover::after{--hole:240px}.duo:not(.px):hover img{transform:scale(1.035)}}
+@property --hole{syntax:'<length>';inherits:false;initial-value:0px}
 @media(hover:none){.hov{display:none}}
 figcaption{font-size:13px;color:var(--mut);padding-top:10px}
 /* hero */
@@ -221,8 +225,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .answer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease),opacity .5s;opacity:0;max-width:600px;margin:0 auto}
 .answer>div{overflow:hidden}
 .answer.open{grid-template-rows:1fr;opacity:1}
-.answer>div>*:first-child{margin-top:24px}
+.answer>div{padding-top:26px}
 .coord{font:600 12px/1 Inter,sans-serif;letter-spacing:.04em;color:#9fc6ff!important;margin-bottom:10px!important;font-variant-numeric:tabular-nums}
+.answer.care .ans-h{color:#fff}.answer.care p{color:#e6eefa!important}
 .ans-h{font-size:clamp(22px,2.6vw,30px)!important;margin:0 0 8px!important;font-weight:700!important}
 .answer p{margin-bottom:20px!important}
 /* bento hero */
@@ -238,7 +243,10 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .b-text .ask{margin:0;width:100%;max-width:560px}
 .b-text .try{margin:12px 0 0!important}
 .b-text .answer{margin:0;max-width:560px}
+.b-text .row{justify-content:flex-start}
+.echo{font:600 14px/1.4 Inter,sans-serif;color:#9fc6ff!important;margin:0 0 8px!important}
 .bento .duo{border-radius:30px;box-shadow:0 30px 60px rgb(0 10 30/.35)}
+@media(hover:hover){.bento .duo::after{opacity:.55}.bento .duo img{filter:contrast(1.12) brightness(.9) saturate(.9)}}
 .b-p1{grid-column:8/13;grid-row:1/3;
  -webkit-mask:radial-gradient(circle var(--r) at 0 calc(100% - var(--rowb) - 7px),#0000 98%,#000);mask:radial-gradient(circle var(--r) at 0 calc(100% - var(--rowb) - 7px),#0000 98%,#000)}
 .b-p2{grid-column:1/5;grid-row:2}
@@ -327,10 +335,10 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 }
 /* page switching: a navy panel sweeps across */
 section.page{display:none}section.page.on{display:block}
-.wipe{position:fixed;inset:0;z-index:50;background:var(--navy);pointer-events:none;clip-path:inset(0 100% 0 0)}
+.wipe{position:fixed;inset:0;z-index:50;background:var(--navy);pointer-events:none;clip-path:circle(0 at var(--wx,50%) var(--wy,50%));opacity:0}
 .wipe svg{position:absolute;left:50%;top:50%;width:160px;translate:-50% -50%;color:#fff;opacity:0}
-.wipe.go{animation:wipe .9s var(--ease) both}.wipe.go svg{animation:wmark .9s ease both}
-@keyframes wipe{0%{clip-path:inset(0 100% 0 0)}45%,55%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}
+.wipe.go{animation:wipe .95s cubic-bezier(.7,0,.2,1) both}.wipe.go svg{animation:wmark .9s ease both}
+@keyframes wipe{0%{clip-path:circle(0 at var(--wx,50%) var(--wy,50%));opacity:1}44%{clip-path:circle(150vmax at var(--wx,50%) var(--wy,50%));opacity:1}60%{opacity:1}100%{clip-path:circle(150vmax at var(--wx,50%) var(--wy,50%));opacity:0}}
 @keyframes wmark{0%,25%{opacity:0}45%,55%{opacity:1}75%,100%{opacity:0}}
 /* hero entrance: letters of the wordmark rise one after another */
 .page.on .logo-xl .L{animation:letter .9s var(--ease) backwards}
@@ -399,9 +407,10 @@ section.page{display:none}section.page.on{display:block}
    <button class="btn white" type="submit">Map it</button>
   </form>
   <div class="answer" id="answer" aria-live="polite"><div>
+   <p class="echo" id="ansEcho"></p>
    <h2 class="ans-h" id="ansField"></h2>
    <p id="ansText"></p>
-   <div class="row"><a class="btn white" href="#contact">Join RHRC</a><a class="tlink" href="#research">See the full path</a></div>
+   <div class="row" id="ansActs"><a class="btn white" href="#contact">Join RHRC</a><a class="tlink" href="#research">See the full path</a></div>
   </div></div>
   <p class="try" id="askTry">Try one: <button type="button" data-q="Why do some people never catch colds?">Why do some people never catch colds?</button></p>
  </div>
@@ -607,6 +616,7 @@ section.page{display:none}section.page.on{display:block}
  <div class="legal"><span>© 2026 Regina High School Research Club</span><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a></div>
 </div></footer>
 
+<script src="sorter.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script>
 addEventListener('DOMContentLoaded',()=>{if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){window.lenis=new Lenis({duration:1.1,smoothWheel:true});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}});
@@ -718,11 +728,12 @@ const MAP=(()=>{const cv=document.getElementById('map');if(!cv)return null;const
   for(const p of pins){const g=Math.min(1,(t-p.t)/.8);const e=1-Math.pow(1-g,3);const px=p.px*pv._w,py=p.py*pv._h;
    c2.globalAlpha=e;c2.fillStyle='#fff';c2.beginPath();c2.arc(px,py,5,0,7);c2.fill();
    c2.strokeStyle='rgba(255,255,255,.75)';c2.lineWidth=1.2;c2.beginPath();c2.arc(px,py,11+2.5*Math.sin(t*2.4+p.t),0,7);c2.stroke();
-   const txt=p.q.length>38?p.q.slice(0,37)+'…':p.q;const tw=c2.measureText(txt).width;
-   let bx=px+(p.side*22),ly=py-34;if(p.side<0)bx-=tw+22;bx=Math.max(8,Math.min(pv._w-tw-30,bx));
-   c2.beginPath();c2.moveTo(px,py);c2.lineTo(p.side>0?bx:bx+tw+22,ly);c2.stroke();
-   c2.fillStyle='rgba(11,39,79,.9)';c2.beginPath();c2.roundRect(bx,ly-16,tw+22,30,15);c2.fill();c2.strokeStyle='rgba(255,255,255,.4)';c2.stroke();
-   c2.fillStyle='#fff';c2.fillText(txt,bx+11,ly+4);c2.globalAlpha=1}
+   const txt=p.q.length>40?p.q.slice(0,39)+'…':p.q;c2.font='600 13px Inter,system-ui,sans-serif';const tw1=c2.measureText(txt).width;c2.font='600 11px Inter,system-ui,sans-serif';const tag=(p.tag||'').toUpperCase();const tw2=c2.measureText(tag).width+tag.length*.6;const tw=Math.max(tw1,tw2);
+   let bx=px+(p.side*22),ly=py-44;if(p.side<0)bx-=tw+26;bx=Math.max(8,Math.min(pv._w-tw-34,bx));
+   c2.beginPath();c2.moveTo(px,py);c2.lineTo(p.side>0?bx:bx+tw+26,ly+8);c2.stroke();
+   c2.fillStyle='rgba(8,30,64,.92)';c2.beginPath();c2.roundRect(bx,ly-18,tw+26,46,14);c2.fill();c2.strokeStyle='rgba(255,255,255,.35)';c2.stroke();
+   c2.fillStyle='#9fc6ff';c2.font='700 11px Inter,system-ui,sans-serif';if(c2.letterSpacing!==undefined)c2.letterSpacing='.6px';c2.fillText(tag,bx+13,ly-1);if(c2.letterSpacing!==undefined)c2.letterSpacing='0px';
+   c2.fillStyle='#fff';c2.font='600 13px Inter,system-ui,sans-serif';c2.fillText(txt,bx+13,ly+17);c2.globalAlpha=1}
  };
  const loop=now=>{const t=(now-t0)/1000;mx+=(tmx-mx)*.08;my+=(tmy-my)*.08;for(let i=ripples.length-1;i>=0;i--)if(t-ripples[i].t>5)ripples.splice(i,1);draw(t);if(run)raf=requestAnimationFrame(loop)};
  const start=()=>{if(run||RM)return;run=true;raf=requestAnimationFrame(loop)};const stop=()=>{run=false;cancelAnimationFrame(raf)};
@@ -733,12 +744,12 @@ const MAP=(()=>{const cv=document.getElementById('map');if(!cv)return null;const
  hero.addEventListener('pointerleave',()=>{tmx=-9;tmy=-9;mx=-9;my=-9});
  new IntersectionObserver(es=>es[0].isIntersecting&&!document.hidden?start():stop()).observe(hero);
  document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
- return{pin(q,ox,oy){const t=(performance.now()-t0)/1000;const pr=pv.getBoundingClientRect();const tgt=document.getElementById('bp1');const tr=tgt.getBoundingClientRect();
+ return{pin(q,tag,ox,oy){const t=(performance.now()-t0)/1000;const pr=pv.getBoundingClientRect();const tgt=document.getElementById('bp1');const tr=tgt.getBoundingClientRect();
    let area=tr.width>40?tr:document.getElementById('askQ').getBoundingClientRect();
    const fx=.25+Math.random()*.5,fy=area===tr?(innerWidth<761?.45:.22)+pins.length%3*(innerWidth<761?.16:.22)+Math.random()*.05:-1.6;
    const ax=area.left+area.width*fx,ay=area===tr?area.top+area.height*fy:area.top-40-Math.random()*40;
    const side=ax-pr.left>pr.width*.6?-1:1;
-   pins.push({q,px:(ax-pr.left)/pr.width,py:(ay-pr.top)/pr.height,t,side});if(pins.length>3)pins.shift();
+   pins.push({q,tag,px:(ax-pr.left)/pr.width,py:(ay-pr.top)/pr.height,t,side});if(pins.length>3)pins.shift();
    const r=cv.getBoundingClientRect();ripples.push({x:ox-r.left,y:oy-r.top,t});hills.push({x:(ox-r.left)/W,y:(oy-r.top)/H,a:.5,s:.1,born:t});if(hills.length>12)hills.splice(6,1);
    draw(t+(RM?2:0))}}
 })();
@@ -757,19 +768,21 @@ const FIELDS=[
  {key:'soc',name:'Social sciences and humanities',ex:['Why do some students stop reading for fun?','How did Regina\'s neighbourhoods get their shape?','Does social media change how teens vote?'],
   words:'people society history why culture language school students teens economy money price job vote politic law city community art music book read behaviour behavior friend family religion war',
   how:'You could run a survey, analyse records or interview people, with a mentor helping you design questions that give honest answers.'}];
-const classify=q=>{const w=q.toLowerCase().replace(/[^a-z\s]/g,' ').split(/\s+/).filter(Boolean);let best=null,score=0;
- for(const f of FIELDS){let s=0;for(const x of w){if(x.length<3)continue;for(const k of f.words.split(' '))if(k.length>2&&(x===k||x.startsWith(k)||k.startsWith(x)&&x.length>3))s++}if(s>score){score=s;best=f}}return best};
 {const form=document.getElementById('ask'),inp=document.getElementById('askQ'),ans=document.getElementById('answer');
  const samples=['Why do some people never catch colds?','Which insulation keeps a Regina winter out best?','Can AI predict when the bus will be late?','Why do some students stop reading for fun?'];
  let si=0;const tryBtn=document.querySelector('#askTry button');
  const rot=()=>{si=(si+1)%samples.length;tryBtn.textContent=samples[si];tryBtn.dataset.q=samples[si]};setInterval(()=>{if(document.activeElement!==inp)rot()},5000);
  tryBtn.addEventListener('click',()=>{inp.value=tryBtn.dataset.q;form.requestSubmit()});
  form.addEventListener('submit',e=>{e.preventDefault();const q=inp.value.trim();
-  if(q.length<6){inp.focus();toast('Type a question first, even a rough one.');return}
-  const f=classify(q);const r=inp.getBoundingClientRect();
-  document.getElementById('ansField').textContent=f?`That's a ${f.name.toLowerCase()} question.`:'That could become research in more than one field.';
-  document.getElementById('ansText').textContent=f?f.how:'Good questions often cross fields. At RHRC you would narrow it down with a mentor until it is something you can actually test.';
-  ans.classList.add('open');document.getElementById('askTry').hidden=true;MAP&&MAP.pin(q,r.left+r.width/2,r.top+r.height/2);toast('Your question is pinned to the map.');inp.value='';
+  const res=window.RHRCSort?RHRCSort.sort(q):{type:'open'};const out=window.RHRCSort?RHRCSort.respond(res):{h:'That could become research in more than one field.',t:'',pin:true};
+  if(res.type==='empty'){inp.focus();toast(out.toast);return}
+  const r=inp.getBoundingClientRect();
+  const nice=q.charAt(0).toUpperCase()+q.slice(1)+(/[?.!]$/.test(q)?'':'?');const echo=document.getElementById('ansEcho');echo.textContent=out.pin?`“${nice}”`:'';echo.hidden=!out.pin;
+  document.getElementById('ansField').textContent=out.h;document.getElementById('ansText').textContent=out.t;
+  ans.classList.toggle('care',!!out.care);document.getElementById('ansActs').hidden=!(out.pin||out.about);
+  ans.classList.add('open');document.getElementById('askTry').hidden=!!out.pin;
+  if(out.pin){MAP&&MAP.pin(nice,res.type==='field'?res.fieldName:'Open question',r.left+r.width/2,r.top+r.height/2);toast('Your question is pinned to the map.');inp.value=''}
+  else if(!out.care)inp.select();
  });}
 
 // ===== fields =====
@@ -814,6 +827,12 @@ const motion=(fromRoute)=>{pxEls=[...document.querySelectorAll('section.page.on 
  for(const h of document.querySelectorAll('section.page.on h1,section.page.on h2')){if(h.closest('.hero'))continue;delete h.dataset.w;
   const r=h.getBoundingClientRect();if(r.top<innerHeight){if(fromRoute)wipeText(h,.12)}else{h.classList.add('pre');mio.observe(h)}}};
 const parallax=()=>{const vh=innerHeight;for(const f of pxEls){const r=f.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const k=((r.top+r.height/2)-vh/2)/vh;f.firstElementChild.style.translate=`0 ${(k*-6).toFixed(2)}%`}};
+// colour spotlight + magnetic buttons + click origin for page changes
+if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ document.addEventListener('pointermove',e=>{const d=e.target.closest&&e.target.closest('.duo');if(d){const r=d.getBoundingClientRect();d.style.setProperty('--mx',(e.clientX-r.left)+'px');d.style.setProperty('--my',(e.clientY-r.top)+'px')}
+  const b=e.target.closest&&e.target.closest('.btn:not([type=submit])');document.querySelectorAll('.btn.mag').forEach(x=>{if(x!==b){x.classList.remove('mag');x.style.translate=''}});
+  if(b){const r=b.getBoundingClientRect();const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);b.classList.add('mag');b.style.translate=`${Math.max(-8,Math.min(8,dx*.2)).toFixed(1)}px ${Math.max(-6,Math.min(6,dy*.3)).toFixed(1)}px`}},{passive:true});}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(a){const w=document.getElementById('wipe');w.style.setProperty('--wx',e.clientX+'px');w.style.setProperty('--wy',e.clientY+'px')}},true);
 const pages=['home','research','grants','team','newsletter','calendar','contact'];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const meta={home:['RHRC | Regina High School Research Club','The Regina High School Research Club (RHRC) is a student-led organization connecting Regina high school students with university researchers.'],
