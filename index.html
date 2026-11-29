@@ -82,7 +82,7 @@ header.scrolled{box-shadow:0 6px 24px rgb(6 25 60/.08)}
 .tlink{font:700 15px Montserrat,sans-serif;color:inherit;text-underline-offset:6px;text-decoration-thickness:1.5px;transition:color .25s,text-decoration-color .25s,text-underline-offset .3s var(--ease)}
 .tlink:hover{color:var(--vivid2);text-decoration-color:var(--vivid2);text-underline-offset:9px}
 .navy .tlink:hover,.hero .tlink:hover{color:#8fb4ff}
-a:not(.btn):not(.tlink):not(.brand):hover{color:var(--vivid2)}
+a:not(.btn):not(.tlink):not(.brand):not(.soc a):hover{color:var(--vivid2)}
 :is(a,button,input,select):focus-visible{outline:3px solid #7fb6ff;outline-offset:3px}
 .menu{position:relative}
 .menu>button{background:transparent;color:var(--ink);border-color:var(--line);padding:0 18px}
@@ -133,9 +133,15 @@ figcaption{font-size:13px;color:var(--mut);padding-top:10px}
 /* gallery */
 .gal{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:260px 260px;gap:14px;margin-top:34px}
 .gal .duo{border-radius:14px}.gal .g1{grid-row:span 2}.gal .g4{grid-column:span 2}
-.follow{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:baseline}
-.follow a{font:700 clamp(20px,2.4vw,26px) Montserrat,sans-serif;color:var(--ink);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .45s var(--ease)}
-.follow a:hover{background-size:100% 2px}
+.follow{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.soc{display:flex;gap:10px;align-items:center;--sbg:var(--bg)}
+.soc a{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:1.5px solid var(--line);color:var(--ink);transition:transform .35s var(--ease),background .3s,color .3s,border-color .3s}
+.soc svg{width:22px;height:22px}
+.soc a:hover,.soc a:focus-visible{transform:translateY(-3px);background:var(--vivid);border-color:var(--vivid);color:#fff;--sbg:var(--vivid)}
+.soc.lg a{width:56px;height:56px;border-radius:16px}.soc.lg svg{width:26px;height:26px}
+.soc.ft{margin:4px 0 14px;--sbg:var(--navy)}.soc.ft a{border-color:rgb(255 255 255/.25);color:#fff}.soc.ft a:hover{background:#fff;color:var(--navy);border-color:#fff;--sbg:#fff}
+dd .soc{margin-top:-6px}
+
 /* donate band */
 .give{display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:28px;align-items:center}
 /* inner page header */
@@ -552,7 +558,7 @@ section.page{display:none}section.page.on{display:block}
    <p class="echo" id="ansEcho"></p>
    <h2 class="ans-h" id="ansField"></h2>
    <p id="ansText"></p>
-   <div class="row" id="ansActs"><a class="btn white" href="#contact">Join RHRC</a><a class="tlink" href="#research">See the full path</a></div>
+   <div class="row" id="ansActs"><a class="btn white" href="#contact" data-join>Join RHRC</a><a class="tlink" href="#research">See the full path</a></div>
   </div></div>
   <p class="try" id="askTry"><span class="try-l">Try one:</span> <button type="button" data-q="Why do some people never catch colds?">Why do some people never catch colds?</button></p>
  </div>
@@ -638,7 +644,7 @@ section.page{display:none}section.page.on{display:block}
  <div class="band"><div class="wrap">
   <div class="head"><h2 style="margin:0">From the first cohort</h2><p class="lead hov">Hover a photo to see it in full colour.</p></div>
   <div class="gal" id="gal"></div>
-  <div class="follow"><span class="small">Follow along</span><a href="https://www.instagram.com/rhrc.yqr/" target="_blank" rel="noopener">Instagram @rhrc.yqr</a><a href="https://www.linkedin.com/company/regina-highschool-research-club-rhrc/" target="_blank" rel="noopener">LinkedIn</a></div>
+  <div class="follow"><span class="small">Follow along</span><div class="soc lg"><a href="https://www.instagram.com/rhrc.yqr/" target="_blank" rel="noopener" aria-label="RHRC on Instagram (opens in a new tab)" title="Instagram @rhrc.yqr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.25" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/company/regina-highschool-research-club-rhrc/" target="_blank" rel="noopener" aria-label="RHRC on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="currentColor"/><path style="fill:var(--sbg,#fff)" d="M7 10h2.6v7.5H7zM8.3 6.2a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM11.2 10h2.5v1.1c.4-.7 1.3-1.3 2.6-1.3 2.4 0 2.9 1.5 2.9 3.5v4.2h-2.6v-3.7c0-.9 0-2-1.3-2s-1.5 1-1.5 2v3.7h-2.6z"/></svg></a><a href="mailto:rhrc.yqr@gmail.com" aria-label="Email RHRC" title="rhrc.yqr@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3.5 7 8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a></div></div>
  </div></div>
 
  <div class="band navy topo alt" id="donate"><div class="wrap give">
@@ -702,7 +708,7 @@ section.page{display:none}section.page.on{display:block}
 
  <div class="band navy"><div class="wrap give">
   <div><h2>Want to get involved?</h2><p class="lead" style="margin:0">Join as a member, or help run RHRC as a future executive.</p></div>
-  <div><a class="btn white" href="#contact">Join RHRC</a></div>
+  <div><a class="btn white" href="#contact" data-join>Join RHRC</a></div>
  </div></div>
 </section>
 
@@ -765,12 +771,11 @@ section.page{display:none}section.page.on{display:block}
   <div>
    <dl>
     <dt>Email</dt><dd><a href="mailto:rhrc.yqr@gmail.com">rhrc.yqr@gmail.com</a></dd>
-    <dt>Instagram</dt><dd><a href="https://www.instagram.com/rhrc.yqr/" target="_blank" rel="noopener">@rhrc.yqr</a></dd>
-    <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/company/regina-highschool-research-club-rhrc/" target="_blank" rel="noopener">Regina Highschool Research Club</a></dd>
+    <dt>Socials</dt><dd><div class="soc "><a href="https://www.instagram.com/rhrc.yqr/" target="_blank" rel="noopener" aria-label="RHRC on Instagram (opens in a new tab)" title="Instagram @rhrc.yqr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.25" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/company/regina-highschool-research-club-rhrc/" target="_blank" rel="noopener" aria-label="RHRC on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="currentColor"/><path style="fill:var(--sbg,#fff)" d="M7 10h2.6v7.5H7zM8.3 6.2a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM11.2 10h2.5v1.1c.4-.7 1.3-1.3 2.6-1.3 2.4 0 2.9 1.5 2.9 3.5v4.2h-2.6v-3.7c0-.9 0-2-1.3-2s-1.5 1-1.5 2v3.7h-2.6z"/></svg></a><a href="mailto:rhrc.yqr@gmail.com" aria-label="Email RHRC" title="rhrc.yqr@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3.5 7 8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a></div></dd>
     <dt>Meetings</dt><dd>Weekly, 5:30 to 7:30 pm, in <span data-place>Room 209, Research and Innovation Centre, University of Regina</span>. <a href="#calendar" data-jump="where">See where it is</a></dd>
     <dt>Schools</dt><dd>Founded at Campbell Collegiate in Regina Public Schools, with staff advisor Paul G. Students from any Regina school can join, and we'd love help starting a chapter at yours.</dd>
    </dl>
-   <a class="btn" style="margin-top:30px" href="mailto:rhrc.yqr@gmail.com?subject=I%20want%20to%20join%20RHRC">Email us to join</a>
+   <a class="btn" style="margin-top:30px" href="mailto:rhrc.yqr@gmail.com?subject=I%20want%20to%20join%20RHRC" data-join>Email us to join</a>
   </div>
   <figure class="duo" style="border-radius:18px;aspect-ratio:5/6"><img decoding="async" src="img/ric.webp" alt="Research and Innovation Centre sign at the University of Regina" loading="lazy"></figure>
  </div>
@@ -785,14 +790,14 @@ section.page{display:none}section.page.on{display:block}
 <footer class="band navy topo"><canvas class="horizon" data-ascii="ridge" data-fs="8" aria-hidden="true"></canvas><div class="wrap foot">
  <div><svg class="logo-f" viewBox="0 0 1054 482" aria-hidden="true"><use href="#rhrc-full"/></svg><p>A student-led research club in Regina, Saskatchewan.</p></div>
  <div><h3>Explore</h3><ul><li><a href="#research">Research</a></li><li><a href="#grants">Grants</a></li><li><a href="#team">Meet the Team</a></li><li><a href="#newsletter">Newsletter</a></li><li><a href="#calendar">Calendar</a></li></ul></div>
- <div><h3>Connect</h3><ul><li><a href="mailto:rhrc.yqr@gmail.com">rhrc.yqr@gmail.com</a></li><li><a href="https://www.instagram.com/rhrc.yqr/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/company/regina-highschool-research-club-rhrc/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="#contact">Schools &amp; Contact</a></li></ul></div>
+ <div><h3>Connect</h3><div class="soc ft"><a href="https://www.instagram.com/rhrc.yqr/" target="_blank" rel="noopener" aria-label="RHRC on Instagram (opens in a new tab)" title="Instagram @rhrc.yqr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.25" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/company/regina-highschool-research-club-rhrc/" target="_blank" rel="noopener" aria-label="RHRC on LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="currentColor"/><path style="fill:var(--sbg,#fff)" d="M7 10h2.6v7.5H7zM8.3 6.2a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM11.2 10h2.5v1.1c.4-.7 1.3-1.3 2.6-1.3 2.4 0 2.9 1.5 2.9 3.5v4.2h-2.6v-3.7c0-.9 0-2-1.3-2s-1.5 1-1.5 2v3.7h-2.6z"/></svg></a><a href="mailto:rhrc.yqr@gmail.com" aria-label="Email RHRC" title="rhrc.yqr@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3.5 7 8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a></div><ul><li><a href="mailto:rhrc.yqr@gmail.com">rhrc.yqr@gmail.com</a></li><li><a href="#contact">Schools &amp; Contact</a></li></ul></div>
  <!-- Reserved: Google AdSense / sponsor slot (to be explored) -->
  <div class="legal"><span>© 2026 Regina High School Research Club</span><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a></div>
 </div></footer>
 
-<script src="sorter.js?v=2611282139"></script>
-<script src="ascii.js?v=2611282139"></script>
-<script src="vendor/lenis.min.js?v=2611282139" defer></script>
+<script src="sorter.js?v=2611290951"></script>
+<script src="ascii.js?v=2611290951"></script>
+<script src="vendor/lenis.min.js?v=2611290951" defer></script>
 <script>
 addEventListener('DOMContentLoaded',()=>{if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){window.lenis=new Lenis({duration:1.1,smoothWheel:true});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}});
 </script>
@@ -868,6 +873,10 @@ document.getElementById('teamList').innerHTML=team.map(([g,ps],gi)=>`<div class=
  let sx=null,sy=0;stage.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
  stage.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)go(cur+(dx<0?1:-1),dx<0?1:-1)});
  stage.addEventListener('pointercancel',()=>{sx=null})}
+
+// the sign-up form: paste its link here and every Join button opens it in a new tab
+const JOIN_URL='';
+if(JOIN_URL)for(const a of document.querySelectorAll('[data-join]')){a.href=JOIN_URL;a.target='_blank';a.rel='noopener';if(/Email us/.test(a.textContent))a.textContent='Sign up to join'}
 
 // meeting places: change PLACE (or give an event its own place) and the page follows
 const PLACES={
