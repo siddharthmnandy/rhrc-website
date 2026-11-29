@@ -714,9 +714,9 @@ section.page{display:none}section.page.on{display:block}
  <div class="legal"><span>© 2026 Regina High School Research Club</span><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a></div>
 </div></footer>
 
-<script src="sorter.js?v=2611281951"></script>
-<script src="ascii.js?v=2611281951"></script>
-<script src="vendor/lenis.min.js?v=2611281951" defer></script>
+<script src="sorter.js?v=2611282009"></script>
+<script src="ascii.js?v=2611282009"></script>
+<script src="vendor/lenis.min.js?v=2611282009" defer></script>
 <script>
 addEventListener('DOMContentLoaded',()=>{if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){window.lenis=new Lenis({duration:1.1,smoothWheel:true});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}});
 </script>
@@ -796,8 +796,11 @@ const wipeText=(el,delay=0)=>{if(el.dataset.w)return;el.dataset.w=1;el.classList
  setTimeout(()=>{el.innerHTML=orig;el.classList.remove('wiping')},(delay+.75+lines.length*.09)*1000+120)};
 let mio=null,pxEls=[];
 // toasts
-const toast=msg=>{const box=document.getElementById('toasts');const t=document.createElement('div');t.className='toast';const s=document.createElement('span');s.textContent=msg;t.append(s);box.append(t);
- while(box.children.length>3)box.firstElementChild.remove();setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),360)},3800)};
+const toast=msg=>{const box=document.getElementById('toasts');
+ // the same message again just stays up longer instead of stacking
+ let t=[...box.children].find(x=>!x.classList.contains('out')&&x.textContent===msg);
+ if(!t){t=document.createElement('div');t.className='toast';const s=document.createElement('span');s.textContent=msg;t.append(s);box.append(t)}
+ while(box.children.length>3)box.firstElementChild.remove();clearTimeout(t._hide);t._hide=setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),360)},3800)};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // live contour map
@@ -812,6 +815,14 @@ const MAP=(()=>{const cv=document.getElementById('map');if(!cv)return null;const
   for(const r of ripples){const dx=x-r.x,dy=y-r.y;const d=Math.sqrt(dx*dx+dy*dy)-(t-r.t)*260;const age=t-r.t;z+=.22*Math.exp(-d*d/1800)*Math.exp(-age*.9)}
   if(mx>-1){const dx=(x-mx)/H,dy=(y-my)/H;z+=.16*Math.exp(-(dx*dx+dy*dy)/(2*.012))}
   return z};
+ // pins ride on the first hero photo, so they move with it when the layout shifts
+ const host=()=>{const pr=pv.getBoundingClientRect(),tr=document.getElementById('bp1').getBoundingClientRect();return tr.width>40?{x:tr.left-pr.left,y:tr.top-pr.top,w:tr.width,h:tr.height,photo:1}:{x:0,y:0,w:pr.width,h:pr.height}};
+ const at=(o,H0)=>[H0.x+o.fx*H0.w,H0.y+o.fy*H0.h];
+ // where a pin's label sits: a rounded box above the dot, to its right (or left near the right edge)
+ const label=(p,px,py,H0=host())=>{const max=Math.max(22,Math.min(40,Math.floor((H0.w-60)/7.4)));const txt=p.q.length>max?p.q.slice(0,max-1).trimEnd()+'…':p.q,tag=(p.tag||'').toUpperCase();
+  if(p.tw==null||p.tmax!==max){pcx.font='600 13px Inter,system-ui,sans-serif';const a=pcx.measureText(txt).width;pcx.font='700 11px Inter,system-ui,sans-serif';p.tw=Math.min(H0.w-36,Math.max(a,pcx.measureText(tag).width+tag.length*.6));p.tmax=max}
+  const tw=p.tw;let bx=px+p.side*22;if(p.side<0)bx-=tw+26;bx=Math.max(H0.x+6,Math.min(H0.x+H0.w-tw-32,bx));const ly=py-44;
+  return{bx,ly,tw,txt,tag,box:[bx,ly-18,bx+tw+26,ly+28]}};
  const draw=t=>{cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
   for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)vals[j*nx+i]=field(i*cell,j*cell,t);
   const L0=-.5,step=.055;
@@ -824,11 +835,10 @@ const MAP=(()=>{const cv=document.getElementById('map');if(!cv)return null;const
    cx.strokeStyle=major?'rgba(255,255,255,.34)':'rgba(255,255,255,.14)';cx.lineWidth=major?1.3:1;cx.stroke()}
   // pins (drawn on the layer above the photos)
   const c2=pcx;c2.setTransform(dpr,0,0,dpr,0,0);c2.clearRect(0,0,pv._w,pv._h);c2.font='600 13px Inter,system-ui,sans-serif';
-  for(const p of pins){const g=Math.min(1,(t-p.t)/.8);const e=1-Math.pow(1-g,3);const px=p.px*pv._w,py=p.py*pv._h;
+  const H0=host();for(const p of pins){const g=Math.min(1,(t-p.t)/.8);const e=1-Math.pow(1-g,3);const [px,py]=at(p,H0);
    c2.globalAlpha=e;c2.fillStyle='#fff';c2.beginPath();c2.arc(px,py,5,0,7);c2.fill();
    c2.strokeStyle='rgba(255,255,255,.75)';c2.lineWidth=1.2;c2.beginPath();c2.arc(px,py,11+2.5*Math.sin(t*2.4+p.t),0,7);c2.stroke();
-   const txt=p.q.length>40?p.q.slice(0,39)+'…':p.q;c2.font='600 13px Inter,system-ui,sans-serif';const tw1=c2.measureText(txt).width;c2.font='600 11px Inter,system-ui,sans-serif';const tag=(p.tag||'').toUpperCase();const tw2=c2.measureText(tag).width+tag.length*.6;const tw=Math.max(tw1,tw2);
-   let bx=px+(p.side*22),ly=py-44;if(p.side<0)bx-=tw+26;bx=Math.max(8,Math.min(pv._w-tw-34,bx));
+   const {bx,ly,tw,txt,tag}=label(p,px,py,H0);
    c2.beginPath();c2.moveTo(px,py);c2.lineTo(p.side>0?bx:bx+tw+26,ly+8);c2.stroke();
    c2.fillStyle='rgba(8,30,64,.92)';c2.beginPath();c2.roundRect(bx,ly-18,tw+26,46,14);c2.fill();c2.strokeStyle='rgba(255,255,255,.35)';c2.stroke();
    c2.fillStyle='#9fc6ff';c2.font='700 11px Inter,system-ui,sans-serif';if(c2.letterSpacing!==undefined)c2.letterSpacing='.6px';c2.fillText(tag,bx+13,ly-1);if(c2.letterSpacing!==undefined)c2.letterSpacing='0px';
@@ -843,12 +853,27 @@ const MAP=(()=>{const cv=document.getElementById('map');if(!cv)return null;const
  hero.addEventListener('pointerleave',()=>{tmx=-9;tmy=-9;mx=-9;my=-9});
  new IntersectionObserver(es=>es[0].isIntersecting&&!document.hidden?start():stop()).observe(hero);
  document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
- return{pin(q,tag,ox,oy){const t=(performance.now()-t0)/1000;const pr=pv.getBoundingClientRect();const tgt=document.getElementById('bp1');const tr=tgt.getBoundingClientRect();
-   let area=tr.width>40?tr:document.getElementById('askQ').getBoundingClientRect();
-   const fx=.25+Math.random()*.5,fy=area===tr?(innerWidth<761?.45:.22)+pins.length%3*(innerWidth<761?.16:.22)+Math.random()*.05:-1.6;
-   const ax=area.left+area.width*fx,ay=area===tr?area.top+area.height*fy:area.top-40-Math.random()*40;
-   const side=ax-pr.left>pr.width*.6?-1:1;
-   pins.push({q,tag,px:(ax-pr.left)/pr.width,py:(ay-pr.top)/pr.height,t,side});if(pins.length>3)pins.shift();
+ // every new pin gets a spot whose dot and label stay clear of the pins already there
+ const MAXP=()=>innerWidth<761?3:5;
+ const place=(q,tag)=>{const pr=pv.getBoundingClientRect(),PW=pr.width;const H0=host();const onPhoto=!!H0.photo;
+  const A=onPhoto?{l:H0.x+22,r:H0.x+H0.w-22,t:H0.y+72,b:H0.y+H0.h-22}:(()=>{const q2=document.getElementById('askQ').getBoundingClientRect();return{l:q2.left-pr.left,r:q2.right-pr.left,t:q2.top-pr.top-110,b:q2.top-pr.top-30}})();
+  if(A.b<A.t)A.b=A.t;
+  const gap=12,hit=(m,n)=>m[0]<n[2]+gap&&n[0]<m[2]+gap&&m[1]<n[3]+gap&&n[1]<m[3]+gap;
+  const bd=document.querySelector('.badge'),br=bd&&bd.offsetWidth?bd.getBoundingClientRect():null;
+  const fixed=br?[{x:-1e4,y:-1e4,box:[br.left-pr.left,br.top-pr.top,br.right-pr.left,br.bottom-pr.top],dot:[-1e4,-1e4,-1e4,-1e4]}]:[];
+  const others=()=>fixed.concat(pins.map(o=>{const [ox,oy]=at(o,H0);return{x:ox,y:oy,box:label(o,ox,oy,H0).box,dot:[ox-14,oy-14,ox+14,oy+14]}}));
+  for(let tries=0;tries<=pins.length;tries++){const os=others();let best=null,bestScore=-1;
+   for(let k=0;k<120;k++){const x=A.l+(A.r-A.l)*((k%12)+Math.random())/12,y=A.t+(A.b-A.t)*(Math.floor(k/12)+Math.random())/10;
+    const p={q,tag,side:x>H0.x+H0.w*.55?-1:1};const L=label(p,x,y,H0);const dot=[x-14,y-14,x+14,y+14];
+    if(L.box[1]<4||(onPhoto&&(L.box[0]<H0.x+4||L.box[2]>H0.x+H0.w-4)))continue;
+    if(os.some(o=>hit(L.box,o.box)||hit(L.box,o.dot)||hit(dot,o.box)||hit(dot,o.dot)))continue;
+    const near=os.filter(o=>o.x>-1e3);const score=near.length?Math.min(...near.map(o=>Math.hypot(o.x-x,o.y-y))):Math.random();
+    if(score>bestScore){bestScore=score;best={...p,fx:(x-H0.x)/H0.w,fy:(y-H0.y)/H0.h}}}
+   if(best)return best;pins.shift()}
+  return{q,tag,side:1,fx:.3,fy:.5}};
+ return{pin(q,tag,ox,oy){const t=(performance.now()-t0)/1000;
+   while(pins.length>=MAXP())pins.shift();
+   pins.push({...place(q,tag),t});
    const r=cv.getBoundingClientRect();ripples.push({x:ox-r.left,y:oy-r.top,t});hills.push({x:(ox-r.left)/W,y:(oy-r.top)/H,a:.5,s:.1,born:t});if(hills.length>12)hills.splice(6,1);
    draw(t+(RM?2:0))}}
 })();
