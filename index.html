@@ -875,7 +875,7 @@ document.getElementById('teamList').innerHTML=team.map(([g,ps],gi)=>`<div class=
  stage.addEventListener('pointercancel',()=>{sx=null})}
 
 // the sign-up form: paste its link here and every Join button opens it in a new tab
-const JOIN_URL='';
+const JOIN_URL='https://docs.google.com/forms/d/e/1FAIpQLScK09DLKII-GkShAckyRwAkTpA6lYtCj9JxRdPYEH6EeqqXvg/viewform';
 if(JOIN_URL)for(const a of document.querySelectorAll('[data-join]')){a.href=JOIN_URL;a.target='_blank';a.rel='noopener';if(/Email us/.test(a.textContent))a.textContent='Sign up to join'}
 
 // meeting places: change PLACE (or give an event its own place) and the page follows
