@@ -495,7 +495,7 @@ section.page{display:none}section.page.on{display:block}
    <p id="ansText"></p>
    <div class="row" id="ansActs"><a class="btn white" href="#contact">Join RHRC</a><a class="tlink" href="#research">See the full path</a></div>
   </div></div>
-  <p class="try" id="askTry">Try one: <button type="button" data-q="Why do some people never catch colds?">Why do some people never catch colds?</button></p>
+  <p class="try" id="askTry"><span class="try-l">Try one:</span> <button type="button" data-q="Why do some people never catch colds?">Why do some people never catch colds?</button></p>
  </div>
    <figure class="duo b-p1" id="bp1"><img decoding="async" src="img/welcome.webp" alt="An RHRC executive welcoming members beside a slide reading Welcome to rhrc" style="object-position:38% 50%" fetchpriority="high"></figure>
    <figure class="duo b-p2"><img decoding="async" src="img/speaker-mic.webp" alt="An RHRC executive speaking at Cohort 1 Launch Day" style="object-position:50% 30%"><figcaption class="tagc">Launch Day, Nov 20</figcaption></figure>
@@ -714,9 +714,9 @@ section.page{display:none}section.page.on{display:block}
  <div class="legal"><span>© 2026 Regina High School Research Club</span><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a></div>
 </div></footer>
 
-<script src="sorter.js?v=2611281949"></script>
-<script src="ascii.js?v=2611281949"></script>
-<script src="vendor/lenis.min.js?v=2611281949" defer></script>
+<script src="sorter.js?v=2611281951"></script>
+<script src="ascii.js?v=2611281951"></script>
+<script src="vendor/lenis.min.js?v=2611281951" defer></script>
 <script>
 addEventListener('DOMContentLoaded',()=>{if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){window.lenis=new Lenis({duration:1.1,smoothWheel:true});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}});
 </script>
@@ -868,10 +868,17 @@ const FIELDS=[
   words:'people society history why culture language school students teens economy money price job vote politic law city community art music book read behaviour behavior friend family religion war',
   how:'You could run a survey, analyse records or interview people, with a mentor helping you design questions that give honest answers.'}];
 {const form=document.getElementById('ask'),inp=document.getElementById('askQ'),ans=document.getElementById('answer');
- const samples=['Why do some people never catch colds?','Which insulation keeps a Regina winter out best?','Can AI predict when the bus will be late?','Why do some students stop reading for fun?'];
- let si=0;const tryBtn=document.querySelector('#askTry button');
- const rot=()=>{si=(si+1)%samples.length;tryBtn.textContent=samples[si];tryBtn.dataset.q=samples[si]};setInterval(()=>{if(document.activeElement!==inp)rot()},5000);
- tryBtn.addEventListener('click',()=>{inp.value=tryBtn.dataset.q;form.requestSubmit()});
+ // suggestions keep coming, picked from whichever field has the emptiest bar
+ const extra=['Why do some people never catch colds?','Does caffeine change how fast we react?','Why do some kids get more allergies than others?','Does music help you remember what you study?','Could solar panels work through a Saskatchewan winter?','Can we teach a computer to spot potholes?','Can a phone app tell when a plant needs water?','Can AI predict when the bus will be late?','Why do people trust some news more than others?','Do part-time jobs change how students do in school?'];
+ const byField={health:[],phys:[],comp:[],soc:[]};
+ for(const q of [...extra,...FIELDS.flatMap(f=>f.ex)]){const f=window.RHRCSort?RHRCSort.sort(q).field:null;if(f in byField&&!byField[f].includes(q))byField[f].push(q)}
+ const used=new Set();let turn=0;const tryBtn=document.querySelector('#askTry button');
+ const nextTry=()=>{const counts=window.__tallyCounts||{};const keys=Object.keys(byField).filter(k=>byField[k].length);
+  const low=Math.min(...keys.map(k=>counts[k]||0));const open=keys.filter(k=>(counts[k]||0)===low);const k=open[turn++%open.length];
+  let left=byField[k].filter(q=>!used.has(q));if(!left.length){byField[k].forEach(q=>used.delete(q));left=byField[k]}
+  const q=left[Math.floor(Math.random()*left.length)];tryBtn.textContent=q;tryBtn.dataset.q=q};
+ nextTry();setInterval(()=>{if(document.activeElement!==inp&&!tryBtn.matches(':hover'))nextTry()},6000);
+ tryBtn.addEventListener('click',()=>{used.add(tryBtn.dataset.q);inp.value=tryBtn.dataset.q;form.requestSubmit()});
  form.addEventListener('submit',e=>{e.preventDefault();const q=inp.value.trim();
   const sorted=window.RHRCSort?RHRCSort.sort(q):{type:'open'};const reply=window.RHRCSort?RHRCSort.respond(sorted):{h:'That could become research in more than one field.',t:'',pin:true};
   if(sorted.type==='empty'){inp.focus();toast(reply.toast);return}
@@ -879,8 +886,8 @@ const FIELDS=[
   const nice=q.charAt(0).toUpperCase()+q.slice(1)+(/[?.!]$/.test(q)?'':'?');const echo=document.getElementById('ansEcho');echo.textContent=reply.pin?`“${nice}”`:'';echo.hidden=!reply.pin;
   document.getElementById('ansField').textContent=reply.h;document.getElementById('ansText').textContent=reply.t;
   ans.classList.toggle('care',!!reply.care);document.getElementById('ansActs').hidden=!(reply.pin||reply.about);
-  ans.classList.add('open');document.getElementById('askTry').hidden=!!reply.pin;
-  if(reply.pin){sorted.type==='field'&&window.__tallyAdd&&__tallyAdd(sorted.field);MAP&&MAP.pin(nice,sorted.type==='field'?sorted.fieldName:'Open question',r.left+r.width/2,r.top+r.height/2);toast('Your question is pinned to the map.');window.__qPulse&&__qPulse();inp.value=''}
+  ans.classList.add('open');document.getElementById('askTry').hidden=false;
+  if(reply.pin){sorted.type==='field'&&window.__tallyAdd&&__tallyAdd(sorted.field);MAP&&MAP.pin(nice,sorted.type==='field'?sorted.fieldName:'Open question',r.left+r.width/2,r.top+r.height/2);toast('Your question is pinned to the map.');window.__qPulse&&__qPulse();nextTry();inp.value=''}
   else if(!reply.care)inp.select();
  });}
 
@@ -895,7 +902,7 @@ window.__qPulse=()=>{const it=document.querySelector('.qfx')?.__it;if(!it)return
 { const ORDER=[['health','Health and life'],['phys','Physical and engineering'],['comp','Computing and data'],['soc','Social and humanities']];
  const counts={health:0,phys:0,comp:0,soc:0};const tl=document.getElementById('tally');
  const draw=hit=>{tl.innerHTML=ORDER.map(([k,n])=>`<div class="${k===hit?'hit':''}"><span>${n}</span><u>${Array.from({length:6},(_,i)=>`<s class="${i<counts[k]?'on':''}"></s>`).join('')}</u></div>`).join('')};
- draw();window.__tallyAdd=k=>{if(k in counts){counts[k]=Math.min(6,counts[k]+1);draw(k)}}}
+ draw();window.__tallyCounts=counts;window.__tallyAdd=k=>{if(k in counts){counts[k]=Math.min(6,counts[k]+1);draw(k)}}}
 
 // brutalist data pieces
 {const qs=FIELDS.flatMap(f=>f.ex);const half=Math.ceil(qs.length/2);
