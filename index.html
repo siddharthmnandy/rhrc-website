@@ -346,6 +346,28 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .wrap:has(>.bgw) .statement{max-width:28ch}
 @media(max-width:1150px){.bgw{display:none}}@media(max-width:900px){.yr{display:none}.evwrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.ts-row span{-webkit-text-stroke-width:1px}}
+/* hero upgrade: live fact strip, brutalist headline, personal tally */
+.hbar{position:relative;z-index:2;max-width:1320px;margin:0 auto 14px;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;padding:0 clamp(8px,2vw,28px) 12px;border-bottom:1px solid rgb(255 255 255/.22);font:500 11.5px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#a9c0e4}
+.hbar .nx{margin-left:auto;display:inline-flex;gap:8px;align-items:center;color:#e6eefa}
+.hbar .nx b{font-weight:700}.hbar em{font-style:normal;color:#a9c0e4}
+.hbar strong{font-weight:700;color:#fff;background:var(--vivid);padding:3px 7px;font-variant-numeric:tabular-nums}
+.hbar i{width:8px;height:8px;border-radius:50%;background:#7fb0ff;box-shadow:0 0 0 0 rgb(127 176 255/.6);animation:live 2s infinite}
+@keyframes live{70%{box-shadow:0 0 0 8px rgb(127 176 255/0)}100%{box-shadow:0 0 0 0 rgb(127 176 255/0)}}
+.b-text .h-brut{text-transform:uppercase;font-weight:800!important;font-size:clamp(34px,4.3vw,64px)!important;line-height:.92!important;letter-spacing:-.045em;max-width:13ch!important}
+.h-brut .q{color:#8fb4ff;position:relative;white-space:nowrap}
+.h-brut .q::after{content:"";position:absolute;left:0;right:.35em;bottom:.02em;height:.09em;background:#8fb4ff;transform-origin:left;animation:qline 1.2s 1.1s var(--ease) backwards}
+@keyframes qline{from{transform:scaleX(0)}}
+.b-text .logo-xl{width:min(250px,48%)!important}.b-text .club{width:min(250px,48%)!important;margin-bottom:26px!important}
+.tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;max-width:560px;margin-top:16px}
+.tally div{border-top:1px solid rgb(255 255 255/.25);padding-top:7px;transition:border-color .4s}
+.tally span{display:block;font:500 10.5px/1.25 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:#a9c0e4;min-height:2.5em}
+.tally u{display:flex;gap:2px;margin-top:6px;text-decoration:none}
+.tally u s{flex:1;height:7px;background:rgb(255 255 255/.12);text-decoration:none;transition:background .4s,box-shadow .4s}
+.tally u s.on{background:#8fb4ff;box-shadow:0 0 10px rgb(91 140 255/.6)}
+.tally div.hit{border-color:#8fb4ff}.tally div.hit span{color:#fff}
+.tagc{position:absolute;left:14px;bottom:12px;z-index:2;font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgb(8 24 52/.72);padding:6px 9px;backdrop-filter:blur(4px)}
+@media(max-width:760px){.hbar span:nth-child(2),.hbar span:nth-child(3){display:none}.hbar .nx{margin-left:0}.tally span{font-size:9.5px}}
+@media(prefers-reduced-motion:reduce){.hbar i,.h-brut .q::after{animation:none}}
 /* audience switcher */
 .seg{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:34px 0 0;padding:5px;border-radius:999px;background:var(--soft);border:1px solid var(--line);max-width:100%}
 .seg button{position:relative;z-index:1;border:0;background:none;font:600 15px Inter,sans-serif;color:var(--mut);padding:0 22px;min-height:44px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .35s}
@@ -484,6 +506,10 @@ section.page{display:none}section.page.on{display:block}
 <section class="page" id="p-home">
  <div class="hero">
   <div class="bgp" aria-hidden="true"></div><canvas class="map" id="map" aria-hidden="true"></canvas>
+  <div class="hbar" aria-label="Club facts">
+   <span>Regina, Saskatchewan</span><span>Est. 2026</span><span>Season 2026 to 2027</span>
+   <span class="nx" id="nextMeet"><i aria-hidden="true"></i><b>Next meeting</b> <em id="nextWhen">weekly, 5:30 pm</em> <strong id="nextCount"></strong></span>
+  </div>
   <div class="bento">
    <div class="b-text">
   <svg class="logo-xl" viewBox="0 0 1054 381" role="img" aria-label="rhrc"><g fill="currentColor">
@@ -492,13 +518,14 @@ section.page{display:none}section.page.on{display:block}
    <path class="L" d="M530,381V211A134,134 0 0 1 664,77H722V202H678Q662,202 662,218V381Z"/>
    <path class="L" d="M1052.9,222.5A161,161 0 1 0 1052.9,235.5H918.2A27,27 0 1 1 918.2,222.5Z"/></g></svg>
   <svg class="club" viewBox="0 0 1054 70" role="img" aria-label="Regina High School Research Club"><text x="527" y="56" text-anchor="middle" fill="currentColor" font-family="Montserrat,Inter,sans-serif" font-weight="800" font-size="62" textLength="1054" lengthAdjust="spacingAndGlyphs">REGINA HIGH SCHOOL RESEARCH CLUB</text></svg>
-  <h1>Every breakthrough begins with a question.</h1>
+  <h1 class="h-brut">Every breakthrough begins with a <span class="q">question.</span></h1>
   <p>RHRC is a student-led club that connects Regina high school students with university researchers. Start with yours.</p>
   <form class="ask" id="ask" novalidate>
    <label for="askQ" class="sr">What are you curious about?</label>
    <input id="askQ" maxlength="140" autocomplete="off" placeholder="What are you curious about?">
    <button class="btn white" type="submit">Map it</button>
   </form>
+  <div class="tally" id="tally" aria-label="Questions you have mapped, by field"></div>
   <div class="answer" id="answer" aria-live="polite"><div>
    <p class="echo" id="ansEcho"></p>
    <h2 class="ans-h" id="ansField"></h2>
@@ -508,8 +535,8 @@ section.page{display:none}section.page.on{display:block}
   <p class="try" id="askTry">Try one: <button type="button" data-q="Why do some people never catch colds?">Why do some people never catch colds?</button></p>
  </div>
    <figure class="duo b-p1" id="bp1"><img decoding="async" src="img/welcome.webp" alt="An RHRC executive welcoming members beside a slide reading Welcome to rhrc" style="object-position:38% 50%" fetchpriority="high"></figure>
-   <figure class="duo b-p2"><img decoding="async" src="img/speaker-mic.webp" alt="An RHRC executive speaking at Cohort 1 Launch Day" style="object-position:50% 30%"></figure>
-   <figure class="duo b-p3"><img decoding="async" src="img/listening.webp" alt="RHRC members listening during a meeting" style="object-position:50% 35%"></figure>
+   <figure class="duo b-p2"><img decoding="async" src="img/speaker-mic.webp" alt="An RHRC executive speaking at Cohort 1 Launch Day" style="object-position:50% 30%"><figcaption class="tagc">Launch Day, Nov 20</figcaption></figure>
+   <figure class="duo b-p3"><img decoding="async" src="img/listening.webp" alt="RHRC members listening during a meeting" style="object-position:50% 35%"><figcaption class="tagc">Cohort 01</figcaption></figure>
    <a class="badge" href="#journey" aria-label="See the research route">
     <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><text font-family="Montserrat,Inter,sans-serif" font-weight="800" font-size="13" fill="currentColor"><textPath href="#circ" textLength="462" lengthAdjust="spacing">REGINA · HIGH SCHOOL · RESEARCH CLUB · </textPath></text></svg>
     <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
@@ -889,7 +916,7 @@ const FIELDS=[
   document.getElementById('ansField').textContent=out.h;document.getElementById('ansText').textContent=out.t;
   ans.classList.toggle('care',!!out.care);document.getElementById('ansActs').hidden=!(out.pin||out.about);
   ans.classList.add('open');document.getElementById('askTry').hidden=!!out.pin;
-  if(out.pin){MAP&&MAP.pin(nice,res.type==='field'?res.fieldName:'Open question',r.left+r.width/2,r.top+r.height/2);toast('Your question is pinned to the map.');inp.value=''}
+  if(out.pin){res.type==='field'&&window.__tallyAdd&&__tallyAdd(res.field);MAP&&MAP.pin(nice,res.type==='field'?res.fieldName:'Open question',r.left+r.width/2,r.top+r.height/2);toast('Your question is pinned to the map.');inp.value=''}
   else if(!out.care)inp.select();
  });}
 
@@ -899,6 +926,21 @@ const FIELDS=[
  document.getElementById('fields').innerHTML=FIELDS.map((f,i)=>`<div class="field"><figure class="fx"><canvas data-ascii="${f.key}" data-fs="7" data-hover=".field" aria-hidden="true"></canvas><figcaption>${FIG[f.key]}</figcaption><span class="hint">drag to turn 360°, tap to pulse</span></figure><h3>${esc(f.name)}</h3><ul>${f.ex.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
 
 window.ASCIIFX&&ASCIIFX.mount();
+// ===== hero: live next-meeting countdown and personal field tally =====
+{const MONTHS={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+ const up=events.filter(e=>e[3]!=='off'&&/^[A-Z][a-z]{2} \d{1,2}$/.test(e[0])).map(([d,t])=>{const [m,day]=d.split(' ');const mo=MONTHS[m];const y=mo>=8?2026:2027;return{when:new Date(y,mo,+day,17,30),t,d}});
+ const W=document.getElementById('nextWhen'),Cn=document.getElementById('nextCount');
+ const tickNext=()=>{const now=new Date();let n=up.find(e=>e.when>now);
+  if(!n){const d=new Date(now);d.setHours(17,30,0,0);if(d<now)d.setDate(d.getDate()+1);n={when:d,t:'General meeting',d:''}}
+  W.textContent=`${n.t}, ${n.when.toLocaleDateString('en-CA',{month:'short',day:'numeric'})}, 5:30 pm`;
+  const ms=n.when-now,dd=Math.floor(ms/864e5),hh=Math.floor(ms/36e5)%24,mm=Math.floor(ms/6e4)%60;
+  Cn.textContent=dd>0?`in ${dd}d ${String(hh).padStart(2,'0')}h`:`in ${String(hh).padStart(2,'0')}h ${String(mm).padStart(2,'0')}m`};
+ tickNext();setInterval(tickNext,30000);
+ const ORDER=[['health','Health and life'],['phys','Physical and engineering'],['comp','Computing and data'],['soc','Social and humanities']];
+ const counts={health:0,phys:0,comp:0,soc:0};const tl=document.getElementById('tally');
+ const draw=hit=>{tl.innerHTML=ORDER.map(([k,n])=>`<div class="${k===hit?'hit':''}"><span>${n}</span><u>${Array.from({length:6},(_,i)=>`<s class="${i<counts[k]?'on':''}"></s>`).join('')}</u></div>`).join('')};
+ draw();window.__tallyAdd=k=>{if(k in counts){counts[k]=Math.min(6,counts[k]+1);draw(k)}}}
+
 // ===== brutalist data pieces =====
 {const qs=FIELDS.flatMap(f=>f.ex);const half=Math.ceil(qs.length/2);
  const lane=(el,list)=>{if(!el)return;const html=list.map(q=>`<span>${esc(q.replace(/\?$/,''))}<i>?</i></span>`).join('');el.innerHTML=html+html;el.style.setProperty('--dur',(list.join('').length*.32)+'s')};

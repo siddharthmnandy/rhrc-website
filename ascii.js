@@ -99,9 +99,9 @@ const BASES=[];for(let k=0;k<64;k++)BASES.push((Math.sin(k*12.9898)*43758.5453%1
 const helix=S=>{dust(S,70,1);
  const Len=7.6,Rh=1,turns=1.7,D=7.5,off=Math.PI*.8;const F=Math.min(S.C*.92*S.a*D/Len,S.R*.4*D/(Rh+.25));const P=cam(S,D,F);
  const spin=S.t*.7;const xf=p=>rotX(rotY(rotX(p,.18),-.2+S.yaw),S.pitch);
- const n=Math.max(160,Math.round(S.C*2.6));const s1=[],s2=[];
+ const n=Math.max(150,Math.round(S.C*2));const s1=[],s2=[];
  for(let k=0;k<=n;k++){const u=k/n,x=(u-.5)*Len,ang=u*turns*Math.PI*2+spin;s1.push(xf([x,Rh*Math.cos(ang)+.3,Rh*Math.sin(ang)]));s2.push(xf([x,Rh*Math.cos(ang+off)+.3,Rh*Math.sin(ang+off)]))}
- tube(S,P,s1,.17,1,16);tube(S,P,s2,.17,.85,16);
+ tube(S,P,s1,.17,1,12);tube(S,P,s2,.17,.85,12);
  const rungs=20;for(let k=1;k<rungs;k++){const u=k/rungs,x=(u-.5)*Len,ang=u*turns*Math.PI*2+spin;
   const A=[x,Rh*Math.cos(ang)+.3,Rh*Math.sin(ang)],B=[x,Rh*Math.cos(ang+off)+.3,Rh*Math.sin(ang+off)],M=[(A[0]+B[0])/2,(A[1]+B[1])/2,(A[2]+B[2])/2];
   const pr=BASES[k]>.5;tube(S,P,seg(xf(A),xf(M),16),.075,pr?.35:.6,8,.7);tube(S,P,seg(xf(M),xf(B),16),.075,pr?.6:.35,8,.7)}};
@@ -131,20 +131,20 @@ const chipGeo=()=>{if(CHIPG)return CHIPG;const P=[],N=[],T=[],K=[];const add=(x,
   face([x0,y0,z0],[x1-x0,0,0],[0,0,z1-z0],nx,nz,[0,-1,0],t);face([x0,y1,z0],[x1-x0,0,0],[0,0,z1-z0],nx,nz,[0,1,0],t);
   face([x0,y0,z0],[0,y1-y0,0],[0,0,z1-z0],ny,nz,[-1,0,0],t);face([x1,y0,z0],[0,y1-y0,0],[0,0,z1-z0],ny,nz,[1,0,0],t);
   face([x0,y0,z0],[x1-x0,0,0],[0,y1-y0,0],nx,ny,[0,0,-1],t);face([x0,y0,z1],[x1-x0,0,0],[0,y1-y0,0],nx,ny,[0,0,1],t)};
- const H=.95,Y=-.32;box(-H,H,Y,0,-H,H,.45,.022);
+ const H=.95,Y=-.32;box(-H,H,Y,0,-H,H,.45,.045);
  // the die: a bright square ring etched into the top
- for(let k=0;k<=160;k++){const f=k/160*2-1;for(const [x,z] of [[f*.52,-.52],[f*.52,.52],[-.52,f*.52],[.52,f*.52]])add(x,Y-.004,z,0,-1,0,1,2)}
+ for(let k=0;k<=110;k++){const f=k/110*2-1;for(const [x,z] of [[f*.52,-.52],[f*.52,.52],[-.52,f*.52],[.52,f*.52]])add(x,Y-.004,z,0,-1,0,1,2)}
  for(let k=0;k<=60;k++){const a=k/60*Math.PI*2;add(-.72+Math.cos(a)*.07,Y-.004,-.72+Math.sin(a)*.07,0,-1,0,1,2)}
  // pins on all four sides
  const pins=[],np=8;for(let s4=0;s4<4;s4++)for(let q=0;q<np;q++){const o=-.78+q*(1.56/(np-1));
   const [x0,x1,z0,z1,ex,ez,dx,dz]=s4===0?[H,1.22,o-.04,o+.04,1.22,o,1,0]:s4===1?[-1.22,-H,o-.04,o+.04,-1.22,o,-1,0]:s4===2?[o-.04,o+.04,H,1.22,o,1.22,0,1]:[o-.04,o+.04,-1.22,-H,o,-1.22,0,-1];
-  box(x0,x1,-.07,0,z0,z1,.95,.02);pins.push([ex,ez,dx,dz,s4*np+q])}
+  box(x0,x1,-.07,0,z0,z1,.95,.04);pins.push([ex,ez,dx,dz,s4*np+q])}
  // traces: out from each pin, a 45 degree bend, then to a pad
  const traces=[];for(const [ex,ez,dx,dz,id] of pins){const l1=.25+rnd(id)*.55,turn=rnd(id+50)>.5?1:-1,l2=.35+rnd(id+90)*.7;
   const p0=[ex,ez],p1=[ex+dx*l1,ez+dz*l1],p2=[p1[0]+(dx+(dz?turn:0))*l2*.7071*(dz?1:1)+(dz?0:0),p1[1]+(dz+(dx?turn:0))*l2*.7071];
   const lim=2.45;p2[0]=Math.max(-lim,Math.min(lim,p2[0]));p2[1]=Math.max(-lim,Math.min(lim,p2[1]));
   const p3=[p2[0]+dx*.25,p2[1]+dz*.25];const pts=[p0,p1,p2,p3];const path=[];
-  for(let sgm=0;sgm<3;sgm++){const A=pts[sgm],B=pts[sgm+1];const L=Math.hypot(B[0]-A[0],B[1]-A[1]);const n=Math.max(2,Math.round(L/.02));for(let k=0;k<n;k++){const f=k/n;path.push([A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f])}}
+  for(let sgm=0;sgm<3;sgm++){const A=pts[sgm],B=pts[sgm+1];const L=Math.hypot(B[0]-A[0],B[1]-A[1]);const n=Math.max(2,Math.round(L/.028));for(let k=0;k<n;k++){const f=k/n;path.push([A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f])}}
   path.push(p3);for(const [x,z] of path)add(x,0,z,0,-1,0,.5,1);
   for(let k=0;k<24;k++){const a=k/24*Math.PI*2;for(const r of [.055])add(p3[0]+Math.cos(a)*r,0,p3[1]+Math.sin(a)*r,0,-1,0,.9,3)}
   traces.push({path,sp:.18+rnd(id+7)*.25,off:rnd(id+3),out:rnd(id+11)>.4})}
