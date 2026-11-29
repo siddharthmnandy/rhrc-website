@@ -252,7 +252,43 @@ const qmark=S=>{dust(S,26,7,.03);
  for(let k=0;k<m;k++){const p=xf(orb(k/m*Math.PI*2)),q=P(p);if(k%2)plot(S,q[0],q[1],p[2],.32,.3,'.')}
  const e0=S.t*1.4;for(let k=14;k>=0;k--){const p=xf(orb(e0-k*.05)),q=P(p);plot(S,q[0],q[1],p[2]-.02,1-k/15,1,k?(k<5?'+':'-'):'@')}};
 
-const FX={health:helix,phys:atom,comp:chip,soc:globe,logo,ridge,qmark};
+// meeting place: a stylised building model, the meeting floor lit, a beacon over the room
+const bldg=S=>{dust(S,40,11,.02);
+ const cv=S.it.cv,FL=Math.max(2,+cv.dataset.floors||4),HI=Math.min(FL,Math.max(1,+cv.dataset.floor||2)),ROOM=cv.dataset.room||'';
+ const W2=1.15,D2=.7,FH=.52,H=FL*FH,TOP=H+.75;
+ const yaw=-.68+Math.sin(S.t*.25)*.3+S.yaw,pitch=.26+S.pitch;
+ const ext=Math.hypot(W2,D2);const K=Math.min(S.C*.86*S.a/(ext*2.3),S.R*.8/(TOP*Math.cos(pitch)+ext*2*Math.abs(Math.sin(pitch))+.4));
+ const midY=-TOP/2+.1;
+ const xf=p=>rotX(rotY([p[0],p[1]-midY,p[2]],yaw),pitch);
+ const P=p=>[S.C/2+p[0]*K/S.a,S.R/2+p[1]*K,K,p[2]];
+ const step=.5/K;
+ const put=(p,v,tone,ch,bias=0)=>{const q=P(p);const i=Math.round(q[0]),j=Math.round(q[1]);if(i<0||j<0||i>=S.C||j>=S.R)return;const k=j*S.C+i;const z=p[2]+bias;if(z>=S.zb[k])return;S.zb[k]=z;S.b[k]=v;S.tn[k]=tone;S.c[k]=ch};
+ // site grid
+ for(let x=-2.6;x<=2.6;x+=.26)for(let z=-1.9;z<=1.9;z+=.26){if(Math.abs(x)<W2+.1&&Math.abs(z)<D2+.1)continue;put(xf([x,0,z]),.16,0,'.',.6)}
+ const wall=(n,pt,uR)=>{const N=rotX(rotY(n,yaw),pitch);if(N[2]>=-.02)return;const lit=Math.max(0,Math.min(1,.2-N[0]*.8-N[2]*.3));
+  for(let u=uR[0]+step/2;u<uR[1];u+=step)for(let v=step/2;v<H;v+=step){const fl=Math.min(FL-1,Math.floor(v/FH)),fv=(v-fl*FH)/FH,on=fl===HI-1;
+   const col=((u-uR[0])/.3)%1;const win=fv>.26&&fv<.78&&col>.16&&col<.84;
+   const p=xf(pt(u,-v));
+   if(win&&on)put(p,.9+.1*Math.sin(S.t*2.2+u*2.5),1,'#');
+   else if(win)put(p,.13,.15,'.');
+   else put(p,(on?.5:.24)+.3*lit,on?.85:.5,lit>.45?'=':':')}};
+ wall([0,0,-1],(u,v)=>[u,v,-D2],[-W2,W2]);wall([0,0,1],(u,v)=>[-u,v,D2],[-W2,W2]);
+ wall([-1,0,0],(u,v)=>[-W2,v,-u],[-D2,D2]);wall([1,0,0],(u,v)=>[W2,v,u],[-D2,D2]);
+ {const N=rotX(rotY([0,-1,0],yaw),pitch);if(N[2]<0)for(let x=-W2+step/2;x<W2;x+=step)for(let z=-D2+step/2;z<D2;z+=step)put(xf([x,-H,z]),.26,.35,' ')}
+ // outlines: pick a line character from each edge's direction on screen
+ const edge=(A,B,v,tone)=>{const a=P(xf(A)),b=P(xf(B));const dx=(b[0]-a[0])*S.a,dy=b[1]-a[1];const ang=Math.atan2(dy,dx);const t=((ang%Math.PI)+Math.PI)%Math.PI;
+  const ch=t<.39||t>2.75?'-':t<1.18?'\\':t<1.96?'|':'/';const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])*1.6)+1;
+  for(let k=0;k<=n;k++){const f=k/n;put(xf([A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f,A[2]+(B[2]-A[2])*f]),v,tone,ch,-.05)}};
+ const ring=(y,v,tone)=>{const c=[[-W2,y,-D2],[W2,y,-D2],[W2,y,D2],[-W2,y,D2]];for(let e=0;e<4;e++)edge(c[e],c[(e+1)%4],v,tone)};
+ ring(0,.7,.55);ring(-H,.8,.6);ring(-(HI-1)*FH,1,1);ring(-HI*FH,1,1);
+ for(const [x,z] of [[-W2,-D2],[W2,-D2],[W2,D2],[-W2,D2]])edge([x,0,z],[x,-H,z],.7,.55);
+ // beacon from the room up through the roof, with the room number on top
+ const rx=.5,rz=-D2,ry=-(HI-.5)*FH,top=-TOP;
+ const n=Math.ceil((ry-top)*K*1.2);for(let k=0;k<=n;k++){const f=k/n,y=ry+(top-ry)*f;const ph=((f*3-S.t*1.3)%1+1)%1;put(xf([rx,y,rz-.06]),.35+.65*Math.sin(ph*Math.PI),1,'|',-.5)}
+ ball(S,P,xf([rx,ry,rz-.08]),.09,1,1.6);
+ if(ROOM){const q=P(xf([rx,top,rz]));const lab=`[ ROOM ${ROOM} ]`,i0=Math.round(q[0]-lab.length/2),j0=Math.round(q[1])-1;for(let c=0;c<lab.length;c++)plot(S,i0+c,j0,-99,1.1,1,lab[c]===' '?'\u00a0':lab[c])}};
+
+const FX={health:helix,phys:atom,comp:chip,soc:globe,logo,ridge,qmark,bldg};
 window.ASCIIFX={mount(root=document){for(const cv of root.querySelectorAll('canvas[data-ascii]')){if(cv.__it)continue;const fn=FX[cv.dataset.ascii];if(!fn)continue;
  add(cv,fn,{fs:+cv.dataset.fs||8,hover:cv.dataset.hover})}}};
 })();

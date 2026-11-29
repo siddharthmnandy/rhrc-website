@@ -156,12 +156,45 @@ figcaption{font-size:13px;color:var(--mut);padding-top:10px}
 .cols p{color:var(--mut)}
 /* team roster */
 .roster{border-top:2px solid var(--ink)}
-.roster .r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 32px;padding:22px 0;border-bottom:1px solid var(--line);transition:background .3s}
-.roster .r:hover{background:var(--soft)}.roster .r:hover li{color:var(--vivid2)}.roster li{transition:color .3s}
-.roster h3{font-size:16px;margin:0;color:var(--mut);font-family:Inter,sans-serif;font-weight:600;padding-top:6px}
-.roster ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 34px}
-.roster li{font:700 clamp(20px,2.2vw,26px)/1.3 Montserrat,sans-serif}
-.roster li small{display:block;font:500 13px Inter,sans-serif;color:var(--mut)}
+.roster .r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:14px 32px;padding:26px 0;border-bottom:1px solid var(--line)}
+.roster h3{margin:0;padding-top:4px}
+.rolebtn{all:unset;cursor:pointer;display:inline-flex;align-items:baseline;gap:10px;font:700 17px/1.3 Montserrat,sans-serif;color:var(--ink);border-bottom:2px solid transparent;transition:border-color .3s,color .3s}
+.rolebtn .meta{color:var(--mut);font-size:11px}
+.rolebtn:hover,.rolebtn:focus-visible{color:var(--vivid);border-color:var(--vivid)}
+.roster ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:22px 18px}
+.pcard{all:unset;cursor:pointer;display:grid;gap:4px;width:100%}
+.pcard img,.pcard .pf{width:100%;aspect-ratio:4/5;border-radius:14px;object-fit:cover;margin-bottom:8px;transition:transform .5s var(--ease),outline-color .3s;outline:2px solid transparent;outline-offset:3px}
+.pcard:hover img,.pcard:hover .pf,.pcard:focus-visible .pf,.pcard:focus-visible img{transform:translateY(-3px);outline-color:var(--vivid)}
+.pf{display:grid;place-items:center;background:var(--navy);color:#fff;overflow:hidden;position:relative}
+.pf:not(.blank)::before{content:"";position:absolute;inset:0;background:url(img/contours.svg) center/240% no-repeat;opacity:.22}
+.pf b{position:relative}
+.pf b{font:800 clamp(30px,3.2vw,42px)/1 Montserrat,sans-serif;letter-spacing:-.04em;color:#8fb4ff}
+.pf.blank{background:light-dark(#dfe7f2,#14305a)}
+.pf.blank svg{width:62%;fill:light-dark(#a8b9d0,#3b5a86);margin-top:18%}
+.pn{font:700 17px/1.2 Montserrat,sans-serif}
+.pr{font:500 13px/1.35 Inter,sans-serif;color:var(--mut)}
+@media(max-width:760px){.roster .r{grid-template-columns:minmax(0,1fr)}.roster ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* person carousel */
+.pdlg{width:min(920px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:22px;background:var(--bg);color:var(--ink);overflow:hidden}
+.pdlg::backdrop{background:rgb(4 14 32/.72);backdrop-filter:blur(3px)}
+.pdlg[open]{animation:pdin .45s var(--ease)}@keyframes pdin{from{opacity:0;translate:0 18px}}
+.pd-top{display:flex;align-items:center;gap:16px;padding:18px 22px;border-bottom:2px solid var(--ink)}
+.pd-top h2{margin:0;font-size:clamp(20px,2.4vw,28px);text-transform:uppercase;letter-spacing:-.02em;flex:1}
+.pd-x{all:unset;cursor:pointer;font:400 30px/1 Inter,sans-serif;width:40px;height:40px;display:grid;place-items:center;border-radius:50%}
+.pd-x:hover,.pd-x:focus-visible{background:var(--soft)}
+.pd-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.pd-track::-webkit-scrollbar{display:none}
+.pslide{flex:0 0 100%;scroll-snap-align:center;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3vw,40px);padding:clamp(18px,3vw,34px);align-items:center}
+.pph img,.pph .pf{width:100%;aspect-ratio:4/5;border-radius:18px;object-fit:cover}
+.pph .pf b{font-size:clamp(56px,9vw,110px)}
+.pinfo h3{font-size:clamp(34px,5vw,64px);letter-spacing:-.04em;line-height:.95;margin:.2em 0 .25em}
+.pinfo .pr{font-size:16px;margin-bottom:22px}
+.pd-nav{display:flex;justify-content:flex-end;gap:10px;padding:0 22px 20px}
+.pdlg.solo .pd-nav,.pdlg.solo #pdCount{display:none}
+.pd-arr{all:unset;cursor:pointer;width:48px;height:48px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;font:600 20px/1 Inter,sans-serif;transition:background .25s,color .25s}
+.pd-arr:hover:not(:disabled),.pd-arr:focus-visible{background:var(--ink);color:var(--bg)}
+.pd-arr:disabled{opacity:.25;cursor:default}
+@media(max-width:640px){.pslide{grid-template-columns:minmax(0,1fr);align-items:start}.pph img,.pph .pf{aspect-ratio:1/1;max-height:42dvh}.pinfo h3{font-size:36px}}
 /* events */
 .ev{list-style:none;padding:0;margin:0;border-top:2px solid var(--ink)}
 .ev li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
@@ -275,6 +308,20 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .marq span i{font-style:normal;color:var(--vivid)}
 .marq .lane+.lane span i{-webkit-text-stroke:0;color:var(--vivid)}
 @keyframes marq{to{translate:-50% 0}}
+/* where we meet */
+.where{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;border-top:3px solid var(--ink);padding:30px 0 60px;margin-bottom:20px}
+.where-fig{position:relative;aspect-ratio:5/4;background:var(--navy);border-radius:18px;overflow:hidden;touch-action:pan-y;cursor:grab}
+.where-fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.where-fig .hint{position:absolute;right:14px;top:12px;font:500 11px var(--mono);color:#9fc6ff;opacity:.7}
+.where-fig .wf-cap{position:absolute;left:14px;bottom:12px;color:#9fc6ff;opacity:.7}
+.where-room{display:flex;align-items:baseline;gap:14px;margin:6px 0 10px;font-size:clamp(64px,9vw,128px);line-height:.85;letter-spacing:-.05em}
+.where-room .meta{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.where-bldg{font:700 clamp(18px,1.8vw,22px)/1.3 Montserrat,sans-serif;max-width:26ch}
+.where-acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:18px}
+.linkbtn{background:none;border:0;padding:0;font:600 15px Inter,sans-serif;color:var(--link);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.where-map{margin-top:20px;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3}
+.where-map iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:860px){.where{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){.where-fig{aspect-ratio:1/1}}
 /* week strip and season strip */
 .day{position:relative;height:74px;border:2px solid var(--ink);margin-top:14px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/24))}
 .day .blk{position:absolute;top:0;bottom:0;left:calc(17.5/24*100%);width:calc(2/24*100%);background:var(--cob);display:grid;place-items:center;color:#fff;font:700 12px var(--mono)}
@@ -680,6 +727,17 @@ section.page{display:none}section.page.on{display:block}
  <div class="hrs meta"><span>12 am</span><span>3 am</span><span>6 am</span><span>9 am</span><span>12 pm</span><span>3 pm</span><span>6 pm</span><span>9 pm</span></div>
  <div class="season" id="season" style="margin-top:56px"></div>
  <p class="meta" style="margin:10px 0 56px">The 2026 to 2027 season, month by month</p>
+<section class="where" id="where" aria-labelledby="whereH">
+  <div class="where-fig"><canvas data-ascii="bldg" data-fs="7" data-hover=".where-fig" id="whereFx" aria-hidden="true"></canvas><span class="hint">drag to turn the building</span><span class="meta wf-cap" id="whereCap">Not to scale</span></div>
+  <div class="where-txt">
+   <p class="meta" id="whereWhen">Where we meet</p>
+   <h2 class="where-room" id="whereH"><span class="meta">Room</span><b id="whereRoom">209</b></h2>
+   <p class="where-bldg" id="whereBldg"></p>
+   <p class="small" id="whereNote"></p>
+   <div class="where-acts"><a class="btn" id="whereDir" target="_blank" rel="noopener">Get directions</a><button class="linkbtn" type="button" id="whereMapBtn">Show the map here</button></div>
+   <div class="where-map" id="whereMap" hidden></div>
+  </div>
+ </section>
  <div class="evwrap"><ul class="ev" id="events"></ul><div class="yr" aria-hidden="true"><b>26</b><b class="o">27</b><span class="meta">Season one</span></div></div>
  <p class="small" style="margin-top:20px">A shared Google Calendar for RHRC events is coming soon.</p>
 </div></div></section>
@@ -696,7 +754,7 @@ section.page{display:none}section.page.on{display:block}
     <dt>Email</dt><dd><a href="mailto:rhrc.yqr@gmail.com">rhrc.yqr@gmail.com</a></dd>
     <dt>Instagram</dt><dd><a href="https://www.instagram.com/rhrc.yqr/" target="_blank" rel="noopener">@rhrc.yqr</a></dd>
     <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/company/regina-highschool-research-club-rhrc/" target="_blank" rel="noopener">Regina Highschool Research Club</a></dd>
-    <dt>Meetings</dt><dd>Weekly, 5:30 to 7:30 pm, at the Research and Innovation Centre, University of Regina</dd>
+    <dt>Meetings</dt><dd>Weekly, 5:30 to 7:30 pm, in <span data-place>Room 209, Research and Innovation Centre, University of Regina</span>. <a href="#calendar" data-jump="where">See where it is</a></dd>
     <dt>Schools</dt><dd>Founded at Campbell Collegiate in Regina Public Schools, with staff advisor Paul G. Students from any Regina school can join, and we'd love help starting a chapter at yours.</dd>
    </dl>
    <a class="btn" style="margin-top:30px" href="mailto:rhrc.yqr@gmail.com?subject=I%20want%20to%20join%20RHRC">Email us to join</a>
@@ -706,6 +764,11 @@ section.page{display:none}section.page.on{display:block}
 </div></div></section>
 </main>
 
+<dialog class="pdlg" id="pdlg" aria-labelledby="pdTitle">
+ <div class="pd-top"><h2 id="pdTitle"></h2><span class="meta" id="pdCount"></span><button type="button" class="pd-x" id="pdClose" aria-label="Close">&times;</button></div>
+ <div class="pd-track" id="pdTrack"></div>
+ <div class="pd-nav"><button type="button" class="pd-arr" id="pdPrev" aria-label="Previous person">&larr;</button><button type="button" class="pd-arr" id="pdNext" aria-label="Next person">&rarr;</button></div>
+</dialog>
 <footer class="band navy topo"><canvas class="horizon" data-ascii="ridge" data-fs="8" aria-hidden="true"></canvas><div class="wrap foot">
  <div><svg class="logo-f" viewBox="0 0 1054 482" aria-hidden="true"><use href="#rhrc-full"/></svg><p>A student-led research club in Regina, Saskatchewan.</p></div>
  <div><h3>Explore</h3><ul><li><a href="#research">Research</a></li><li><a href="#grants">Grants</a></li><li><a href="#team">Meet the Team</a></li><li><a href="#newsletter">Newsletter</a></li><li><a href="#calendar">Calendar</a></li></ul></div>
@@ -714,9 +777,9 @@ section.page{display:none}section.page.on{display:block}
  <div class="legal"><span>© 2026 Regina High School Research Club</span><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a></div>
 </div></footer>
 
-<script src="sorter.js?v=2611282009"></script>
-<script src="ascii.js?v=2611282009"></script>
-<script src="vendor/lenis.min.js?v=2611282009" defer></script>
+<script src="sorter.js?v=2611282058"></script>
+<script src="ascii.js?v=2611282058"></script>
+<script src="vendor/lenis.min.js?v=2611282058" defer></script>
 <script>
 addEventListener('DOMContentLoaded',()=>{if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){window.lenis=new Lenis({duration:1.1,smoothWheel:true});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}});
 </script>
@@ -740,18 +803,46 @@ tl.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='Ar
 const gal=[['meeting-room.webp','g1','An executive planning meeting'],['room.webp','g2','A full room at Launch Day'],['execs.webp','g3','RHRC executives waving at Launch Day'],['crowd.webp','g4','Members meeting each other at Launch Day']];
 document.getElementById('gal').innerHTML=gal.map(([f,c,a])=>`<figure class="duo ${c}"><img decoding="async" src="img/${f}" alt="${esc(a)}" loading="lazy"></figure>`).join('');
 
+// photo: a file in img/team/ once it arrives ('' shows initials until then, null is a blank profile picture)
+// contact: leave '' to route messages through the club inbox
 const team=[
- ['Founders',[['Kavya G.','Founder'],['Charles P.','Founder'],['Eason W.','Founder']]],
- ['President',[['Siddharth N.','President']]],
- ['Event Directors',[['Samawya S.',''],['Kavya K.','']]],
- ['Secretaries',[['Khairi S.',''],['Rama A.','']]],
- ['Outreach Directors',[['Misbah S.',''],['Ammar S.',''],['Reem S.',''],['Adi G.','']]],
- ['Treasurers',[['Aya N.',''],['Saeed A.','']]],
- ['Marketing Directors',[['Charles S.',''],['Priyansh G.',''],['Nora T.','']]],
- ['Staff Advisor',[['Paul G.','Campbell Collegiate']]]
+ ['Founders',[['Kavya G.','',''],['Charles P.','',''],['Eason W.','','']]],
+ ['President',[['Siddharth N.','','']]],
+ ['Event Directors',[['Samawya S.','',''],['Kavya K.','','']]],
+ ['Secretaries',[['Khairi S.','',''],['Rama A.','','']]],
+ ['Outreach Directors',[['Misbah S.','',''],['Ammar S.','',''],['Reem S.','',''],['Adi G.','','']]],
+ ['Treasurers',[['Aya N.','',''],['Saeed A.',null,'']]],
+ ['Marketing Directors',[['Charles S.','',''],['Priyansh G.','',''],['Nora T.','','']]],
+ ['Staff Advisor',[['Paul G.','','']]]
 ];
-document.getElementById('teamList').innerHTML=team.map(([g,ps])=>`<div class="r"><h3>${esc(g)}</h3><ul>${ps.map(([n,r])=>`<li>${esc(n)}${r&&r!=='Founder'&&r!=='President'?`<small>${esc(r)}</small>`:''}</li>`).join('')}</ul></div>`).join('');
+const ROLE1={'Founders':'Founder','President':'President','Event Directors':'Event Director','Secretaries':'Secretary','Outreach Directors':'Outreach Director','Treasurers':'Treasurer','Marketing Directors':'Marketing Director','Staff Advisor':'Staff Advisor, Campbell Collegiate'};
+const initials=n=>n.replace(/\./g,'').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+const BLANK='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="17"/><path d="M16 92c3-19 17-30 34-30s31 11 34 30z"/></svg>';
+const face=(n,ph)=>ph?`<img src="img/team/${esc(ph)}" alt="${esc(n)}" loading="lazy" decoding="async">`:ph===null?`<span class="pf blank">${BLANK}</span>`:`<span class="pf"><b>${esc(initials(n))}</b></span>`;
+const reach=(n,g,c)=>c?(c.includes('@')?`mailto:${c}`:c):`mailto:rhrc.yqr@gmail.com?subject=${encodeURIComponent('For '+n+' ('+ROLE1[g].split(',')[0]+')')}`;
+document.getElementById('teamList').innerHTML=team.map(([g,ps],gi)=>`<div class="r"><h3><button type="button" class="rolebtn" data-g="${gi}" data-i="0">${esc(g)}<span class="meta">${String(ps.length).padStart(2,'0')}</span></button></h3><ul>${ps.map(([n,ph],i)=>`<li><button type="button" class="pcard" data-g="${gi}" data-i="${i}" aria-label="${esc(n)}, ${esc(ROLE1[g])}">${face(n,ph)}<span class="pn">${esc(n)}</span><span class="pr">${esc(ROLE1[g])}</span></button></li>`).join('')}</ul></div>`).join('');
 
+// clicking a position (or a person) opens that group as a carousel
+{const dlg=document.getElementById('pdlg'),track=document.getElementById('pdTrack'),cnt=document.getElementById('pdCount'),ttl=document.getElementById('pdTitle'),prev=document.getElementById('pdPrev'),next=document.getElementById('pdNext');
+ let cur=0,n=0;
+ const show=i=>{cur=Math.max(0,Math.min(n-1,i));track.children[cur]?.scrollIntoView({behavior:RM?'auto':'smooth',inline:'center',block:'nearest'});upd()};
+ const upd=()=>{cnt.textContent=`${String(cur+1).padStart(2,'0')} / ${String(n).padStart(2,'0')}`;prev.disabled=cur===0;next.disabled=cur===n-1;[...track.children].forEach((el,k)=>el.setAttribute('aria-hidden',k!==cur))};
+ const open=(gi,i)=>{const [g,ps]=team[gi];n=ps.length;ttl.textContent=g;dlg.classList.toggle('solo',n<2);
+  track.innerHTML=ps.map(([nm,ph,c])=>`<article class="pslide"><div class="pph">${face(nm,ph)}</div><div class="pinfo"><p class="meta">${esc(g)}</p><h3>${esc(nm)}</h3><p class="pr">${esc(ROLE1[g])}</p><a class="btn" href="${esc(reach(nm,g,c))}">${c?'Contact':'Message through RHRC'}</a></div></article>`).join('');
+  dlg.showModal();cur=i;requestAnimationFrame(()=>{track.scrollLeft=track.children[i].offsetLeft-track.offsetLeft;upd()})};
+ document.getElementById('teamList').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)open(+b.dataset.g,+b.dataset.i)});
+ prev.addEventListener('click',()=>show(cur-1));next.addEventListener('click',()=>show(cur+1));
+ document.getElementById('pdClose').addEventListener('click',()=>dlg.close());
+ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+ dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();show(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();show(cur-1)}});
+ let st=0;track.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const w=track.clientWidth;cur=Math.round(track.scrollLeft/w);upd()},80)},{passive:true})}
+
+// meeting places: change PLACE (or give an event its own place) and the page follows
+const PLACES={
+ ric:{room:'209',floor:2,floors:4,building:'Research and Innovation Centre',campus:'University of Regina',address:'3737 Wascana Parkway, Regina',maps:'Research and Innovation Centre, 3737 Wascana Parkway, Regina, SK'}
+};
+const PLACE='ric';
+// [date, title, details, class, place key (optional, defaults to PLACE)]
 const events=[
  ['Dec 4','Scientific method workshop','Slides and an interactive activity, a guest speaker on research ethics, and a Kahoot if time allows.',''],
  ['Dec 11','Ethics in practice','Activities applying ethical considerations, plus a survey so we can match members with research topics.',''],
@@ -760,7 +851,26 @@ const events=[
  ['Feb 2027','Coffeehouse fundraiser','An evening of performances and community in support of RHRC.',''],
  ['Mar 2027','Science fair','Members prepare and present their projects.','']
 ];
-document.getElementById('events').innerHTML=events.map(([d,t,x,c])=>`<li class="${c}"><time>${esc(d)}</time><div><h3>${esc(t)}</h3><p>${esc(x)}</p></div></li>`).join('');
+const placeLine=pl=>`Room ${pl.room}, ${pl.building}, ${pl.campus}`;
+document.getElementById('events').innerHTML=events.map(([d,t,x,c,w])=>{const pl=w&&PLACES[w];return `<li class="${c}"><time>${esc(d)}</time><div><h3>${esc(t)}</h3><p>${esc(x)}</p>${pl?`<p class="meta">${esc(placeLine(pl))}</p>`:''}</div></li>`}).join('');
+
+// where we meet: the next meeting's place, or the usual one
+{const when=d=>{const m=/^([A-Z][a-z]{2})\s*(\d{1,2})?\s*(\d{4})?$/.exec(d);if(!m)return null;const mo='JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(m[1])/3;const yr=m[3]?+m[3]:(mo>=7?2026:2027);return new Date(yr,mo,m[2]?+m[2]:28,19,30)};
+ const now=new Date();const next=events.find(e=>e[3]!=='off'&&when(e[0])&&when(e[0])>=now);
+ const key=next&&next[4]&&PLACES[next[4]]?next[4]:PLACE;const pl=PLACES[key];
+ document.getElementById('whereRoom').textContent=pl.room;
+ document.getElementById('whereBldg').textContent=`${pl.building}, ${pl.campus}`;
+ document.getElementById('whereNote').textContent=`${pl.address}. ${['','First','Second','Third','Fourth','Fifth'][pl.floor]||'Floor '+pl.floor} floor.`+(key!==PLACE&&next?` ${next[1]} on ${next[0]} is here instead of our usual room.`:'');
+ document.getElementById('whereWhen').textContent=key!==PLACE?'Next meeting is somewhere different':'Where we meet, every week';
+ const fx=document.getElementById('whereFx');fx.dataset.room=pl.room;fx.dataset.floor=pl.floor;fx.dataset.floors=pl.floors||4;
+ document.getElementById('whereCap').textContent=`Floor ${pl.floor}, not to scale`;
+ document.getElementById('whereDir').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(pl.maps);
+ for(const el of document.querySelectorAll('[data-place]'))el.textContent=placeLine(PLACES[PLACE]);
+ // the map only loads from Google when someone asks for it
+ const btn=document.getElementById('whereMapBtn'),box=document.getElementById('whereMap');
+ btn.addEventListener('click',()=>{if(!box.firstChild){const f=document.createElement('iframe');f.title=`Map of ${pl.building}`;f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';f.src='https://www.google.com/maps?q='+encodeURIComponent(pl.maps)+'&t=k&z=18&output=embed';box.append(f)}
+  box.hidden=!box.hidden;btn.textContent=box.hidden?'Show the map here':'Hide the map'});
+ document.addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(!a)return;setTimeout(()=>document.getElementById(a.dataset.jump)?.scrollIntoView({behavior:'smooth',block:'start'}),900)})}
 
 const nl=document.getElementById('nl'),t0=Date.now();
 const fld=[['nlName',v=>v.length<2?'Please enter your name.':''],['nlEmail',v=>!v?'Please enter your email.':!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'That email doesn\'t look right, so check it for typos.':'']];
