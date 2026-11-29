@@ -288,7 +288,49 @@ const bldg=S=>{dust(S,40,11,.02);
  ball(S,P,xf([rx,ry,rz-.08]),.09,1,1.6);
  if(ROOM){const q=P(xf([rx,top,rz]));const lab=`[ ROOM ${ROOM} ]`,i0=Math.round(q[0]-lab.length/2),j0=Math.round(q[1])-1;for(let c=0;c<lab.length;c++)plot(S,i0+c,j0,-99,1.1,1,lab[c]===' '?'\u00a0':lab[c])}};
 
-const FX={health:helix,phys:atom,comp:chip,soc:globe,logo,ridge,qmark,bldg};
+// Research and Innovation Centre, floors 1 and 2 pulled apart, traced from the U of R floor plans
+// (plan units: floor 2 sheet pixels, north to the right; floor 1 rotated to match)
+const RIC={
+ f1:[[[650,270],[850,270],[850,400],[650,400]],[[670,270],[860,270],[850,0],[720,-10]],[[800,330],[970,330],[970,520],[800,520]],[[590,290],[650,290],[650,355],[590,355]]],
+ f2:[[[655,270],[850,270],[830,40],[700,40]],[[610,270],[850,270],[850,345],[610,345]],[[680,345],[830,345],[830,450],[680,450]]],
+ void:[[714,290],[786,290],[786,330],[714,330]],
+ r209:[[708,355],[788,355],[788,415],[708,415]],r208:[[788,345],[830,345],[830,425],[788,425]],
+ theatre:[870,410,62],lift:[730,348],
+ path1:[[596,322],[660,330],[712,338],[730,348]],path2:[[730,348],[744,362],[748,388]]
+};
+const ric=S=>{dust(S,30,13,.02);
+ const yaw=.42+Math.sin(S.t*.2)*.22+S.yaw,pitch=.56+S.pitch;const GAP=2.1;
+ const W=(px,py,f)=>[(py-300)/100,f===2?-GAP:0,-(px-735)/100];
+ const xf=p=>rotX(rotY([p[0]+.45,p[1]+GAP/2,p[2]+.45],yaw),pitch);
+ const K=.8*Math.min(S.C*.94*S.a/6,S.R*.9/(4.4*Math.abs(Math.sin(pitch))+GAP*Math.cos(pitch)+.5));
+ const P=p=>[S.C/2+p[0]*K/S.a,S.R*.44+p[1]*K,K,p[2]];
+ const put=(p,v,tone,ch,bias=0)=>{const q=P(p),i=Math.round(q[0]),j=Math.round(q[1]);if(i<0||j<0||i>=S.C||j>=S.R)return;const k=j*S.C+i,z=p[2]+bias;if(z>=S.zb[k])return;S.zb[k]=z;S.b[k]=v;S.tn[k]=tone;S.c[k]=ch};
+ const line=(A,B,v,tone,bias=-.02)=>{const a=P(xf(A)),b=P(xf(B));const dx=(b[0]-a[0])*S.a,dy=b[1]-a[1];const t=((Math.atan2(dy,dx)%Math.PI)+Math.PI)%Math.PI;const ch=t<.39||t>2.75?'-':t<1.18?'\\':t<1.96?'|':'/';
+  const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])*1.5)+1;for(let k=0;k<=n;k++){const f=k/n;put(xf([A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f,A[2]+(B[2]-A[2])*f]),v,tone,ch,bias)}};
+ const poly=(pts,f,v,tone)=>{for(let k=0;k<pts.length;k++){const a=pts[k],b=pts[(k+1)%pts.length];line(W(a[0],a[1],f),W(b[0],b[1],f),v,tone)}};
+ const inside=(pts,x,y)=>{let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const [xi,yi]=pts[i],[xj,yj]=pts[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
+ const fill=(list,f,v,tone,ch,skip)=>{const st=Math.max(3,95/K);for(let x=580;x<=980;x+=st)for(let y=-20;y<=530;y+=st){if(!list.some(pl=>inside(pl,x,y)))continue;if(skip&&skip.some(pl=>inside(pl,x,y)))continue;put(xf(W(x,y,f)),v,tone,ch,.4)}};
+ // floor 1: plate, atrium, lecture theatre
+ fill(RIC.f1,1,.16,.2,'.');for(const pl of RIC.f1)poly(pl,1,.5,.45);
+ {const [cx,cy,r]=RIC.theatre;for(let a=0;a<6.3;a+=.12){const b=a+.12;line(W(cx+r*Math.cos(a),cy+r*Math.sin(a)*.8,1),W(cx+r*Math.cos(b),cy+r*Math.sin(b)*.8,1),.45,.4)}}
+ // floor 2: plate with the atrium open below, rooms 208 and 209
+ fill(RIC.f2,2,.2,.3,'.',[RIC.void,RIC.r209]);for(const pl of RIC.f2)poly(pl,2,.7,.6);poly(RIC.void,2,.4,.35);poly(RIC.r208,2,.45,.4);
+ fill([RIC.r209],2,.75+.2*Math.sin(S.t*2.4),1,'#');poly(RIC.r209,2,1,1);
+ // elevator shaft joining the floors
+ {const [lx,ly]=RIC.lift;for(const d of [[-5,-4],[5,-4],[5,4],[-5,4]])line(W(lx+d[0],ly+d[1],1),W(lx+d[0],ly+d[1],2),.5,.7,-.1)}
+ // the walk: in from the south, across the atrium, up the elevator, into 209
+ const route=[...RIC.path1.map(p=>W(p[0],p[1],1)),...RIC.path2.map(p=>W(p[0],p[1],2))];
+ const segs=[];let L=0;for(let k=1;k<route.length;k++){const a=route[k-1],b=route[k],d=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]);segs.push([a,b,L,d]);L+=d}
+ const at=u=>{for(const [a,b,s0,d] of segs)if(u<=s0+d){const f=(u-s0)/d;return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]}return route[route.length-1]};
+ for(let u=0;u<L;u+=.035)put(xf(at(u)),.32,.8,'.',-.3);
+ const head=((S.t*.55)%(L+.8));const hu=Math.min(L,head);
+ for(let q=0;q<14;q++){const u=hu-q*.05;if(u<0)break;put(xf(at(u)),1-q/15,1,q?(q<5?'+':'-'):'@',-.35)}
+ // labels
+ const tag=(p,txt,dx=0)=>{const q=P(xf(p));const i0=Math.round(q[0]-txt.length/2+dx),j0=Math.round(q[1]);for(let c=0;c<txt.length;c++)plot(S,i0+c,j0,-99,txt[c]===' '?.0:1,1,txt[c]===' '?'\u00a0':txt[c])};
+ tag(W(748,385,2),'209');tag(W(705,150,2),'FLOOR 2');tag(W(760,140,1),'FLOOR 1');
+ tag(W(596,322,1),'IN',-2);{const [lx,ly]=RIC.lift;tag(W(lx,ly,1),'ELEVATORS',0)}};
+
+const FX={health:helix,phys:atom,comp:chip,soc:globe,logo,ridge,qmark,bldg,ric};
 window.ASCIIFX={mount(root=document){for(const cv of root.querySelectorAll('canvas[data-ascii]')){if(cv.__it)continue;const fn=FX[cv.dataset.ascii];if(!fn)continue;
  add(cv,fn,{fs:+cv.dataset.fs||8,hover:cv.dataset.hover})}}};
 })();

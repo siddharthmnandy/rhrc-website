@@ -182,18 +182,27 @@ figcaption{font-size:13px;color:var(--mut);padding-top:10px}
 .pd-top h2{margin:0;font-size:clamp(20px,2.4vw,28px);text-transform:uppercase;letter-spacing:-.02em;flex:1}
 .pd-x{all:unset;cursor:pointer;font:400 30px/1 Inter,sans-serif;width:40px;height:40px;display:grid;place-items:center;border-radius:50%}
 .pd-x:hover,.pd-x:focus-visible{background:var(--soft)}
-.pd-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
-.pd-track::-webkit-scrollbar{display:none}
-.pslide{flex:0 0 100%;scroll-snap-align:center;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3vw,40px);padding:clamp(18px,3vw,34px);align-items:center}
-.pph img,.pph .pf{width:100%;aspect-ratio:4/5;border-radius:18px;object-fit:cover}
+.pd-stage{display:grid;touch-action:pan-y;overflow:hidden}
+.pd-stage>.pslide{grid-area:1/1}
+.pslide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3vw,40px);padding:clamp(18px,3vw,34px);align-items:center;background:var(--bg)}
+.pph{border-radius:18px;overflow:hidden}
+.pph img,.pph .pf{width:100%;aspect-ratio:4/5;border-radius:18px;object-fit:cover;display:grid}
 .pph .pf b{font-size:clamp(56px,9vw,110px)}
 .pinfo h3{font-size:clamp(34px,5vw,64px);letter-spacing:-.04em;line-height:.95;margin:.2em 0 .25em}
 .pinfo .pr{font-size:16px;margin-bottom:22px}
-.pd-nav{display:flex;justify-content:flex-end;gap:10px;padding:0 22px 20px}
-.pdlg.solo .pd-nav,.pdlg.solo #pdCount{display:none}
+.pd-top h2{overflow:hidden;height:1.15em;line-height:1.15}
+.hroll{display:grid;animation:hroll .6s cubic-bezier(.7,0,.2,1) forwards}.hroll>span{height:1.15em}
+@keyframes hroll{to{translate:0 -1.15em}}
+.pinfo h3{display:flex;flex-wrap:wrap;overflow:hidden;padding-bottom:.06em}.pinfo h3 span{display:inline-block}
+.pd-nav{display:flex;align-items:center;gap:10px;padding:0 22px 20px}
+.pd-bar{flex:1;display:flex;gap:4px;margin-right:12px}
+.pd-bar button{all:unset;cursor:pointer;height:22px;display:flex;align-items:center}
+.pd-bar i{display:block;width:100%;height:3px;background:var(--line);position:relative;overflow:hidden;transition:height .3s}
+.pd-bar i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(var(--f,0));transform-origin:left;transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.pd-bar button.on i{height:5px}.pd-bar button.on i::after{background:var(--vivid)}
+.pd-bar button:hover i{height:5px}
 .pd-arr{all:unset;cursor:pointer;width:48px;height:48px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;font:600 20px/1 Inter,sans-serif;transition:background .25s,color .25s}
 .pd-arr:hover:not(:disabled),.pd-arr:focus-visible{background:var(--ink);color:var(--bg)}
-.pd-arr:disabled{opacity:.25;cursor:default}
 @media(max-width:640px){.pslide{grid-template-columns:minmax(0,1fr);align-items:start}.pph img,.pph .pf{aspect-ratio:1/1;max-height:42dvh}.pinfo h3{font-size:36px}}
 /* events */
 .ev{list-style:none;padding:0;margin:0;border-top:2px solid var(--ink)}
@@ -227,7 +236,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .wiping .ln{color:transparent}
 .wiping .ln.go{animation:txt .75s var(--ease) forwards;animation-delay:var(--d)}
 .wiping .ln.go::after{animation:bar .75s cubic-bezier(.65,0,.35,1) forwards;animation-delay:var(--d)}
-.pre{color:transparent}
+.pre,.pre *{color:transparent!important}
 @keyframes bar{0%{transform:scaleX(0);transform-origin:left}46%{transform:scaleX(1);transform-origin:left}54%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
 @keyframes txt{0%,49%{color:transparent}50%,100%{color:inherit}}
 /* photos drift slightly slower than the page (parallax) */
@@ -317,6 +326,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .where-room{display:flex;align-items:baseline;gap:14px;margin:6px 0 10px;font-size:clamp(64px,9vw,128px);line-height:.85;letter-spacing:-.05em}
 .where-room .meta{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 .where-bldg{font:700 clamp(18px,1.8vw,22px)/1.3 Montserrat,sans-serif;max-width:26ch}
+.where-steps{margin:14px 0 0;padding:0;list-style:none;counter-reset:st;display:grid;gap:10px;max-width:46ch}
+.where-steps li{counter-increment:st;display:grid;grid-template-columns:30px 1fr;gap:8px;font-size:15px;line-height:1.5}
+.where-steps li::before{content:counter(st,decimal-leading-zero);font:600 12px/1.9 var(--mono);color:var(--vivid)}
 .where-acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:18px}
 .linkbtn{background:none;border:0;padding:0;font:600 15px Inter,sans-serif;color:var(--link);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .where-map{margin-top:20px;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3}
@@ -728,12 +740,13 @@ section.page{display:none}section.page.on{display:block}
  <div class="season" id="season" style="margin-top:56px"></div>
  <p class="meta" style="margin:10px 0 56px">The 2026 to 2027 season, month by month</p>
 <section class="where" id="where" aria-labelledby="whereH">
-  <div class="where-fig"><canvas data-ascii="bldg" data-fs="7" data-hover=".where-fig" id="whereFx" aria-hidden="true"></canvas><span class="hint">drag to turn the building</span><span class="meta wf-cap" id="whereCap">Not to scale</span></div>
+  <div class="where-fig"><canvas data-ascii="bldg" data-fs="7" data-hover=".where-fig" id="whereFx" aria-hidden="true"></canvas><span class="hint">drag to turn it</span><span class="meta wf-cap" id="whereCap">Not to scale</span></div>
   <div class="where-txt">
    <p class="meta" id="whereWhen">Where we meet</p>
    <h2 class="where-room" id="whereH"><span class="meta">Room</span><b id="whereRoom">209</b></h2>
    <p class="where-bldg" id="whereBldg"></p>
    <p class="small" id="whereNote"></p>
+   <ol class="where-steps" id="whereSteps"></ol>
    <div class="where-acts"><a class="btn" id="whereDir" target="_blank" rel="noopener">Get directions</a><button class="linkbtn" type="button" id="whereMapBtn">Show the map here</button></div>
    <div class="where-map" id="whereMap" hidden></div>
   </div>
@@ -766,8 +779,8 @@ section.page{display:none}section.page.on{display:block}
 
 <dialog class="pdlg" id="pdlg" aria-labelledby="pdTitle">
  <div class="pd-top"><h2 id="pdTitle"></h2><span class="meta" id="pdCount"></span><button type="button" class="pd-x" id="pdClose" aria-label="Close">&times;</button></div>
- <div class="pd-track" id="pdTrack"></div>
- <div class="pd-nav"><button type="button" class="pd-arr" id="pdPrev" aria-label="Previous person">&larr;</button><button type="button" class="pd-arr" id="pdNext" aria-label="Next person">&rarr;</button></div>
+ <div class="pd-stage" id="pdStage" aria-live="polite"></div>
+ <div class="pd-nav"><div class="pd-bar" id="pdBar"></div><button type="button" class="pd-arr" id="pdPrev" aria-label="Previous person">&larr;</button><button type="button" class="pd-arr" id="pdNext" aria-label="Next person">&rarr;</button></div>
 </dialog>
 <footer class="band navy topo"><canvas class="horizon" data-ascii="ridge" data-fs="8" aria-hidden="true"></canvas><div class="wrap foot">
  <div><svg class="logo-f" viewBox="0 0 1054 482" aria-hidden="true"><use href="#rhrc-full"/></svg><p>A student-led research club in Regina, Saskatchewan.</p></div>
@@ -777,9 +790,9 @@ section.page{display:none}section.page.on{display:block}
  <div class="legal"><span>© 2026 Regina High School Research Club</span><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a></div>
 </div></footer>
 
-<script src="sorter.js?v=2611282058"></script>
-<script src="ascii.js?v=2611282058"></script>
-<script src="vendor/lenis.min.js?v=2611282058" defer></script>
+<script src="sorter.js?v=2611282139"></script>
+<script src="ascii.js?v=2611282139"></script>
+<script src="vendor/lenis.min.js?v=2611282139" defer></script>
 <script>
 addEventListener('DOMContentLoaded',()=>{if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){window.lenis=new Lenis({duration:1.1,smoothWheel:true});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}});
 </script>
@@ -822,24 +835,44 @@ const face=(n,ph)=>ph?`<img src="img/team/${esc(ph)}" alt="${esc(n)}" loading="l
 const reach=(n,g,c)=>c?(c.includes('@')?`mailto:${c}`:c):`mailto:rhrc.yqr@gmail.com?subject=${encodeURIComponent('For '+n+' ('+ROLE1[g].split(',')[0]+')')}`;
 document.getElementById('teamList').innerHTML=team.map(([g,ps],gi)=>`<div class="r"><h3><button type="button" class="rolebtn" data-g="${gi}" data-i="0">${esc(g)}<span class="meta">${String(ps.length).padStart(2,'0')}</span></button></h3><ul>${ps.map(([n,ph],i)=>`<li><button type="button" class="pcard" data-g="${gi}" data-i="${i}" aria-label="${esc(n)}, ${esc(ROLE1[g])}">${face(n,ph)}<span class="pn">${esc(n)}</span><span class="pr">${esc(ROLE1[g])}</span></button></li>`).join('')}</ul></div>`).join('');
 
-// clicking a position (or a person) opens that group as a carousel
-{const dlg=document.getElementById('pdlg'),track=document.getElementById('pdTrack'),cnt=document.getElementById('pdCount'),ttl=document.getElementById('pdTitle'),prev=document.getElementById('pdPrev'),next=document.getElementById('pdNext');
- let cur=0,n=0;
- const show=i=>{cur=Math.max(0,Math.min(n-1,i));track.children[cur]?.scrollIntoView({behavior:RM?'auto':'smooth',inline:'center',block:'nearest'});upd()};
- const upd=()=>{cnt.textContent=`${String(cur+1).padStart(2,'0')} / ${String(n).padStart(2,'0')}`;prev.disabled=cur===0;next.disabled=cur===n-1;[...track.children].forEach((el,k)=>el.setAttribute('aria-hidden',k!==cur))};
- const open=(gi,i)=>{const [g,ps]=team[gi];n=ps.length;ttl.textContent=g;dlg.classList.toggle('solo',n<2);
-  track.innerHTML=ps.map(([nm,ph,c])=>`<article class="pslide"><div class="pph">${face(nm,ph)}</div><div class="pinfo"><p class="meta">${esc(g)}</p><h3>${esc(nm)}</h3><p class="pr">${esc(ROLE1[g])}</p><a class="btn" href="${esc(reach(nm,g,c))}">${c?'Contact':'Message through RHRC'}</a></div></article>`).join('');
-  dlg.showModal();cur=i;requestAnimationFrame(()=>{track.scrollLeft=track.children[i].offsetLeft-track.offsetLeft;upd()})};
+// clicking a position (or a person) opens one carousel of the whole team that loops forever
+{const dlg=document.getElementById('pdlg'),stage=document.getElementById('pdStage'),cnt=document.getElementById('pdCount'),ttl=document.getElementById('pdTitle'),bar=document.getElementById('pdBar');
+ const all=team.flatMap(([g,ps],gi)=>ps.map(([n,ph,c],i)=>({g,gi,n,ph,c})));const N=all.length;
+ let cur=0,busy=false;
+ bar.innerHTML=team.map(([g,ps],gi)=>`<button type="button" style="flex:${ps.length}" data-jump="${all.findIndex(p=>p.gi===gi)}" aria-label="${esc(g)}"><i></i></button>`).join('');
+ const slide=p=>{const el=document.createElement('article');el.className='pslide';
+  el.innerHTML=`<div class="pph">${face(p.n,p.ph)}</div><div class="pinfo"><p class="meta">${String(all.indexOf(p)+1).padStart(2,'0')} · ${esc(p.g)}</p><h3 aria-label="${esc(p.n)}">${[...p.n].map((ch,k)=>`<span style="--k:${k}">${ch===' '?'&nbsp;':esc(ch)}</span>`).join('')}</h3><p class="pr">${esc(ROLE1[p.g])}</p><a class="btn" href="${esc(reach(p.n,p.g,p.c))}">${p.c?'Contact':'Message through RHRC'}</a></div>`;return el};
+ const head=(p,dir)=>{if(ttl.textContent===p.g)return;if(RM||!ttl.textContent){ttl.textContent=p.g;return}
+  const old=ttl.textContent;ttl.innerHTML=`<span class="hroll" style="--dir:${dir}"><span>${esc(old)}</span><span>${esc(p.g)}</span></span>`;setTimeout(()=>{ttl.textContent=p.g},620)};
+ const mark=()=>{const p=all[cur];cnt.textContent=`${String(cur+1).padStart(2,'0')} / ${String(N).padStart(2,'0')}`;
+  [...bar.children].forEach((b,gi)=>{b.classList.toggle('on',gi===p.gi);const ps=team[gi][1].length,idx=gi===p.gi?all.slice(0,cur).filter(x=>x.gi===gi).length:0;b.style.setProperty('--f',gi===p.gi?((idx+1)/ps):gi<p.gi?1:0)})};
+ const go=(to,dir)=>{if(busy)return;to=((to%N)+N)%N;if(to===cur&&stage.children.length)return;const p=all[to];const next=slide(p);const prev=stage.firstElementChild;
+  cur=to;head(p,dir);mark();
+  if(!prev||RM){stage.replaceChildren(next);return}
+  busy=true;next.classList.add('in');next.style.setProperty('--dir',dir);prev.classList.add('out');prev.style.setProperty('--dir',dir);stage.append(next);
+  const ease='cubic-bezier(.7,0,.2,1)';
+  prev.querySelector('.pph').animate([{clipPath:'inset(0 0 0 0 round 18px)',scale:1},{clipPath:dir>0?'inset(0 100% 0 0 round 18px)':'inset(0 0 0 100% round 18px)',scale:.94}],{duration:560,easing:ease,fill:'forwards'});
+  prev.querySelector('.pinfo').animate([{opacity:1,translate:'0 0'},{opacity:0,translate:`${-dir*40}px 0`}],{duration:380,easing:'ease-in',fill:'forwards'});
+  next.querySelector('.pph').animate([{clipPath:dir>0?'inset(0 0 0 100% round 18px)':'inset(0 100% 0 0 round 18px)',scale:1.08},{clipPath:'inset(0 0 0 0 round 18px)',scale:1}],{duration:700,delay:120,easing:ease,fill:'backwards'});
+  next.querySelectorAll('.pinfo h3 span').forEach((sp,k)=>sp.animate([{translate:'0 105%',rotate:`${dir*6}deg`},{translate:'0 0',rotate:'0deg'}],{duration:620,delay:260+k*28,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));
+  [next.querySelector('.pinfo .meta'),next.querySelector('.pr'),next.querySelector('.pinfo .btn')].forEach((el,k)=>el.animate([{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:520,delay:420+k*70,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));
+  setTimeout(()=>{prev.remove();next.classList.remove('in');busy=false},820)};
+ const open=(gi,i)=>{stage.replaceChildren();ttl.textContent='';cur=-1;const to=all.findIndex(p=>p.gi===gi)+i;dlg.showModal();cur=to;stage.append(slide(all[to]));ttl.textContent=all[to].g;mark()};
  document.getElementById('teamList').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)open(+b.dataset.g,+b.dataset.i)});
- prev.addEventListener('click',()=>show(cur-1));next.addEventListener('click',()=>show(cur+1));
+ document.getElementById('pdPrev').addEventListener('click',()=>go(cur-1,-1));document.getElementById('pdNext').addEventListener('click',()=>go(cur+1,1));
+ bar.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(b){const to=+b.dataset.jump;go(to,to>cur?1:-1)}});
  document.getElementById('pdClose').addEventListener('click',()=>dlg.close());
  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
- dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();show(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();show(cur-1)}});
- let st=0;track.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const w=track.clientWidth;cur=Math.round(track.scrollLeft/w);upd()},80)},{passive:true})}
+ dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1,1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1,-1)}});
+ // swipe on touch screens
+ let sx=null,sy=0;stage.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
+ stage.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)go(cur+(dx<0?1:-1),dx<0?1:-1)});
+ stage.addEventListener('pointercancel',()=>{sx=null})}
 
 // meeting places: change PLACE (or give an event its own place) and the page follows
 const PLACES={
- ric:{room:'209',floor:2,floors:4,building:'Research and Innovation Centre',campus:'University of Regina',address:'3737 Wascana Parkway, Regina',maps:'Research and Innovation Centre, 3737 Wascana Parkway, Regina, SK'}
+ ric:{room:'209',floor:2,floors:4,model:'ric',building:'Research and Innovation Centre',campus:'University of Regina',address:'3805 wįbazuką Road, Regina',maps:'Research and Innovation Centre, University of Regina, Regina, SK',
+  steps:['Come into the main floor atrium (Room 101), from the Academic Green doors or the walkways from College West or the Laboratory Building.','Take the public elevators on the east side of the atrium, beside the lecture theatre (Room 119), up to floor 2.','Room 209 is right beside the elevators when you step out.']}
 };
 const PLACE='ric';
 // [date, title, details, class, place key (optional, defaults to PLACE)]
@@ -862,8 +895,9 @@ document.getElementById('events').innerHTML=events.map(([d,t,x,c,w])=>{const pl=
  document.getElementById('whereBldg').textContent=`${pl.building}, ${pl.campus}`;
  document.getElementById('whereNote').textContent=`${pl.address}. ${['','First','Second','Third','Fourth','Fifth'][pl.floor]||'Floor '+pl.floor} floor.`+(key!==PLACE&&next?` ${next[1]} on ${next[0]} is here instead of our usual room.`:'');
  document.getElementById('whereWhen').textContent=key!==PLACE?'Next meeting is somewhere different':'Where we meet, every week';
- const fx=document.getElementById('whereFx');fx.dataset.room=pl.room;fx.dataset.floor=pl.floor;fx.dataset.floors=pl.floors||4;
- document.getElementById('whereCap').textContent=`Floor ${pl.floor}, not to scale`;
+ const fx=document.getElementById('whereFx');fx.dataset.ascii=pl.model||'bldg';fx.dataset.room=pl.room;fx.dataset.floor=pl.floor;fx.dataset.floors=pl.floors||4;
+ document.getElementById('whereSteps').innerHTML=(pl.steps||[]).map(t=>`<li>${esc(t)}</li>`).join('');
+ document.getElementById('whereCap').textContent=pl.model==='ric'?'Traced from U of R floor plans':`Floor ${pl.floor}, not to scale`;
  document.getElementById('whereDir').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(pl.maps);
  for(const el of document.querySelectorAll('[data-place]'))el.textContent=placeLine(PLACES[PLACE]);
  // the map only loads from Google when someone asks for it
@@ -898,7 +932,9 @@ const onScroll=()=>{const y=scrollY;hdr.classList.toggle('scrolled',y>10);const 
 addEventListener('scroll',onScroll,{passive:true});
 
 // motion
-const wipeText=(el,delay=0)=>{if(el.dataset.w)return;el.dataset.w=1;el.classList.remove('pre');const orig=el.innerHTML;const words=el.textContent.trim().split(/\s+/);
+const wipeText=(el,delay=0)=>{if(el.dataset.w)return;el.dataset.w=1;el.classList.remove('pre');
+ // headings built from styled parts (like Room 209) keep their markup and just fade in
+ if(el.children.length){el.animate([{opacity:0,translate:'0 14px'},{opacity:1,translate:'0 0'}],{duration:700,delay:delay*1000,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'});return}const orig=el.innerHTML;const words=el.textContent.trim().split(/\s+/);
  el.textContent='';const spans=words.map((w,i)=>{const sp=document.createElement('span');sp.textContent=w;el.append(sp);if(i<words.length-1)el.append(' ');return sp});
  const lines=[];let top=null;for(const sp of spans){if(sp.offsetTop!==top){lines.push([]);top=sp.offsetTop}lines[lines.length-1].push(sp.textContent)}
  el.textContent='';lines.forEach((l,i)=>{const ln=document.createElement('span');ln.className='ln';ln.textContent=l.join(' ');ln.style.setProperty('--d',(delay+i*.09)+'s');el.append(ln);if(i<lines.length-1)el.append(' ')});
