@@ -747,7 +747,7 @@ const team=[
  ['Secretaries',[['Khairi S.',''],['Rama A.','']]],
  ['Outreach Directors',[['Misbah S.',''],['Ammar S.',''],['Reem S.',''],['Adi G.','']]],
  ['Treasurers',[['Aya N.',''],['Saeed A.','']]],
- ['Marketing Directors',[['Charles S.',''],['Priyansh G.','']]],
+ ['Marketing Directors',[['Charles S.',''],['Priyansh G.',''],['Nora T.','']]],
  ['Staff Advisor',[['Paul G.','Campbell Collegiate']]]
 ];
 document.getElementById('teamList').innerHTML=team.map(([g,ps])=>`<div class="r"><h3>${esc(g)}</h3><ul>${ps.map(([n,r])=>`<li>${esc(n)}${r&&r!=='Founder'&&r!=='President'?`<small>${esc(r)}</small>`:''}</li>`).join('')}</ul></div>`).join('');
