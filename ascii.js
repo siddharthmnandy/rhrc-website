@@ -24,8 +24,15 @@ function glyph(it,ch,lvl,tb){const k=ch+lvl+'_'+tb;let g=it.glyphs.get(k);if(g)r
  x.fillStyle=`rgba(${col.map(Math.round).join(',')},${(.16+v*.84).toFixed(3)})`;x.fillText(ch,0,(it.ch-it.fs)/2);it.glyphs.set(k,g);return g}
 
 function draw(it){if(!it.ready)return;const {ctx,cols,rows,buf,tn,zb,chr}=it;buf.fill(0);tn.fill(.5);zb.fill(1e9);chr.fill(undefined);
- it.ax+=(it.tx-it.ax)*.12;it.ay+=(it.ty-it.ay)*.12;
- it.fn({t:it.t,C:cols,R:rows,b:buf,tn,zb,c:chr,a:it.cw/it.ch,it,ax:it.ax,ay:it.ay});
+ it.ax+=(it.tx-it.ax)*.12;it.ay+=(it.ty-it.ay)*.12;it.lx+=(it.lt[0]-it.lx)*.15;it.ly+=(it.lt[1]-it.ly)*.15;
+ if(!it.drag){it.spin+=it.vel;it.vel*=.94}
+ setLight(it.lx,it.ly);
+ it.fn({t:it.t,C:cols,R:rows,b:buf,tn,zb,c:chr,a:it.cw/it.ch,it,ax:it.ax*.35+it.spin,ay:it.ay*.5});
+ // ripples from taps: a ring of bright characters spreading out
+ const now=performance.now();it.rip=it.rip.filter(r=>now-r.t<1300);const asp=it.cw/it.ch;
+ for(const r of it.rip){const age=(now-r.t)/1000,rad=age*Math.max(cols*asp,rows)*.5,fade=1-age/1.3;
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const d=Math.hypot((i-r.x)*asp,j-r.y);const w=Math.abs(d-rad);if(w<1.6){const k=j*cols+i;buf[k]=Math.max(buf[k],.35+.7*fade*(1-w/1.6));tn[k]=1;chr[k]=w<.6?'#':w<1.1?'+':'.'}}}
+ setLight(-.55,-.65);
  ctx.clearRect(0,0,it.w,it.h);const ox=(it.w-cols*it.cw)/2,oy=(it.h-rows*it.ch)/2;
  for(let k=0;k<buf.length;k++){const v=buf[k];if(v<.012)continue;const vv=Math.min(1,v);
   const ch=chr[k]||RAMP[Math.max(1,Math.min(NR,Math.round(vv*NR)))];if(ch===' ')continue;
@@ -36,18 +43,27 @@ function loop(now){if(!running)return;const dt=Math.min(.05,(now-last)/1000);
  raf=requestAnimationFrame(loop)}
 function tick(){const any=!RM&&items.some(i=>i.vis);if(any&&!running){running=true;last=performance.now();raf=requestAnimationFrame(loop)}else if(!any&&running){running=false;cancelAnimationFrame(raf)}}
 
-function add(cv,fn,opt={}){const it={cv,fn,ctx:cv.getContext('2d'),base:opt.fs||8,speed:1,target:1,vis:false,t:opt.t0??(2+Math.random()*4),ax:0,ay:0,tx:0,ty:0};
+function add(cv,fn,opt={}){const it={cv,fn,ctx:cv.getContext('2d'),base:opt.fs||8,speed:1,target:1,vis:false,t:opt.t0??(2+Math.random()*4),ax:0,ay:0,tx:0,ty:0,spin:0,vel:0,drag:false,lx:-.55,ly:-.65,lt:[-.55,-.65],rip:[]};
  cv.__it=it;size(it);items.push(it);draw(it);
  new ResizeObserver(()=>{size(it);draw(it)}).observe(cv);io.observe(cv);
  const host=(opt.hover&&cv.closest(opt.hover))||cv;
  host.addEventListener('pointerenter',()=>it.target=2.2);
- host.addEventListener('pointerleave',()=>{it.target=1;it.tx=0;it.ty=0});
- cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();it.tx=((e.clientX-r.left)/r.width-.5)*2;it.ty=((e.clientY-r.top)/r.height-.5)*2;if(RM)draw(it)},{passive:true});
+ host.addEventListener('pointerleave',()=>{it.target=1;it.tx=0;it.ty=0;it.lt=[-.55,-.65]});
+ let sx=0,lastX=0,moved=0;
+ const cell=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left-(it.w-it.cols*it.cw)/2)/it.cw,(e.clientY-r.top-(it.h-it.rows*it.ch)/2)/it.ch]};
+ cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();const nx=((e.clientX-r.left)/r.width-.5)*2,ny=((e.clientY-r.top)/r.height-.5)*2;it.tx=nx;it.ty=ny;
+  // the light sits where the pointer is
+  it.lt=[nx*1.4,ny*1.4];
+  if(it.drag){const dx=e.clientX-lastX;lastX=e.clientX;moved+=Math.abs(dx);it.spin+=dx*.012;it.vel=dx*.012}if(RM)draw(it)},{passive:true});
+ cv.addEventListener('pointerdown',e=>{it.drag=true;sx=lastX=e.clientX;moved=0;try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+ const up=e=>{if(!it.drag)return;it.drag=false;if(moved<6){const [x,y]=cell(e);it.rip.push({x,y,t:performance.now()});it.speed=3.2}if(RM)draw(it)};
+ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>{it.drag=false});
  return it}
 
 // ---------- 3D helpers ----------
 const N3=(x,y,z)=>{const l=Math.hypot(x,y,z)||1;return[x/l,y/l,z/l]};
-const LIGHT=N3(-.55,-.65,-.75),HALF=N3(LIGHT[0],LIGHT[1],LIGHT[2]-1);
+let LIGHT=N3(-.55,-.65,-.75),HALF=N3(LIGHT[0],LIGHT[1],LIGHT[2]-1);
+const setLight=(x,y)=>{LIGHT=N3(x,y,-.75);HALF=N3(LIGHT[0],LIGHT[1],LIGHT[2]-1)};
 const shadeN=(nx,ny,nz,amb=.06,kd=.78,ks=.75,p=28)=>{const d=Math.max(0,nx*LIGHT[0]+ny*LIGHT[1]+nz*LIGHT[2]);const h=Math.max(0,nx*HALF[0]+ny*HALF[1]+nz*HALF[2]);return amb+kd*d+ks*Math.pow(h,p)};
 const rotY=(p,a)=>{const c=Math.cos(a),s=Math.sin(a);return[p[0]*c+p[2]*s,p[1],-p[0]*s+p[2]*c]};
 const rotX=(p,a)=>{const c=Math.cos(a),s=Math.sin(a);return[p[0],p[1]*c-p[2]*s,p[1]*s+p[2]*c]};
