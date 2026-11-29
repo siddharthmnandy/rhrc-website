@@ -34,7 +34,7 @@
    PICTURE: the rhrc wordmark assembling letter by letter over a blue duotone photo; photos stay blue until you point at them.
    COLOUR and TYPE: cobalt #004679, navy #0b274f, indigo #2a1fb0, pure white; Montserrat (matches the logo) + Inter.
    LAYOUT: full-bleed bands, ruled columns, captions under photos; route changes sweep a navy panel across. */
-:root{--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;color-scheme:light dark;
+:root{--vivid:#2f6bff;--vivid2:#5b8cff;--vglow:rgb(47 107 255/.45);--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;color-scheme:light dark;
 --bg:light-dark(#ffffff,#071a36);--ink:light-dark(#0b1f3d,#eef4fc);--mut:light-dark(#4d607d,#a9bcd8);
 --cob:#004679;--navy:#0b274f;--ind:light-dark(#2a1fb0,#a29bff);--tint:#24508a;
 --line:light-dark(#d3deec,#1f3c68);--soft:light-dark(#f2f6fb,#0b2142);--link:light-dark(#0a5a9c,#8cc2ff);--ease:cubic-bezier(.16,1,.3,1)}
@@ -73,16 +73,22 @@ header.scrolled{box-shadow:0 6px 24px rgb(6 25 60/.08)}
 .rc{position:relative;display:inline-block;transition:translate .45s var(--ease);transition-delay:calc(var(--i)*14ms)}
 .rc::after{content:attr(data-c);position:absolute;left:0;top:100%}
 @media(hover:hover){a:hover>.roll .rc{translate:0 -100%}}
-.links a::after{content:"";position:absolute;left:12px;right:12px;bottom:5px;height:2px;background:var(--link);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.links a::after{content:"";position:absolute;left:12px;right:12px;bottom:5px;height:2px;background:var(--vivid);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
 .links a:hover::after,.links a[aria-current]::after{transform:scaleX(1)}.links a[aria-current]{color:var(--link)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:1.5px solid var(--cob);background:var(--cob);color:#fff;font:700 15px Montserrat,sans-serif;text-decoration:none;cursor:pointer;transition:transform .3s var(--ease),background .3s,color .3s,box-shadow .3s}
 .btn{transition:transform .3s var(--ease),background .3s,color .3s,box-shadow .3s,translate .45s var(--ease)}.btn.mag{transition:transform .3s var(--ease),background .3s,color .3s,box-shadow .3s,translate .12s linear}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgb(0 50 110/.22)}
+.btn:hover{transform:translateY(-2px);background:var(--vivid);border-color:var(--vivid);color:#fff;box-shadow:0 12px 30px var(--vglow)}
+.btn.white:hover,.btn.outline:hover{background:#fff;color:var(--vivid);border-color:#fff;box-shadow:0 12px 34px rgb(91 140 255/.55)}
+.btn.ind:hover{background:#4a3cff;border-color:#4a3cff}
+.btn:active{transform:translateY(0) scale(.98)}
 .btn.white{background:#fff;color:var(--navy);border-color:#fff}
 .btn.outline{background:transparent;color:#fff;border-color:rgb(255 255 255/.6)}.btn.outline:hover{background:#fff;color:var(--navy)}
 .btn.ind{background:var(--ind);border-color:var(--ind)}
 :root[data-theme=dark] .btn.ind{color:#0b1f3d}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.ind{color:#0b1f3d}}
-.tlink{font:700 15px Montserrat,sans-serif;color:inherit;text-underline-offset:6px;text-decoration-thickness:1.5px}
+.tlink{font:700 15px Montserrat,sans-serif;color:inherit;text-underline-offset:6px;text-decoration-thickness:1.5px;transition:color .25s,text-decoration-color .25s,text-underline-offset .3s var(--ease)}
+.tlink:hover{color:var(--vivid2);text-decoration-color:var(--vivid2);text-underline-offset:9px}
+.navy .tlink:hover,.hero .tlink:hover{color:#8fb4ff}
+a:not(.btn):not(.tlink):not(.brand):hover{color:var(--vivid2)}
 :is(a,button,input,select):focus-visible{outline:3px solid #7fb6ff;outline-offset:3px}
 .menu{position:relative}
 .menu>button{background:transparent;color:var(--ink);border-color:var(--line);padding:0 18px}
@@ -99,7 +105,7 @@ header.scrolled{box-shadow:0 6px 24px rgb(6 25 60/.08)}
 .duo img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .6s}
 @media(hover:hover){.duo img{filter:contrast(1.08) brightness(.94)}}
 @media(hover:hover){.duo::after{content:"";position:absolute;inset:0;background:var(--tint);mix-blend-mode:color;opacity:.85;transition:opacity .6s var(--ease);pointer-events:none}
-.duo:hover::after,.bento .duo:hover::after{opacity:0}.duo:hover img{filter:none!important}.duo:not(.px):hover img{transform:scale(1.035)}}
+.duo:hover::after,.bento .duo:hover::after{opacity:0}.duo{transition:box-shadow .5s var(--ease)}.duo:hover{box-shadow:0 24px 60px rgb(47 107 255/.3)}.duo:hover img{filter:none!important}.duo:not(.px):hover img{transform:scale(1.035)}}
 @media(hover:none){.hov{display:none}}
 figcaption{font-size:13px;color:var(--mut);padding-top:10px}
 /* hero */
@@ -169,7 +175,7 @@ figcaption{font-size:13px;color:var(--mut);padding-top:10px}
 /* team roster */
 .roster{border-top:2px solid var(--ink)}
 .roster .r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 32px;padding:22px 0;border-bottom:1px solid var(--line);transition:background .3s}
-.roster .r:hover{background:var(--soft)}
+.roster .r:hover{background:var(--soft)}.roster .r:hover li{color:var(--vivid2)}.roster li{transition:color .3s}
 .roster h3{font-size:16px;margin:0;color:var(--mut);font-family:Inter,sans-serif;font-weight:600;padding-top:6px}
 .roster ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 34px}
 .roster li{font:700 clamp(20px,2.2vw,26px)/1.3 Montserrat,sans-serif}
@@ -185,7 +191,7 @@ figcaption{font-size:13px;color:var(--mut);padding-top:10px}
 form{display:grid;gap:14px;border-top:2px solid var(--ink);padding-top:22px}
 label{font-weight:600;font-size:14px}
 input,select{width:100%;min-height:48px;font:16px Inter,sans-serif;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);transition:border-color .2s,box-shadow .2s}
-input:focus,select:focus{border-color:var(--cob);box-shadow:0 0 0 4px rgb(0 70 121/.12);outline:none}
+input:focus,select:focus{border-color:var(--vivid);box-shadow:0 0 0 4px rgb(47 107 255/.18);outline:none}
 .err{display:block;font-size:13px;color:light-dark(#b3261e,#ffb4ab);margin-top:4px}
 input[aria-invalid=true]{border-color:light-dark(#b3261e,#ffb4ab)}
 .hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -219,7 +225,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .hero>*:not(.bgp):not(.map){position:relative;z-index:1}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ask{display:flex;gap:8px;max-width:560px;margin:6px auto 0;padding:6px;border-radius:999px;background:rgb(9 30 64/.82);border:1px solid rgb(255 255 255/.28);backdrop-filter:blur(8px);transition:border-color .3s,background .3s,box-shadow .3s}
-.ask:focus-within{background:rgb(12 38 78/.92);border-color:rgb(255 255 255/.7);box-shadow:0 0 0 6px rgb(255 255 255/.08)}
+.ask:focus-within{background:rgb(12 38 78/.92);border-color:#6f9bff;box-shadow:0 0 0 6px rgb(47 107 255/.25),0 0 40px rgb(47 107 255/.25)}
 .ask input{flex:1;min-width:0;background:transparent;border:0;color:#fff;padding:0 18px;font-size:16px;min-height:48px}
 .ask input::placeholder{color:#b9cbe6}.ask input:focus{box-shadow:none;outline:none}
 .ask .btn{flex:none}
@@ -256,7 +262,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .b-p3{grid-column:5/8;grid-row:2;-webkit-mask:radial-gradient(circle var(--r) at calc(100% + 7px) -7px,#0000 98%,#000);mask:radial-gradient(circle var(--r) at calc(100% + 7px) -7px,#0000 98%,#000)}
 .bento{--rowb:clamp(240px,30vh,320px)}
 .badge{position:absolute;z-index:3;width:calc(var(--r)*2 - 22px);height:calc(var(--r)*2 - 22px);left:calc((100% + 14px)*7/12 - 7px);top:calc(100% - var(--rowb) - 7px);translate:-50% -50%;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;text-decoration:none;box-shadow:0 18px 40px rgb(0 10 30/.35);transition:scale .5s var(--ease),background .4s,color .4s}
-.badge:hover{scale:1.06;background:var(--ind);color:#fff}
+.badge:hover{scale:1.06;background:var(--vivid);color:#fff;box-shadow:0 0 0 10px rgb(47 107 255/.18),0 18px 40px rgb(0 10 30/.35)}
 .badge .ring{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);animation:spin 24s linear infinite}
 .badge .arrow{width:26px;height:26px;transition:translate .4s var(--ease)}.badge:hover .arrow{translate:0 4px}
 @keyframes spin{to{rotate:360deg}}
@@ -265,17 +271,11 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .page.on .badge{animation:pop .9s .9s var(--ease) backwards}@keyframes pop{from{scale:.4;opacity:0}}
 @media(max-width:980px){.bento{grid-template-rows:auto 280px 220px}.b-text{grid-column:1/13;grid-row:1}.b-p1{grid-column:1/8;grid-row:2;-webkit-mask:none;mask:none}.b-p2{grid-column:8/13;grid-row:2}.b-p3{grid-column:1/13;grid-row:3;-webkit-mask:none;mask:none}.badge{display:none}}
 @media(max-width:600px){.bento{grid-template-rows:auto 240px}.b-p1{grid-column:1/13}.b-p2,.b-p3{display:none}.b-text .logo-xl,.b-text .club{width:86%}}
-/* margin rails: a ruler that moves with the page, the current section, and how far down you are */
-.rail{position:fixed;top:96px;bottom:24px;width:40px;z-index:25;pointer-events:none;mix-blend-mode:difference;color:#fff;display:none}
-.rail-l{left:max(14px,calc((100vw - 1180px)/4 - 20px))}.rail-r{right:max(14px,calc((100vw - 1180px)/4 - 20px))}
-.rail::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px solid rgb(255 255 255/.28)}
-.rail .ticks{position:absolute;inset:0;left:calc(50% - 4px);width:9px;background:repeating-linear-gradient(rgb(255 255 255/.42) 0 1px,transparent 1px 8px),repeating-linear-gradient(transparent 0 39px,rgb(255 255 255/.7) 39px 40px);background-size:5px 100%,9px 100%;background-repeat:repeat-y;background-position:0 var(--sy,0),0 var(--sy,0);-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
-.rail .rl{position:absolute;left:50%;top:50%;translate:-50% -50%;rotate:-90deg;white-space:nowrap;font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;background:#000;padding:5px 8px;color:rgb(255 255 255/.75);transition:opacity .3s}
-.rail-r .rl{top:auto;bottom:0;translate:-50% 0;rotate:0deg;font-variant-numeric:tabular-nums}
-.rail .mk{position:absolute;left:calc(50% - 6px);width:13px;height:2px;background:#fff;top:var(--p,0%);transition:top .15s linear}
-@media(min-width:1380px){.rail{display:block}}
-@media(prefers-reduced-motion:reduce){.rail .mk{transition:none}}
 /* editorial brutalism: heavy display type, hard rules, monospace data */
+.phead h1,.pg-h{text-transform:uppercase;letter-spacing:-.045em;line-height:.92;font-weight:800}
+.phead h1{font-size:clamp(38px,4.7vw,70px)}
+.pg-h{font-size:clamp(48px,8vw,118px);margin:0 0 .25em}
+.phead .lead,.pg-lead{margin-top:18px}
 .brut{font:800 clamp(44px,8.4vw,128px)/.86 Montserrat,sans-serif;letter-spacing:-.045em;text-transform:uppercase;margin:0;text-wrap:balance}
 .brut .o{color:transparent;-webkit-text-stroke:1.5px var(--ink);white-space:nowrap}.navy .brut .o{-webkit-text-stroke-color:#e6eefa}
 .meta{font:500 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
@@ -321,11 +321,36 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .mail-xl:hover{color:var(--ind)}
 @media(max-width:760px){.comp{grid-template-columns:minmax(0,1fr)}.cbar{grid-template-columns:104px minmax(0,1fr) 28px}.season{grid-template-columns:repeat(4,minmax(0,1fr))}.mo{min-height:120px}.mo:nth-child(4){border-right:0}.hrs span:nth-child(even){visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.marq .lane{animation:none}.cbar .fl{transition:none}}
+/* tagline strip: slides sideways as you scroll, the word in the middle lights up */
+.tstrip{overflow:hidden;padding:clamp(10px,2vw,28px) 0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);margin:0 0 clamp(10px,2vw,20px)}
+.ts-row{display:flex;width:max-content;will-change:translate}
+.ts-row span{font:800 clamp(60px,11vw,176px)/.92 Montserrat,sans-serif;letter-spacing:-.05em;text-transform:uppercase;padding:0 .18em;color:transparent;-webkit-text-stroke:1.5px var(--ink);transition:color .45s var(--ease),-webkit-text-stroke-color .45s}
+.ts-row span.sl{color:var(--ink);-webkit-text-stroke:0;font-weight:300;padding:0 .05em}
+.ts-row span.hot{color:var(--vivid);-webkit-text-stroke-color:var(--vivid)}
+/* giant word in empty space */
+.bgw{position:absolute;right:0;top:50%;translate:0 -42%;font:800 clamp(90px,10.5vw,152px)/.8 Montserrat,sans-serif;letter-spacing:-.06em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgb(47 107 255/.38);pointer-events:none;z-index:0;transition:-webkit-text-stroke-color .6s}
+.bgw+h2,.bgw~*{position:relative;z-index:1}
+.wrap:has(>.bgw){position:relative}
+.wrap:has(>.bgw):hover .bgw{-webkit-text-stroke-color:var(--vivid2)}
+/* newsletter issue number */
+.issue-no{display:flex;align-items:flex-start;gap:10px;margin:40px 0 0;line-height:.8}
+.issue-no span{font:600 14px var(--mono);text-transform:uppercase;padding-top:14px}
+.issue-no b{font:800 clamp(120px,14vw,220px)/.8 Montserrat,sans-serif;letter-spacing:-.07em;color:transparent;-webkit-text-stroke:1.5px var(--ink);transition:color .5s var(--ease)}
+.issue-no:hover b{color:var(--vivid)}
+/* calendar: sticky season year */
+.evwrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,72px);align-items:start}
+.yr{position:sticky;top:110px;display:grid;justify-items:end;line-height:.8}
+.yr b{font:800 clamp(110px,13vw,210px)/.82 Montserrat,sans-serif;letter-spacing:-.07em}
+.yr b.o{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.yr .meta{margin-top:14px}
+.wrap:has(>.bgw) .statement{max-width:28ch}
+@media(max-width:1150px){.bgw{display:none}}@media(max-width:900px){.yr{display:none}.evwrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.ts-row span{-webkit-text-stroke-width:1px}}
 /* audience switcher */
 .seg{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:34px 0 0;padding:5px;border-radius:999px;background:var(--soft);border:1px solid var(--line);max-width:100%}
 .seg button{position:relative;z-index:1;border:0;background:none;font:600 15px Inter,sans-serif;color:var(--mut);padding:0 22px;min-height:44px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .35s}
 .seg button[aria-selected=true]{color:#fff}
-.seg-ind{position:absolute;top:5px;bottom:5px;left:0;border-radius:999px;background:var(--cob);transition:translate .55s var(--ease),width .55s var(--ease);box-shadow:0 6px 16px rgb(0 70 121/.25)}
+.seg-ind{position:absolute;top:5px;bottom:5px;left:0;border-radius:999px;background:linear-gradient(90deg,var(--cob),var(--vivid));transition:translate .55s var(--ease),width .55s var(--ease);box-shadow:0 6px 16px rgb(0 70 121/.25)}
 .ways-stage{position:relative;margin-top:36px;display:grid}
 .way{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 56px;align-items:start}
 .way .statement{margin:0;grid-row:span 2}
@@ -366,7 +391,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .field{padding:26px 0 30px;border-bottom:1px solid rgb(255 255 255/.18);position:relative}
 .field:nth-child(even)::before{content:"";position:absolute;left:-28px;top:26px;bottom:30px;border-left:1px solid rgb(255 255 255/.12)}
 .fx{position:relative;margin:0 0 22px;height:clamp(230px,26vw,330px);touch-action:pan-y;cursor:grab;border-radius:14px;border:1px solid rgb(255 255 255/.12);background:radial-gradient(120% 100% at 50% 0%,rgb(255 255 255/.05),rgb(0 0 0/.12));overflow:hidden;transition:border-color .4s,background .4s}
-.field:hover .fx{border-color:rgb(159 198 255/.45)}
+.field:hover .fx{border-color:#5b8cff;box-shadow:0 0 0 1px rgb(91 140 255/.4),0 18px 50px rgb(47 107 255/.25);background:radial-gradient(120% 100% at 50% 0%,rgb(91 140 255/.12),rgb(0 0 0/.12))}
 .fx canvas{position:absolute;inset:0 0 18px;width:100%;height:calc(100% - 18px)}
 .fx figcaption{position:absolute;left:12px;bottom:6px;padding:0;font:500 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#8fb0da}
 @media(max-width:760px){.fx{height:250px}}
@@ -426,8 +451,7 @@ section.page{display:none}section.page.on{display:block}
 </head>
 <body>
 <div class="progress" id="prog" aria-hidden="true"></div>
-<div class="rail rail-l" aria-hidden="true"><span class="ticks"></span><span class="rl" id="railSec">Home</span></div>
-<div class="rail rail-r" aria-hidden="true"><span class="ticks"></span><span class="mk" id="railMk"></span><span class="rl" id="railPct">0%</span></div>
+
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 <div class="wipe" id="wipe" aria-hidden="true"><svg viewBox="0 0 1054 381"><use href="#rhrc"/></svg></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -510,6 +534,8 @@ section.page{display:none}section.page.on{display:block}
    <div class="way" role="tabpanel" id="way-3" aria-labelledby="tab-3" hidden><p class="statement">Help fund the first student research projects coming out of Regina's high schools.</p><ul class="ticks"><li>45+ student researchers in our first term</li><li>Funds go to research materials, workshops and events</li><li>Sponsor a single event or a whole cohort</li><li>Run entirely by student volunteers</li></ul><div class="acts"><a class="btn" href="#grants">Become a sponsor</a><a class="tlink" href="mailto:rhrc.yqr@gmail.com?subject=Donating%20to%20RHRC">Make a donation</a></div></div>
   </div>
  </div></div>
+
+ <div class="tstrip" id="tstrip" aria-hidden="true"><div class="ts-row" id="tsRow"></div></div>
 
  <div class="band topo ink"><div class="wrap about">
   <div>
@@ -599,7 +625,7 @@ section.page{display:none}section.page.on{display:block}
 <!-- GRANTS -->
 <section class="page" id="p-grants">
  <div class="phead navy topo"><div class="wrap">
-  <div><h1>RHRC is free for students, and funding keeps it that way</h1><p class="lead">Every dollar goes into research and programming for Regina students.</p></div>
+  <div><h1>Free for students, funded by community</h1><p class="lead">Every dollar goes into research and programming for Regina students.</p></div>
   <figure class="duo"><img decoding="async" src="img/crowd.webp" alt="Students mingling at an RHRC meeting"></figure>
  </div></div>
  <div class="band"><div class="wrap cols">
@@ -609,6 +635,7 @@ section.page{display:none}section.page.on{display:block}
  </div></div>
  <div class="band" style="padding-top:0"><div class="wrap">
   <hr class="rule" style="margin-bottom:40px">
+  <span class="bgw" aria-hidden="true">Fund</span>
   <h2>Partner with us</h2>
   <p class="statement" style="max-width:36ch">Businesses, foundations and community groups that want to fund youth research in Regina can reach our outreach team directly.</p>
   <a class="btn" href="mailto:rhrc.yqr@gmail.com?subject=Funding%20partnership">Email our outreach team</a>
@@ -622,10 +649,7 @@ section.page{display:none}section.page.on{display:block}
   <figure class="duo"><img decoding="async" src="img/pool.webp" alt="RHRC executives laughing over a game of pool at a team social"></figure>
  </div></div>
  <div class="band"><div class="wrap roster" id="teamList"></div></div>
- <div class="band navy topo"><div class="wrap comp">
-  <div><p class="brut" id="compH"></p><p class="meta" style="margin-top:18px">Counted from the roster above, plus one staff advisor</p></div>
-  <div class="bars" id="bars"></div>
- </div></div>
+
  <div class="band navy"><div class="wrap give">
   <div><h2>Want to get involved?</h2><p class="lead" style="margin:0">Join as a member, or help run RHRC as a future executive.</p></div>
   <div><a class="btn white" href="#contact">Join RHRC</a></div>
@@ -635,7 +659,7 @@ section.page{display:none}section.page.on{display:block}
 <!-- NEWSLETTER -->
 <section class="page" id="p-newsletter"><div class="band"><div class="wrap split">
  <article class="issue">
-  <h1>The RHRC monthly</h1>
+  <h1 class="pg-h" style="font-size:clamp(44px,6vw,92px)">The RHRC monthly</h1>
   <p class="lead">A short update on meetings, member research and what's coming up.</p>
   <figure class="duo"><img decoding="async" src="img/icebreaker.webp" alt="Members comparing notes during an icebreaker" loading="lazy"></figure>
   <div class="mrow hard" style="margin-bottom:14px"><span class="meta">Volume 1, issue 1</span><span class="meta">November 2026</span></div>
@@ -652,24 +676,26 @@ section.page{display:none}section.page.on{display:block}
    <button class="btn" type="submit">Subscribe</button>
    <div class="ok" id="nlOk" role="status"></div>
   </form>
+  <div class="issue-no" aria-hidden="true"><span>No.</span><b>01</b></div>
+  <div class="mrow hard"><span class="meta">Monthly</span><span class="meta">Next issue in December</span></div>
  </div>
 </div></div></section>
 
 <!-- CALENDAR -->
 <section class="page" id="p-calendar"><div class="band"><div class="wrap">
- <div class="head" style="margin-bottom:34px"><div><h1 style="margin-bottom:10px">What's coming up</h1><p class="lead">General meetings run weekly from 5:30 to 7:30 pm.</p></div><a class="btn" href="#newsletter">Get meeting reminders</a></div>
+ <div class="head" style="margin-bottom:34px"><div><h1 class="pg-h" style="margin-bottom:10px">What's coming up</h1><p class="lead">General meetings run weekly from 5:30 to 7:30 pm.</p></div><a class="btn" href="#newsletter">Get meeting reminders</a></div>
  <div class="mrow hard"><span class="meta">Every week</span><span class="meta">5:30 to 7:30 pm</span></div>
  <div class="day" aria-label="Weekly meeting time, 5:30 to 7:30 pm"><span class="blk">MEET</span><span class="now" id="nowMark" title="Right now"></span></div>
  <div class="hrs meta"><span>12 am</span><span>3 am</span><span>6 am</span><span>9 am</span><span>12 pm</span><span>3 pm</span><span>6 pm</span><span>9 pm</span></div>
  <div class="season" id="season" style="margin-top:56px"></div>
  <p class="meta" style="margin:10px 0 56px">The 2026 to 2027 season, month by month</p>
- <ul class="ev" id="events"></ul>
+ <div class="evwrap"><ul class="ev" id="events"></ul><div class="yr" aria-hidden="true"><b>26</b><b class="o">27</b><span class="meta">Season one</span></div></div>
  <p class="small" style="margin-top:20px">A shared Google Calendar for RHRC events is coming soon.</p>
 </div></div></section>
 
 <!-- SCHOOLS & CONTACT -->
 <section class="page" id="p-contact"><div class="band"><div class="wrap">
- <h1>Get involved</h1>
+ <h1 class="pg-h">Get involved</h1>
  <p class="lead" style="margin-bottom:44px">RHRC is open to high school students across Regina. Registration for new members opens soon, so email us and we'll send you the form as soon as it's live.</p>
  <button class="mail-xl" id="mailXL" type="button" aria-label="Copy rhrc.yqr@gmail.com">rhrc.yqr<wbr>@gmail.com</button>
  <div class="mrow" style="margin-bottom:44px"><span class="meta">Click to copy the address</span><a class="meta" href="mailto:rhrc.yqr@gmail.com">Or open your email app</a></div>
@@ -869,18 +895,14 @@ const FIELDS=[
 
 // ===== fields =====
 {const glyph=(seed)=>{let d='';for(let k=0;k<5;k++){const r=8+k*5.5;let pts=[];for(let a=0;a<=24;a++){const th=a/24*Math.PI*2;const rr=r*(1+.16*Math.sin(th*3+seed+k*.6)+.08*Math.cos(th*2-seed));pts.push(`${(32+rr*Math.cos(th)).toFixed(1)},${(32+rr*Math.sin(th)).toFixed(1)}`)}d+=`<path d="M${pts.join('L')}Z"/>`}return `<svg viewBox="0 0 64 64" fill="none" stroke="#9fc6ff" stroke-width="1.3" aria-hidden="true">${d}<circle cx="32" cy="32" r="2.6" fill="#fff" stroke="none"/></svg>`};
- const FIG={health:'fig 1: DNA double helix with base pairs',phys:'fig 2: atom with nucleus and electron orbits',comp:'fig 3: interlocked rings over binary data',soc:'fig 4: a globe with connections between people'};
- document.getElementById('fields').innerHTML=FIELDS.map((f,i)=>`<div class="field"><figure class="fx"><canvas data-ascii="${f.key}" data-fs="7" data-hover=".field" aria-hidden="true"></canvas><figcaption>${FIG[f.key]}</figcaption><span class="hint">drag to spin, tap to pulse</span></figure><h3>${esc(f.name)}</h3><ul>${f.ex.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
+ const FIG={health:'fig 1: DNA double helix with base pairs',phys:'fig 2: atom with nucleus and electron orbits',comp:'fig 3: a microchip with data racing along its circuits',soc:'fig 4: Regina connected to the world'};
+ document.getElementById('fields').innerHTML=FIELDS.map((f,i)=>`<div class="field"><figure class="fx"><canvas data-ascii="${f.key}" data-fs="7" data-hover=".field" aria-hidden="true"></canvas><figcaption>${FIG[f.key]}</figcaption><span class="hint">drag to turn 360°, tap to pulse</span></figure><h3>${esc(f.name)}</h3><ul>${f.ex.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
 
 window.ASCIIFX&&ASCIIFX.mount();
 // ===== brutalist data pieces =====
 {const qs=FIELDS.flatMap(f=>f.ex);const half=Math.ceil(qs.length/2);
  const lane=(el,list)=>{if(!el)return;const html=list.map(q=>`<span>${esc(q.replace(/\?$/,''))}<i>?</i></span>`).join('');el.innerHTML=html+html;el.style.setProperty('--dur',(list.join('').length*.32)+'s')};
  lane(document.getElementById('lane1'),qs.slice(0,half));lane(document.getElementById('lane2'),qs.slice(half));
- const roles=team.filter(([g])=>g!=='Staff Advisor').map(([g,ps])=>[g,ps.length]);const total=roles.reduce((a,[,n])=>a+n,0);const mx=Math.max(...roles.map(r=>r[1]));
- const h=document.getElementById('compH');if(h)h.innerHTML=`${total} students<br><span class="o">${roles.length} roles</span>`;
- const bars=document.getElementById('bars');if(bars){bars.innerHTML=roles.sort((a,b)=>b[1]-a[1]).map(([g,n],i)=>`<div class="cbar" style="--i:${i}"><span class="meta">${esc(g)}</span><span class="tr"><span class="fl" style="display:block;--w:${n/mx*100}%"></span></span><b>${n}</b></div>`).join('');
-  if('IntersectionObserver' in window&&!RM)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){bars.classList.add('in');o.disconnect()}},{threshold:.3}).observe(bars);else bars.classList.add('in')}
  const MON=['Nov','Dec','Jan','Feb','Mar','Apr','May','Jun'],idx={Nov:[2026,10],Dec:[2026,11],Jan:[2027,0],Feb:[2027,1],Mar:[2027,2],Apr:[2027,3],May:[2027,4],Jun:[2027,5]};
  const ev={Nov:['Cohort 1 launch, Nov 20']};for(const [d,t,,c] of events){if(c==='off')continue;const m=d.slice(0,3);(ev[m]=ev[m]||[]).push(d.includes('20')?t:`${t}, ${d}`)}
  const now=new Date();const season=document.getElementById('season');
@@ -936,13 +958,12 @@ if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion: re
   const b=e.target.closest&&e.target.closest('.btn:not([type=submit])');document.querySelectorAll('.btn.mag').forEach(x=>{if(x!==b){x.classList.remove('mag');x.style.translate=''}});
   if(b){const r=b.getBoundingClientRect();const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);b.classList.add('mag');b.style.translate=`${Math.max(-8,Math.min(8,dx*.2)).toFixed(1)}px ${Math.max(-6,Math.min(6,dy*.3)).toFixed(1)}px`}},{passive:true});}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(a){const w=document.getElementById('wipe');w.style.setProperty('--wx',e.clientX+'px');w.style.setProperty('--wy',e.clientY+'px')}},true);
-// rails follow the scroll and name the section in view
-{const sec=document.getElementById('railSec'),pct=document.getElementById('railPct'),mk=document.getElementById('railMk'),rails=document.querySelectorAll('.rail');
- const upd=()=>{const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;const p=max>0?y/max:0;rails.forEach(r=>r.style.setProperty('--sy',(-y*.35)+'px'));
-  pct.textContent=String(Math.round(p*100)).padStart(2,'0')+'%';mk.style.setProperty('--p',(p*100)+'%');
-  let label='';for(const h of document.querySelectorAll('section.page.on h1,section.page.on h2:not(.ans-h),footer')){if(h.getBoundingClientRect().top<innerHeight*.45)label=h.tagName==='FOOTER'?'Footer':h.textContent.trim()}
-  label=label||'Top';if(label.length>34)label=label.slice(0,33)+'…';if(sec.textContent!==label)sec.textContent=label};
- addEventListener('scroll',upd,{passive:true});addEventListener('hashchange',()=>setTimeout(upd,450));upd()}
+// tagline strip
+{const row=document.getElementById('tsRow'),strip=document.getElementById('tstrip');if(row){const W=['Research','Discover','Innovate'];let h='';for(let k=0;k<4;k++)for(const w of W)h+=`<span>${w}</span><span class="sl">/</span>`;row.innerHTML=h;
+ const words=[...row.querySelectorAll('span:not(.sl)')];
+ const upd=()=>{const r=strip.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const p=(innerHeight-r.top)/(innerHeight+r.height);row.style.translate=`${(-p*38).toFixed(2)}% 0`;
+  const cx=innerWidth/2;let best=null,bd=1e9;for(const w of words){const b=w.getBoundingClientRect();const d=Math.abs(b.left+b.width/2-cx);if(d<bd){bd=d;best=w}}words.forEach(w=>w.classList.toggle('hot',w===best))};
+ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setTimeout(upd,50);window.__tsUpd=upd}}
 const pages=['home','research','grants','team','newsletter','calendar','contact'];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const meta={home:['RHRC | Regina High School Research Club','The Regina High School Research Club (RHRC) is a student-led organization connecting Regina high school students with university researchers.'],
@@ -958,7 +979,7 @@ const show=(h,anchor)=>{document.title=meta[h][0];md.setAttribute('content',meta
  for(const p of pages)document.getElementById('p-'+p).classList.toggle('on',p===h);
  for(const a of document.querySelectorAll('.links a,.menu ul a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h);
  if(anchor)setTimeout(()=>window.lenis?lenis.scrollTo(anchor,{immediate:true,offset:-80}):anchor.scrollIntoView({behavior:'auto'}),20);else window.lenis?lenis.scrollTo(0,{immediate:true}):window.scrollTo(0,0);
- const fromRoute=cur!==null;cur=h;onScroll();motion(fromRoute);parallax();if(h==='home'){window.__placeSeg&&__placeSeg();JOURNEY&&(JOURNEY.lay(),JOURNEY.upd())}};
+ const fromRoute=cur!==null;cur=h;setTimeout(()=>window.__tsUpd&&__tsUpd(),30);onScroll();motion(fromRoute);parallax();if(h==='home'){window.__placeSeg&&__placeSeg();JOURNEY&&(JOURNEY.lay(),JOURNEY.upd())}};
 const route=()=>{let h=location.hash.slice(1)||'home';let anchor=null;
  if(!pages.includes(h)){anchor=document.getElementById(h);h=anchor&&anchor.closest('section.page')?anchor.closest('section.page').id.slice(2):'home'}
  menu.classList.remove('open');

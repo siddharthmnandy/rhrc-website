@@ -17,17 +17,17 @@ function size(it){const r=it.cv.getBoundingClientRect();const dpr=Math.min(devic
  it.buf=new Float32Array(n);it.tn=new Float32Array(n);it.zb=new Float32Array(n);it.chr=new Array(n);it.glyphs=new Map();it.ready=it.cols>8&&it.rows>4}
 
 // glyph atlas: every character in every tone is drawn once, then stamped
-function glyph(it,ch,lvl,tb){const k=ch+lvl+'_'+tb;let g=it.glyphs.get(k);if(g)return g;
+function glyph(it,ch,lvl,tb,hot){const k=ch+lvl+'_'+tb+(hot?'h':'');let g=it.glyphs.get(k);if(g)return g;
  g=document.createElement('canvas');g.width=Math.ceil(it.cw*it.dpr)+1;g.height=Math.ceil(it.ch*it.dpr)+1;const x=g.getContext('2d');x.scale(it.dpr,it.dpr);x.font=it.font;x.textBaseline='top';
- const v=lvl/15,t=tb/4;const lo=[86,128,196],hi=[255,255,255],mid=[159,198,255];
+ const v=lvl/15,t=tb/4;const lo=hot?[70,130,255]:[86,128,196],hi=[255,255,255],mid=hot?[120,185,255]:[159,198,255];
  const col=t<.5?lo.map((c,i)=>c+(mid[i]-c)*t*2):mid.map((c,i)=>c+(hi[i]-c)*(t-.5)*2);
  x.fillStyle=`rgba(${col.map(Math.round).join(',')},${(.16+v*.84).toFixed(3)})`;x.fillText(ch,0,(it.ch-it.fs)/2);it.glyphs.set(k,g);return g}
 
 function draw(it){if(!it.ready)return;const {ctx,cols,rows,buf,tn,zb,chr}=it;buf.fill(0);tn.fill(.5);zb.fill(1e9);chr.fill(undefined);
  it.ax+=(it.tx-it.ax)*.12;it.ay+=(it.ty-it.ay)*.12;it.lx+=(it.lt[0]-it.lx)*.15;it.ly+=(it.lt[1]-it.ly)*.15;
- if(!it.drag){it.spin+=it.vel;it.vel*=.94}
+ if(!it.drag){it.yaw+=it.vy;it.pitch+=it.vp;it.vy*=.95;it.vp*=.95}it.hot+=((it.target>1?1:0)-it.hot)*.1;
  setLight(it.lx,it.ly);
- it.fn({t:it.t,C:cols,R:rows,b:buf,tn,zb,c:chr,a:it.cw/it.ch,it,ax:it.ax*.35+it.spin,ay:it.ay*.5});
+ it.fn({t:it.t,C:cols,R:rows,b:buf,tn,zb,c:chr,a:it.cw/it.ch,it,yaw:it.yaw+it.ax*.25,pitch:it.pitch+it.ay*.2});
  // ripples from taps: a ring of bright characters spreading out
  const now=performance.now();it.rip=it.rip.filter(r=>now-r.t<1300);const asp=it.cw/it.ch;
  for(const r of it.rip){const age=(now-r.t)/1000,rad=age*Math.max(cols*asp,rows)*.5,fade=1-age/1.3;
@@ -36,28 +36,29 @@ function draw(it){if(!it.ready)return;const {ctx,cols,rows,buf,tn,zb,chr}=it;buf
  ctx.clearRect(0,0,it.w,it.h);const ox=(it.w-cols*it.cw)/2,oy=(it.h-rows*it.ch)/2;
  for(let k=0;k<buf.length;k++){const v=buf[k];if(v<.012)continue;const vv=Math.min(1,v);
   const ch=chr[k]||RAMP[Math.max(1,Math.min(NR,Math.round(vv*NR)))];if(ch===' ')continue;
-  ctx.drawImage(glyph(it,ch,Math.round(vv*15),Math.round(Math.min(1,Math.max(0,tn[k]))*4)),ox+(k%cols)*it.cw,oy+Math.floor(k/cols)*it.ch,it.cw+1/it.dpr,it.ch+1/it.dpr)}}
+  ctx.drawImage(glyph(it,ch,Math.round(vv*15),Math.round(Math.min(1,Math.max(0,tn[k]))*4),it.hot>.5),ox+(k%cols)*it.cw,oy+Math.floor(k/cols)*it.ch,it.cw+1/it.dpr,it.ch+1/it.dpr)}}
 
 function loop(now){if(!running)return;const dt=Math.min(.05,(now-last)/1000);
  if(now-last>=(innerWidth<760?40:32)){last=now;for(const it of items)if(it.vis&&it.ready){it.speed+=(it.target-it.speed)*.08;it.t+=dt*it.speed;draw(it)}}
  raf=requestAnimationFrame(loop)}
 function tick(){const any=!RM&&items.some(i=>i.vis);if(any&&!running){running=true;last=performance.now();raf=requestAnimationFrame(loop)}else if(!any&&running){running=false;cancelAnimationFrame(raf)}}
 
-function add(cv,fn,opt={}){const it={cv,fn,ctx:cv.getContext('2d'),base:opt.fs||8,speed:1,target:1,vis:false,t:opt.t0??(2+Math.random()*4),ax:0,ay:0,tx:0,ty:0,spin:0,vel:0,drag:false,lx:-.55,ly:-.65,lt:[-.55,-.65],rip:[]};
+function add(cv,fn,opt={}){const it={cv,fn,ctx:cv.getContext('2d'),base:opt.fs||8,speed:1,target:1,vis:false,t:opt.t0??(2+Math.random()*4),ax:0,ay:0,tx:0,ty:0,yaw:0,pitch:0,vy:0,vp:0,drag:false,hot:0,lx:-.55,ly:-.65,lt:[-.55,-.65],rip:[]};
  cv.__it=it;size(it);items.push(it);draw(it);
  new ResizeObserver(()=>{size(it);draw(it)}).observe(cv);io.observe(cv);
  const host=(opt.hover&&cv.closest(opt.hover))||cv;
  host.addEventListener('pointerenter',()=>it.target=2.2);
  host.addEventListener('pointerleave',()=>{it.target=1;it.tx=0;it.ty=0;it.lt=[-.55,-.65]});
- let sx=0,lastX=0,moved=0;
+ let lastX=0,lastY=0,moved=0;
  const cell=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left-(it.w-it.cols*it.cw)/2)/it.cw,(e.clientY-r.top-(it.h-it.rows*it.ch)/2)/it.ch]};
  cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();const nx=((e.clientX-r.left)/r.width-.5)*2,ny=((e.clientY-r.top)/r.height-.5)*2;it.tx=nx;it.ty=ny;
   // the light sits where the pointer is
   it.lt=[nx*1.4,ny*1.4];
-  if(it.drag){const dx=e.clientX-lastX;lastX=e.clientX;moved+=Math.abs(dx);it.spin+=dx*.012;it.vel=dx*.012}if(RM)draw(it)},{passive:true});
- cv.addEventListener('pointerdown',e=>{it.drag=true;sx=lastX=e.clientX;moved=0;try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+  if(it.drag){const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);const k=Math.PI*1.6/Math.max(260,r.width);it.yaw+=dx*k;it.pitch+=dy*k;it.vy=dx*k;it.vp=dy*k}if(RM)draw(it)},{passive:true});
+ cv.addEventListener('pointerdown',e=>{it.drag=true;lastX=e.clientX;lastY=e.clientY;moved=0;it.vy=it.vp=0;cv.closest('.fx')?.classList.add('dragging');try{cv.setPointerCapture(e.pointerId)}catch(_){}});
  const up=e=>{if(!it.drag)return;it.drag=false;if(moved<6){const [x,y]=cell(e);it.rip.push({x,y,t:performance.now()});it.speed=3.2}if(RM)draw(it)};
- cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>{it.drag=false});
+ cv.addEventListener('pointerup',e=>{cv.closest('.fx')?.classList.remove('dragging');up(e)});cv.addEventListener('pointercancel',()=>{it.drag=false;cv.closest('.fx')?.classList.remove('dragging')});
+ cv.addEventListener('dblclick',()=>{it.yaw=it.pitch=it.vy=it.vp=0});
  return it}
 
 // ---------- 3D helpers ----------
@@ -97,7 +98,7 @@ const seg=(A,B,n)=>{const o=[];for(let k=0;k<=n;k++){const f=k/n;o.push([A[0]+(B
 const BASES=[];for(let k=0;k<64;k++)BASES.push((Math.sin(k*12.9898)*43758.5453%1+1)%1);
 const helix=S=>{dust(S,70,1);
  const Len=7.6,Rh=1,turns=1.7,D=7.5,off=Math.PI*.8;const F=Math.min(S.C*.92*S.a*D/Len,S.R*.4*D/(Rh+.25));const P=cam(S,D,F);
- const tilt=.18+S.ay*.35,yaw=-.2+S.ax*.5,spin=S.t*.7;const xf=p=>rotY(rotX(p,tilt),yaw);
+ const spin=S.t*.7;const xf=p=>rotX(rotY(rotX(p,.18),-.2+S.yaw),S.pitch);
  const n=Math.max(160,Math.round(S.C*2.6));const s1=[],s2=[];
  for(let k=0;k<=n;k++){const u=k/n,x=(u-.5)*Len,ang=u*turns*Math.PI*2+spin;s1.push(xf([x,Rh*Math.cos(ang)+.3,Rh*Math.sin(ang)]));s2.push(xf([x,Rh*Math.cos(ang+off)+.3,Rh*Math.sin(ang+off)]))}
  tube(S,P,s1,.17,1,16);tube(S,P,s2,.17,.85,16);
@@ -109,7 +110,7 @@ const helix=S=>{dust(S,70,1);
 const NUC=[];{const n=19;for(let k=0;k<n;k++){const y=1-2*(k+.5)/n,r=Math.sqrt(1-y*y),th=k*2.39996;const rad=k%6===0?.12:.42+.08*(k%3);NUC.push([Math.cos(th)*r*rad,y*rad,Math.sin(th)*r*rad,k%2])}}
 const atom=S=>{dust(S,80,2);
  const D=7.5,Ro=2.1;const F=Math.min(S.C*.9*S.a*D/(Ro*2.3),S.R*.42*D/Ro);const P=cam(S,D,F);
- const yaw=S.t*.18+S.ax*.6,pitch=.35+S.ay*.4;const xf=p=>rotX(rotY(p,yaw),pitch);
+ const yaw=S.t*.18+S.yaw,pitch=.35+S.pitch;const xf=p=>rotX(rotY(p,yaw),pitch);
  const nr=S.t*.4;for(const [x,y,z,pr] of NUC){const p=rotY(rotX([x,y,z],nr),nr*.7);ball(S,P,xf(p),.3,pr?1:.4,pr?1:.9)}
  // soft glow around the nucleus
  const c0=P(xf([0,0,0]));for(let j=0;j<S.R;j++)for(let i=0;i<S.C;i++){const d=Math.hypot((i-c0[0])*S.a,j-c0[1])/(F/D);if(d<1.5)glow(S,i,j,.22*(1-d/1.5),.6)}
@@ -121,27 +122,54 @@ const atom=S=>{dust(S,80,2);
   ball(S,P,xf(orb(e0)),.17,1,1.2)}};
 
 // ---------- computing: two interlocked metal rings over falling binary ----------
-const GEO={};
-const ringGeo=(nT,nP)=>{const key=nT+'x'+nP;if(GEO[key])return GEO[key];const Rm=1.25,rm=.36;const n=nT*nP*2;const P=new Float32Array(n*3),Nn=new Float32Array(n*3),T=new Uint8Array(n);let k=0;
- for(let ring=0;ring<2;ring++)for(let a=0;a<nT;a++){const th=a/nT*Math.PI*2,ct=Math.cos(th),st=Math.sin(th);for(let b=0;b<nP;b++){const ph=b/nP*Math.PI*2,cp=Math.cos(ph),sp=Math.sin(ph);
-  let px=(Rm+rm*ct)*cp,py=(Rm+rm*ct)*sp,pz=rm*st,nx=ct*cp,ny=ct*sp,nz=st;if(ring){[py,pz]=[pz,py];[ny,nz]=[nz,ny];px+=.95}else px-=.95;
-  P[k*3]=px;P[k*3+1]=py;P[k*3+2]=pz;Nn[k*3]=nx;Nn[k*3+1]=ny;Nn[k*3+2]=nz;T[k]=ring;k++}}
- return GEO[key]={P,N:Nn,T,n}};
-const rings=S=>{
+// ---------- computing: a microchip on a circuit board, data racing along the traces ----------
+const rnd=k=>{const h=Math.sin(k*127.1+311.7)*43758.5453;return h-Math.floor(h)};
+let CHIPG=null;
+const chipGeo=()=>{if(CHIPG)return CHIPG;const P=[],N=[],T=[],K=[];const add=(x,y,z,nx,ny,nz,t,k=0)=>{P.push(x,y,z);N.push(nx,ny,nz);T.push(t);K.push(k)};
+ const face=(o,u,v,nu,nv,n,t,st=.025)=>{for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++){const a=i/nu,b=j/nv;add(o[0]+u[0]*a+v[0]*b,o[1]+u[1]*a+v[1]*b,o[2]+u[2]*a+v[2]*b,n[0],n[1],n[2],t)}};
+ const box=(x0,x1,y0,y1,z0,z1,t,d=.025)=>{const nx=Math.max(1,Math.round((x1-x0)/d)),ny=Math.max(1,Math.round((y1-y0)/d)),nz=Math.max(1,Math.round((z1-z0)/d));
+  face([x0,y0,z0],[x1-x0,0,0],[0,0,z1-z0],nx,nz,[0,-1,0],t);face([x0,y1,z0],[x1-x0,0,0],[0,0,z1-z0],nx,nz,[0,1,0],t);
+  face([x0,y0,z0],[0,y1-y0,0],[0,0,z1-z0],ny,nz,[-1,0,0],t);face([x1,y0,z0],[0,y1-y0,0],[0,0,z1-z0],ny,nz,[1,0,0],t);
+  face([x0,y0,z0],[x1-x0,0,0],[0,y1-y0,0],nx,ny,[0,0,-1],t);face([x0,y0,z1],[x1-x0,0,0],[0,y1-y0,0],nx,ny,[0,0,1],t)};
+ const H=.95,Y=-.32;box(-H,H,Y,0,-H,H,.45,.022);
+ // the die: a bright square ring etched into the top
+ for(let k=0;k<=160;k++){const f=k/160*2-1;for(const [x,z] of [[f*.52,-.52],[f*.52,.52],[-.52,f*.52],[.52,f*.52]])add(x,Y-.004,z,0,-1,0,1,2)}
+ for(let k=0;k<=60;k++){const a=k/60*Math.PI*2;add(-.72+Math.cos(a)*.07,Y-.004,-.72+Math.sin(a)*.07,0,-1,0,1,2)}
+ // pins on all four sides
+ const pins=[],np=8;for(let s4=0;s4<4;s4++)for(let q=0;q<np;q++){const o=-.78+q*(1.56/(np-1));
+  const [x0,x1,z0,z1,ex,ez,dx,dz]=s4===0?[H,1.22,o-.04,o+.04,1.22,o,1,0]:s4===1?[-1.22,-H,o-.04,o+.04,-1.22,o,-1,0]:s4===2?[o-.04,o+.04,H,1.22,o,1.22,0,1]:[o-.04,o+.04,-1.22,-H,o,-1.22,0,-1];
+  box(x0,x1,-.07,0,z0,z1,.95,.02);pins.push([ex,ez,dx,dz,s4*np+q])}
+ // traces: out from each pin, a 45 degree bend, then to a pad
+ const traces=[];for(const [ex,ez,dx,dz,id] of pins){const l1=.25+rnd(id)*.55,turn=rnd(id+50)>.5?1:-1,l2=.35+rnd(id+90)*.7;
+  const p0=[ex,ez],p1=[ex+dx*l1,ez+dz*l1],p2=[p1[0]+(dx+(dz?turn:0))*l2*.7071*(dz?1:1)+(dz?0:0),p1[1]+(dz+(dx?turn:0))*l2*.7071];
+  const lim=2.45;p2[0]=Math.max(-lim,Math.min(lim,p2[0]));p2[1]=Math.max(-lim,Math.min(lim,p2[1]));
+  const p3=[p2[0]+dx*.25,p2[1]+dz*.25];const pts=[p0,p1,p2,p3];const path=[];
+  for(let sgm=0;sgm<3;sgm++){const A=pts[sgm],B=pts[sgm+1];const L=Math.hypot(B[0]-A[0],B[1]-A[1]);const n=Math.max(2,Math.round(L/.02));for(let k=0;k<n;k++){const f=k/n;path.push([A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f])}}
+  path.push(p3);for(const [x,z] of path)add(x,0,z,0,-1,0,.5,1);
+  for(let k=0;k<24;k++){const a=k/24*Math.PI*2;for(const r of [.055])add(p3[0]+Math.cos(a)*r,0,p3[1]+Math.sin(a)*r,0,-1,0,.9,3)}
+  traces.push({path,sp:.18+rnd(id+7)*.25,off:rnd(id+3),out:rnd(id+11)>.4})}
+ // board: a faint dotted grid
+ for(let x=-2.4;x<=2.41;x+=.2)for(let z=-2.4;z<=2.41;z+=.2)if((Math.abs(x)>1.3||Math.abs(z)>1.3)&&Math.round((x+z)*5)%2===0)add(x,.002,z,0,-1,0,.15,4);
+ return CHIPG={P:new Float32Array(P),N:new Float32Array(N),T:new Float32Array(T),K:new Uint8Array(K),n:T.length,traces}};
+const chip=S=>{
  for(let i=0;i<S.C;i+=2){const h=Math.sin(i*78.233)*43758.5453,f=h-Math.floor(h);const sp=2+f*5,len=4+Math.floor(f*10);const head=((S.t*sp+f*40)%(S.R+len*2))-len;
-  for(let q=0;q<len;q++){const j=Math.floor(head-q);if(j<0||j>=S.R)continue;const bit=((i*7+j*13+Math.floor(S.t*6+f*9))%5)<2?'1':'0';const k=j*S.C+i;S.b[k]=q===0?.38:.22*(1-q/len)+.05;S.tn[k]=0;S.c[k]=bit}}
- const D=8;const F=Math.min(S.C*.92*S.a*D/((1.61)*2+1.9),S.R*.9*D/(1.61*2.1));
- const g=ringGeo(Math.max(48,Math.round(S.R*3)),Math.max(120,Math.round(S.C*1.7)));
- const A=S.t*.55+S.ay*.6,B=S.t*.33+S.ax*.8;const ca=Math.cos(A),sa=Math.sin(A),cb=Math.cos(B),sb=Math.sin(B);
- // combined rotation: X by A then Y by B
- const m00=cb,m01=sb*sa,m02=sb*ca,m10=0,m11=ca,m12=-sa,m20=-sb,m21=cb*sa,m22=cb*ca;
- const {P,N,T,n}=g,C=S.C,R=S.R,a=S.a,b=S.b,zb=S.zb,tn=S.tn,c=S.c,hx=C/2,hy=R/2;const L0=LIGHT[0],L1=LIGHT[1],L2=LIGHT[2],H0=HALF[0],H1=HALF[1],H2=HALF[2];
- for(let k=0;k<n;k++){const x=P[k*3],y=P[k*3+1],z=P[k*3+2];
-  const rz=m20*x+m21*y+m22*z;const s=F/(rz+D);const i=Math.round(hx+(m00*x+m01*y+m02*z)*s/a),j=Math.round(hy+(m10*x+m11*y+m12*z)*s);
-  if(i<0||j<0||i>=C||j>=R)continue;const q=j*C+i;if(rz>=zb[q])continue;
-  const nx=N[k*3],ny=N[k*3+1],nz=N[k*3+2];const Nx=m00*nx+m01*ny+m02*nz,Ny=m10*nx+m11*ny+m12*nz,Nz=m20*nx+m21*ny+m22*nz;
-  const d=Math.max(0,Nx*L0+Ny*L1+Nz*L2),h=Math.max(0,Nx*H0+Ny*H1+Nz*H2);const hh=h*h,h4=hh*hh,h8=h4*h4,h16=h8*h8,h32=h16*h16;
-  zb[q]=rz;b[q]=Math.min(1.1,.05+.7*d+1.1*h32*h8+Math.pow(1-Math.abs(Nz),3)*.25);tn[q]=T[k]?.7:1;c[q]=undefined}};
+  for(let q=0;q<len;q++){const j=Math.floor(head-q);if(j<0||j>=S.R)continue;const bit=((i*7+j*13+Math.floor(S.t*6+f*9))%5)<2?'1':'0';const k=j*S.C+i;S.b[k]=q===0?.26:.14*(1-q/len)+.04;S.tn[k]=0;S.c[k]=bit}}
+ const g=chipGeo();const D=8.5,ext=2.7;const F=Math.min(S.C*.94*S.a*D/(ext*2),S.R*.92*D/(ext*2*.78));
+ const yaw=S.t*.22+.6+S.yaw,pitch=.95+S.pitch;const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const m00=cy,m01=0,m02=sy,m10=sp*sy,m11=cp,m12=-sp*cy,m20=-cp*sy,m21=sp,m22=cp*cy;
+ const {P,N,T,K,n}=g,C=S.C,R=S.R,a=S.a,b=S.b,zb=S.zb,tn=S.tn,c=S.c,hx=C/2,hy=R/2+R*.04;
+ const tf=(x,y,z)=>{const rz=m20*x+m21*y+m22*z;const s=F/(rz+D);return[hx+(m00*x+m01*y+m02*z)*s/a,hy+(m10*x+m11*y+m12*z)*s,rz]};
+ for(let k=0;k<n;k++){const x=P[k*3],y=P[k*3+1],z=P[k*3+2];const rz=m20*x+m21*y+m22*z;const s=F/(rz+D);
+  const i=Math.round(hx+(m00*x+m01*y+m02*z)*s/a),j=Math.round(hy+(m10*x+m11*y+m12*z)*s);if(i<0||j<0||i>=C||j>=R)continue;const q=j*C+i;if(rz>=zb[q])continue;
+  const kind=K[k];zb[q]=rz;tn[q]=T[k];
+  if(kind===0){const nx=N[k*3],ny=N[k*3+1],nz=N[k*3+2];const Nx=m00*nx+m01*ny+m02*nz,Ny=m10*nx+m11*ny+m12*nz,Nz=m20*nx+m21*ny+m22*nz;b[q]=Math.min(1.05,shadeN(Nx,Ny,Nz,.06,.75,.9,30));c[q]=undefined}
+  else if(kind===1){b[q]=.3;c[q]=undefined}else if(kind===2){b[q]=.95;c[q]=undefined}else if(kind===3){b[q]=.7;c[q]='o'}else{b[q]=.12;c[q]='.'}}
+ // "RHRC" etched on the chip when its top faces you
+ const top=tf(0,-.33,0);if(m11>.2&&F/(top[2]+D)*.9>3){const word='RHRC';for(let k=0;k<4;k++){const i=Math.round(top[0]-2+k),j=Math.round(top[1]);if(i>=0&&j>=0&&i<C&&j<R){const q=j*C+i;b[q]=1.05;tn[q]=1;c[q]=word[k];zb[q]=-9}}}
+ // data packets
+ for(const tr of g.traces){const L=tr.path.length;const f=((S.t*tr.sp+tr.off)%1);const pos=tr.out?f:1-f;
+  for(let q=0;q<9;q++){const idx=Math.round((tr.out?pos-q*.018:pos+q*.018)*(L-1));if(idx<0||idx>=L)continue;const [x,z]=tr.path[idx];const p=tf(x,-.01,z);
+   plot(S,p[0],p[1],p[2]-.01,q?.85-q*.08:1.1,1,q?(q<3?'*':'+'):'@')}}};
 
 // ---------- social sciences: a lit globe with connections between people ----------
 const hash=(x,y,z)=>{const h=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return h-Math.floor(h)};
@@ -149,31 +177,54 @@ const vnoise=(x,y,z)=>{const xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z),
  const L=(a,b,t)=>a+(b-a)*t;const c=(i,j,k)=>hash(xi+i,yi+j,zi+k);
  return L(L(L(c(0,0,0),c(1,0,0),u),L(c(0,1,0),c(1,1,0),u),v),L(L(c(0,0,1),c(1,0,1),u),L(c(0,1,1),c(1,1,1),u),v),w)};
 const fbm=(x,y,z)=>vnoise(x,y,z)*.55+vnoise(x*2.1,y*2.1,z*2.1)*.28+vnoise(x*4.3,y*4.3,z*4.3)*.17;
-const CITY=[[.9,.85],[1.3,-.2],[2.4,.35],[3.1,-.55],[3.9,.75],[4.6,.15],[5.3,-.35],[.2,.3],[2.0,-.9],[5.8,.6],[4.2,-.75]];
-const LINKS=[[0,2],[2,4],[1,5],[3,6],[0,7],[4,9],[5,10],[8,3],[6,9],[7,1]];
-const toV=([lo,la])=>[Math.cos(la)*Math.sin(lo),-Math.sin(la),Math.cos(la)*Math.cos(lo)];
-const globe=S=>{dust(S,90,4,.02);
- const r=Math.min(S.R*.38,S.C*S.a*.36);const cx=S.C/2,cy=S.R/2;const spin=S.t*.22+S.ax*.9,tilt=-.38+S.ay*.35;
+// coarse coastlines (longitude, latitude), traced from a world map
+const LAND=[
+[-168,66,-162,70,-140,70,-120,72,-95,72,-80,73,-62,66,-55,52,-66,45,-70,42,-76,38,-81,31,-80,25,-84,30,-90,29,-97,26,-97,21,-92,18,-87,21,-83,15,-79,9,-83,8,-86,12,-92,14,-105,20,-110,23,-117,32,-124,40,-124,48,-133,56,-150,60,-165,60],
+[-73,78,-60,82,-30,83,-20,76,-22,70,-42,60,-50,64,-55,70],
+[-80,9,-77,8,-72,12,-62,10,-52,5,-50,0,-35,-5,-35,-9,-39,-15,-41,-22,-48,-26,-53,-33,-58,-38,-62,-41,-65,-47,-68,-52,-72,-54,-75,-50,-74,-42,-72,-30,-71,-18,-76,-14,-81,-6,-80,0,-78,2],
+[-17,21,-13,28,-9,33,-6,36,10,37,11,33,20,31,32,31,34,28,39,18,43,12,51,12,48,5,41,-2,40,-10,40,-16,35,-22,33,-26,27,-34,20,-35,18,-30,15,-26,12,-17,13,-8,9,-1,9,4,4,6,-5,5,-8,4,-13,8,-17,13],
+[44,-25,47,-25,50,-15,49,-12,44,-17],
+[-10,36,-9,44,-1,46,-4,48,2,51,8,54,9,57,12,56,20,55,23,60,21,63,25,66,17,69,24,71,33,70,44,68,56,69,68,72,80,73,100,78,115,74,130,72,142,72,160,70,180,69,180,65,175,62,163,60,158,52,156,57,143,59,137,54,141,48,135,43,130,42,127,38,126,35,122,40,118,38,121,31,121,28,117,24,109,21,106,19,109,12,105,9,103,10,100,13,100,8,103,2,100,4,98,9,97,17,93,21,89,22,86,20,80,15,78,8,73,17,72,22,66,25,57,26,56,25,52,28,48,30,56,24,58,22,55,17,52,16,45,13,43,15,38,22,35,28,33,30,35,33,36,36,30,36,27,37,26,40,23,40,22,36,20,40,19,42,13,46,12,44,16,41,18,40,16,38,12,38,14,41,10,44,7,43,3,43,-1,37,-6,36],
+[-6,50,1,51,0,53,-3,56,-5,58,-6,56,-5,54,-3,54,-5,52],[-10,52,-6,52,-6,55,-8,55],[-24,64,-14,64,-14,66,-22,66],
+[130,31,131,34,135,34,140,35,141,38,142,41,140,41,139,38,136,36,132,35],[140,42,145,43,142,45],
+[95,5,98,4,104,-2,106,-6,101,-3],[109,1,111,2,117,7,119,5,117,1,116,-4,110,-3],[105,-6,114,-7,114,-8,106,-7],[131,-1,138,-2,147,-6,150,-10,143,-9,138,-8,132,-4],[120,18,122,18,126,7,124,7,120,14],
+[114,-22,114,-26,115,-34,118,-35,124,-34,129,-31,135,-35,138,-35,140,-38,147,-39,150,-37,153,-31,153,-25,146,-19,145,-15,142,-11,141,-17,136,-12,132,-11,129,-15,125,-14,122,-17],
+[172,-34,175,-37,178,-38,176,-41,174,-41],[172,-41,174,-42,171,-46,167,-46],[-85,22,-74,20,-77,20],[80,6,82,7,81,9,80,8]];
+const WATER=[[-95,59,-87,64,-79,63,-78,55,-82,52,-88,56]];
+const inPoly=(x,y,poly)=>{let ins=false;for(let i=0,j=poly.length-2;i<poly.length;j=i,i+=2){const xi=poly[i],yi=poly[i+1],xj=poly[j],yj=poly[j+1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)ins=!ins}return ins};
+let LMASK=null;const MW=180,MH=90;
+const landMask=()=>{if(LMASK)return LMASK;const m=new Float32Array(MW*MH);for(let j=0;j<MH;j++){const lat=90-(j+.5)*180/MH;for(let i=0;i<MW;i++){const lon=-180+(i+.5)*360/MW;
+ let v=lat<-66?1:0;if(!v)for(const pl of LAND)if(inPoly(lon,lat,pl)){v=1;break}if(v)for(const w of WATER)if(inPoly(lon,lat,w)){v=0;break}m[j*MW+i]=v}}
+ // soften the coast a little
+ const o=new Float32Array(MW*MH);for(let j=0;j<MH;j++)for(let i=0;i<MW;i++){let s=0,n=0;for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){const jj=j+dj;if(jj<0||jj>=MH)continue;s+=m[jj*MW+((i+di+MW)%MW)]*(di||dj?1:4);n+=di||dj?1:4}o[j*MW+i]=s/n}
+ return LMASK=o};
+const landAt=(lon,lat)=>{const m=landMask();const x=((lon/Math.PI*180+180)/360*MW-.5+MW)%MW,y=Math.max(0,Math.min(MH-1.001,(90-lat/Math.PI*180)/180*MH-.5));const x0=Math.floor(x),y0=Math.floor(y),fx=x-x0,fy=y-y0,x1=(x0+1)%MW;
+ return (m[y0*MW+x0]*(1-fx)+m[y0*MW+x1]*fx)*(1-fy)+(m[(y0+1)*MW+x0]*(1-fx)+m[(y0+1)*MW+x1]*fx)*fy};
+const D2R=Math.PI/180;
+const HOME=[-104.6,50.45];
+const CITIES=[[-79.4,43.7],[-99.1,19.4],[-46.6,-23.5],[-0.1,51.5],[3.4,6.5],[36.8,-1.3],[77.2,28.6],[116.4,39.9],[139.7,35.7],[151.2,-33.9],[121,14.6],[-123.1,49.3],[-70.6,-33.4],[18.4,-33.9]];
+const toV=([lo,la])=>[-Math.cos(la*D2R)*Math.sin(lo*D2R),-Math.sin(la*D2R),Math.cos(la*D2R)*Math.cos(lo*D2R)];
+const globe=S=>{if(S.it.t0g===undefined)S.it.t0g=S.t;dust(S,90,4,.02);
+ const r=Math.min(S.R*.43,S.C*S.a*.38);const cx=S.C/2,cy=S.R/2;const spin=(180-HOME[0])*D2R-(S.t-S.it.t0g)*.1+S.yaw,tilt=.62+S.pitch;
+ // spin turns the globe so Regina starts facing you; view() maps a world point to the screen
  const view=p=>rotX(rotY(p,-spin),tilt);
- for(let j=0;j<S.R;j++)for(let i=0;i<S.C;i++){const X=(i-cx)*S.a/r,Y=(j-cy)/r;const d=Math.sqrt(X*X+Y*Y);if(d>1&&d<1.18){const k=j*S.C+i;S.b[k]=Math.max(S.b[k],.32*(1-(d-1)/.18));S.tn[k]=.35;S.c[k]=undefined}}
+ for(let j=0;j<S.R;j++)for(let i=0;i<S.C;i++){const X=(i-cx)*S.a/r,Y=(j-cy)/r;const d=Math.sqrt(X*X+Y*Y);if(d>1&&d<1.14){const k=j*S.C+i;S.b[k]=.3*(1-(d-1)/.14);S.tn[k]=.45;S.c[k]=undefined}}
  for(let j=0;j<S.R;j++)for(let i=0;i<S.C;i++){const X=(i-cx)*S.a/r,Y=(j-cy)/r;const d2=X*X+Y*Y;if(d2>1)continue;
-  const Z=-Math.sqrt(1-d2);
-  const w=rotY(rotX([X,Y,Z],-tilt),spin);
-  const lat=Math.asin(-w[1]);const n=fbm(w[0]*1.8+5,w[1]*1.8,w[2]*1.8);
-  const lam=Math.max(0,X*LIGHT[0]+Y*LIGHT[1]+Z*LIGHT[2]);const day=Math.min(1,lam*1.6);
-  const k=j*S.C+i;S.zb[k]=Z;
-  if(Math.abs(lat)>1.22){S.b[k]=.25+.75*day;S.tn[k]=1;S.c[k]=undefined}
-  else if(n>.52){const rel=(n-.52)*4;S.b[k]=.14+.8*day*(.75+rel*.5);S.tn[k]=.7+rel*.4;S.c[k]=undefined}
-  else{const h=Math.max(0,X*HALF[0]+Y*HALF[1]+Z*HALF[2]);const spec=Math.pow(h,40)*1.2;const wave=(Math.sin(w[0]*40+S.t)+Math.sin(w[2]*36-S.t*.8))*.02;
-   S.b[k]=.1+.2*day+spec+wave;S.tn[k]=spec>.2?1:.1;S.c[k]=spec>.25?undefined:(((i+j)&1)?'.':'-')}
-  const lon=Math.atan2(w[0],w[2]);if(Math.abs(Math.sin(lat*6))<.05||Math.abs(Math.sin(lon*6))<.035){S.b[k]=Math.max(S.b[k],.16+.1*day);S.tn[k]=.3}}
+  const Z=-Math.sqrt(1-d2);const w=rotY(rotX([X,Y,Z],-tilt),spin);const lat=Math.asin(-w[1]),lon=Math.atan2(-w[0],w[2]);
+  const lam=Math.max(0,X*LIGHT[0]+Y*LIGHT[1]+Z*LIGHT[2]);const day=Math.min(1,.15+lam*1.3);const limb=Math.pow(-Z,.35);
+  const L=landAt(lon,lat);const k=j*S.C+i;S.zb[k]=Z;S.c[k]=undefined;
+  if(L>.5){const ice=Math.abs(lat)>62*D2R;const coast=L<.8;S.b[k]=(ice?.42:.36)+.62*day*limb+(coast?.14:0);S.tn[k]=ice?1:coast?1:.8}
+  else{const h=Math.max(0,X*HALF[0]+Y*HALF[1]+Z*HALF[2]);const spec=Math.pow(h,50)*.9;S.b[k]=.05+.1*day*limb+spec;S.tn[k]=spec>.2?1:.15}
+  const g=Math.abs(((lat/D2R)+90)%30-15)>14.4||Math.abs(((lon/D2R)+180)%30-15)>14.5;if(g&&L<=.5&&-Z>.35){S.b[k]=Math.max(S.b[k],.1+.06*day);S.tn[k]=.3;S.c[k]='.'}}
  const P3=p=>{const v=view(p);return[cx+v[0]*r/S.a,cy+v[1]*r,v[2]]};
- LINKS.forEach(([a,b],li)=>{const A=toV(CITY[a]),B=toV(CITY[b]);const om=Math.acos(Math.max(-1,Math.min(1,A[0]*B[0]+A[1]*B[1]+A[2]*B[2])));const so=Math.sin(om)||1;
-  const pulse=(S.t*.35+li*.37)%1;
-  for(let s=0;s<=90;s++){const f=s/90;const ka=Math.sin((1-f)*om)/so,kb=Math.sin(f*om)/so;const lift=1+.32*Math.sin(Math.PI*f)*om/2;
+ const A=toV(HOME);
+ CITIES.forEach((cty,li)=>{const B=toV(cty);const om=Math.acos(Math.max(-1,Math.min(1,A[0]*B[0]+A[1]*B[1]+A[2]*B[2])));const so=Math.sin(om)||1;
+  const pulse=(S.t*.3+li*.21)%1;const n=Math.max(40,Math.round(om*70));
+  for(let s=0;s<=n;s++){const f=s/n;const ka=Math.sin((1-f)*om)/so,kb=Math.sin(f*om)/so;const lift=1+.28*Math.sin(Math.PI*f)*Math.min(1,om);
    const p=[(A[0]*ka+B[0]*kb)*lift,(A[1]*ka+B[1]*kb)*lift,(A[2]*ka+B[2]*kb)*lift];const q=P3(p);
-   const hot=Math.abs(f-pulse)<.04;plot(S,q[0],q[1],q[2]-.001,hot?1.1:.48+.14*Math.cos(f*40-S.t*4),hot?1:.75,hot?'@':s%2?'.':'*')}});
- CITY.forEach((c,q)=>{const p=P3(toV(c));if(p[2]<0){const bl=(Math.sin(S.t*3+q*1.9)+1)/2;plot(S,p[0],p[1],p[2]-.01,.85+bl*.3,1,bl>.5?'@':'O')}})};
+   const hot=Math.abs(f-pulse)<.035;plot(S,q[0],q[1],q[2]-.002,hot?1.1:.4,hot?1:.7,hot?'@':'.')}
+  const e=P3(B);if(e[2]<0){const bl=(Math.sin(S.t*3+li*1.9)+1)/2;plot(S,e[0],e[1],e[2]-.01,.8+bl*.3,1,bl>.5?'o':'*')}});
+ const h=P3(A);if(h[2]<0){const pr=(S.t*1.4)%1;for(let k=0;k<36;k++){const an=k/36*Math.PI*2;plot(S,h[0]+Math.cos(an)*(1+pr*3)/S.a*.5,h[1]+Math.sin(an)*(1+pr*3)*.5,h[2]-.02,.9*(1-pr),1,'.')}plot(S,h[0],h[1],h[2]-.03,1.15,1,'@')}};
 
 // ---------- the rhrc wordmark, embossed, over drifting contour lines ----------
 const LOGO=['M0,381V211A134,134 0 0 1 134,77H192V202H150Q134,202 134,218V381Z','M202,381V0H340V77H377A140,140 0 0 1 517,217V381H384V222A19.5,19.5 0 0 0 345,222V381Z','M530,381V211A134,134 0 0 1 664,77H722V202H678Q662,202 662,218V381Z','M1052.9,222.5A161,161 0 1 0 1052.9,235.5H918.2A27,27 0 1 1 918.2,222.5Z'];
@@ -194,7 +245,7 @@ const ridge=S=>{const {C,R,a,t}=S;const H=x=>R*.5+R*.42*(Math.sin(x*.11+t*.22)*.
  for(let i=0;i<C;i++){const x=i*a;const h=H(x),dh=(H(x+a)-H(x-a))/2;const top=Math.round(R-1-h);const ch=dh>.28?'/':dh<-.28?'\\':(H(x+a)<h&&H(x-a)<h?'^':'_');
   for(let j=Math.max(0,top);j<R;j++){const d=j-top,k=j*C+i;if(d===0){S.b[k]=.62;S.c[k]=ch;S.tn[k]=.7}else if((i*7+j*3)%(d<2?2:4)===0){S.b[k]=Math.max(.08,.3-d*.04);S.c[k]=d<2?':':'.';S.tn[k]=.2}}}};
 
-const FX={health:helix,phys:atom,comp:rings,soc:globe,logo,ridge};
+const FX={health:helix,phys:atom,comp:chip,soc:globe,logo,ridge};
 window.ASCIIFX={mount(root=document){for(const cv of root.querySelectorAll('canvas[data-ascii]')){if(cv.__it)continue;const fn=FX[cv.dataset.ascii];if(!fn)continue;
  add(cv,fn,{fs:+cv.dataset.fs||8,hover:cv.dataset.hover})}}};
 })();
