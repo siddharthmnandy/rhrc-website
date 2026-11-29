@@ -8,7 +8,7 @@ const NR=RAMP.length-1;
 const items=[];let raf=0,last=0,running=false;
 const io=new IntersectionObserver(es=>{for(const e of es){const it=e.target.__it;if(it)it.vis=e.isIntersecting}tick()},{rootMargin:'80px'});
 
-// ---------- engine ----------
+// engine
 function size(it){const r=it.cv.getBoundingClientRect();const dpr=Math.min(devicePixelRatio||1,2);it.dpr=dpr;it.w=r.width;it.h=r.height;
  it.cv.width=Math.max(1,Math.round(r.width*dpr));it.cv.height=Math.max(1,Math.round(r.height*dpr));it.ctx.setTransform(dpr,0,0,dpr,0,0);
  it.fs=it.w<420?Math.max(6.5,it.base-1):it.base;it.font=`600 ${it.fs}px ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace`;
@@ -55,13 +55,13 @@ function add(cv,fn,opt={}){const it={cv,fn,ctx:cv.getContext('2d'),base:opt.fs||
   // the light sits where the pointer is
   it.lt=[nx*1.4,ny*1.4];
   if(it.drag){const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);const k=Math.PI*1.6/Math.max(260,r.width);it.yaw+=dx*k;it.pitch+=dy*k;it.vy=dx*k;it.vp=dy*k}if(RM)draw(it)},{passive:true});
- cv.addEventListener('pointerdown',e=>{it.drag=true;lastX=e.clientX;lastY=e.clientY;moved=0;it.vy=it.vp=0;cv.closest('.fx')?.classList.add('dragging');try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+ cv.addEventListener('pointerdown',e=>{it.drag=true;lastX=e.clientX;lastY=e.clientY;moved=0;it.vy=it.vp=0;cv.closest('.fx')?.classList.add('dragging');if(cv.setPointerCapture&&e.isPrimary)cv.setPointerCapture(e.pointerId)});
  const up=e=>{if(!it.drag)return;it.drag=false;if(moved<6){const [x,y]=cell(e);it.rip.push({x,y,t:performance.now()});it.speed=3.2}if(RM)draw(it)};
  cv.addEventListener('pointerup',e=>{cv.closest('.fx')?.classList.remove('dragging');up(e)});cv.addEventListener('pointercancel',()=>{it.drag=false;cv.closest('.fx')?.classList.remove('dragging')});
  cv.addEventListener('dblclick',()=>{it.yaw=it.pitch=it.vy=it.vp=0});
  return it}
 
-// ---------- 3D helpers ----------
+// 3D helpers
 const N3=(x,y,z)=>{const l=Math.hypot(x,y,z)||1;return[x/l,y/l,z/l]};
 let LIGHT=N3(-.55,-.65,-.75),HALF=N3(LIGHT[0],LIGHT[1],LIGHT[2]-1);
 const setLight=(x,y)=>{LIGHT=N3(x,y,-.75);HALF=N3(LIGHT[0],LIGHT[1],LIGHT[2]-1)};
@@ -94,7 +94,7 @@ const tube=(S,P,pts,r,tone,around,ks=1)=>{for(let k=0;k<pts.length;k++){const a=
   surf(S,P,[c[0]+n[0]*r,c[1]+n[1]*r,c[2]+n[2]*r],n,tone,.05,.72,ks)}}};
 const seg=(A,B,n)=>{const o=[];for(let k=0;k<=n;k++){const f=k/n;o.push([A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f,A[2]+(B[2]-A[2])*f])}return o};
 
-// ---------- health: DNA double helix as smooth tubes with base-pair rungs ----------
+// health: DNA double helix as smooth tubes with base-pair rungs
 const BASES=[];for(let k=0;k<64;k++)BASES.push((Math.sin(k*12.9898)*43758.5453%1+1)%1);
 const helix=S=>{dust(S,70,1);
  const Len=7.6,Rh=1,turns=1.7,D=7.5,off=Math.PI*.8;const F=Math.min(S.C*.92*S.a*D/Len,S.R*.4*D/(Rh+.25));const P=cam(S,D,F);
@@ -106,7 +106,7 @@ const helix=S=>{dust(S,70,1);
   const A=[x,Rh*Math.cos(ang)+.3,Rh*Math.sin(ang)],B=[x,Rh*Math.cos(ang+off)+.3,Rh*Math.sin(ang+off)],M=[(A[0]+B[0])/2,(A[1]+B[1])/2,(A[2]+B[2])/2];
   const pr=BASES[k]>.5;tube(S,P,seg(xf(A),xf(M),16),.075,pr?.35:.6,8,.7);tube(S,P,seg(xf(M),xf(B),16),.075,pr?.6:.35,8,.7)}};
 
-// ---------- physical sciences: atom with a packed nucleus and orbiting electrons ----------
+// physical sciences: atom with a packed nucleus and orbiting electrons
 const NUC=[];{const n=19;for(let k=0;k<n;k++){const y=1-2*(k+.5)/n,r=Math.sqrt(1-y*y),th=k*2.39996;const rad=k%6===0?.12:.42+.08*(k%3);NUC.push([Math.cos(th)*r*rad,y*rad,Math.sin(th)*r*rad,k%2])}}
 const atom=S=>{dust(S,80,2);
  const D=7.5,Ro=2.1;const F=Math.min(S.C*.9*S.a*D/(Ro*2.3),S.R*.42*D/Ro);const P=cam(S,D,F);
@@ -121,8 +121,7 @@ const atom=S=>{dust(S,80,2);
   for(let q=30;q>=1;q--){const p=xf(orb(e0-q*.03));const pp=P(p);plot(S,pp[0],pp[1],p[2]-.05,.85*(1-q/31),.95,q<8?'*':q<18?'+':'-')}
   ball(S,P,xf(orb(e0)),.17,1,1.2)}};
 
-// ---------- computing: two interlocked metal rings over falling binary ----------
-// ---------- computing: a microchip on a circuit board, data racing along the traces ----------
+// computing: a microchip on a circuit board, data racing along the traces
 const rnd=k=>{const h=Math.sin(k*127.1+311.7)*43758.5453;return h-Math.floor(h)};
 let CHIPG=null;
 const chipGeo=()=>{if(CHIPG)return CHIPG;const P=[],N=[],T=[],K=[];const add=(x,y,z,nx,ny,nz,t,k=0)=>{P.push(x,y,z);N.push(nx,ny,nz);T.push(t);K.push(k)};
@@ -171,12 +170,7 @@ const chip=S=>{
   for(let q=0;q<9;q++){const idx=Math.round((tr.out?pos-q*.018:pos+q*.018)*(L-1));if(idx<0||idx>=L)continue;const [x,z]=tr.path[idx];const p=tf(x,-.01,z);
    plot(S,p[0],p[1],p[2]-.01,q?.85-q*.08:1.1,1,q?(q<3?'*':'+'):'@')}}};
 
-// ---------- social sciences: a lit globe with connections between people ----------
-const hash=(x,y,z)=>{const h=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return h-Math.floor(h)};
-const vnoise=(x,y,z)=>{const xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z),xf=x-xi,yf=y-yi,zf=z-zi;const u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),w=zf*zf*(3-2*zf);
- const L=(a,b,t)=>a+(b-a)*t;const c=(i,j,k)=>hash(xi+i,yi+j,zi+k);
- return L(L(L(c(0,0,0),c(1,0,0),u),L(c(0,1,0),c(1,1,0),u),v),L(L(c(0,0,1),c(1,0,1),u),L(c(0,1,1),c(1,1,1),u),v),w)};
-const fbm=(x,y,z)=>vnoise(x,y,z)*.55+vnoise(x*2.1,y*2.1,z*2.1)*.28+vnoise(x*4.3,y*4.3,z*4.3)*.17;
+// social sciences: a lit globe with connections between people
 // coarse coastlines (longitude, latitude), traced from a world map
 const LAND=[
 [-168,66,-162,70,-140,70,-120,72,-95,72,-80,73,-62,66,-55,52,-66,45,-70,42,-76,38,-81,31,-80,25,-84,30,-90,29,-97,26,-97,21,-92,18,-87,21,-83,15,-79,9,-83,8,-86,12,-92,14,-105,20,-110,23,-117,32,-124,40,-124,48,-133,56,-150,60,-165,60],
@@ -226,7 +220,7 @@ const globe=S=>{if(S.it.t0g===undefined)S.it.t0g=S.t;dust(S,90,4,.02);
   const e=P3(B);if(e[2]<0){const bl=(Math.sin(S.t*3+li*1.9)+1)/2;plot(S,e[0],e[1],e[2]-.01,.8+bl*.3,1,bl>.5?'o':'*')}});
  const h=P3(A);if(h[2]<0){const pr=(S.t*1.4)%1;for(let k=0;k<36;k++){const an=k/36*Math.PI*2;plot(S,h[0]+Math.cos(an)*(1+pr*3)/S.a*.5,h[1]+Math.sin(an)*(1+pr*3)*.5,h[2]-.02,.9*(1-pr),1,'.')}plot(S,h[0],h[1],h[2]-.03,1.15,1,'@')}};
 
-// ---------- the rhrc wordmark, embossed, over drifting contour lines ----------
+// the rhrc wordmark, embossed, over drifting contour lines
 const LOGO=['M0,381V211A134,134 0 0 1 134,77H192V202H150Q134,202 134,218V381Z','M202,381V0H340V77H377A140,140 0 0 1 517,217V381H384V222A19.5,19.5 0 0 0 345,222V381Z','M530,381V211A134,134 0 0 1 664,77H722V202H678Q662,202 662,218V381Z','M1052.9,222.5A161,161 0 1 0 1052.9,235.5H918.2A27,27 0 1 1 918.2,222.5Z'];
 const logo=S=>{const {C,R,a,it}=S;
  if(!it.mask||it.mask.C!==C||it.mask.R!==R){const Q=5;const oc=document.createElement('canvas');oc.width=C*Q;oc.height=R*Q;const g=oc.getContext('2d');
@@ -240,7 +234,7 @@ const logo=S=>{const {C,R,a,it}=S;
   else{const f=Math.sin(i*a*.28+S.t*.22)*1.1+Math.cos(j*.36-S.t*.17)+.6*Math.sin((i*a-j)*.17+S.t*.1);const q=(f*2.4)%1;const dd=Math.min(Math.abs(q),1-Math.abs(q));
    if(dd<.07){S.b[k]=.12+.08*(1-dd/.07);S.tn[k]=.2}}}};
 
-// ---------- footer: an elevation profile drifting by ----------
+// footer: an elevation profile drifting by
 const ridge=S=>{const {C,R,a,t}=S;const H=x=>R*.5+R*.42*(Math.sin(x*.11+t*.22)*.55+Math.sin(x*.031-t*.08)*.8+Math.sin(x*.27+t*.35)*.22+Math.sin(x*.6-t*.5)*.06);
  for(let i=0;i<C;i++){const x=i*a;const h=H(x),dh=(H(x+a)-H(x-a))/2;const top=Math.round(R-1-h);const ch=dh>.28?'/':dh<-.28?'\\':(H(x+a)<h&&H(x-a)<h?'^':'_');
   for(let j=Math.max(0,top);j<R;j++){const d=j-top,k=j*C+i;if(d===0){S.b[k]=.62;S.c[k]=ch;S.tn[k]=.7}else if((i*7+j*3)%(d<2?2:4)===0){S.b[k]=Math.max(.08,.3-d*.04);S.c[k]=d<2?':':'.';S.tn[k]=.2}}}};
