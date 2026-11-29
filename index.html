@@ -241,11 +241,13 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .b-p2{grid-column:1/5;grid-row:2}
 .b-p3{grid-column:5/8;grid-row:2;-webkit-mask:radial-gradient(circle var(--r) at calc(100% + 7px) -7px,#0000 98%,#000);mask:radial-gradient(circle var(--r) at calc(100% + 7px) -7px,#0000 98%,#000)}
 .bento{--rowb:clamp(240px,30vh,320px)}
-.badge{position:absolute;z-index:3;width:calc(var(--r)*2 - 22px);height:calc(var(--r)*2 - 22px);left:calc((100% + 14px)*7/12 - 7px);top:calc(100% - var(--rowb) - 7px);translate:-50% -50%;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;text-decoration:none;transition:scale .5s var(--ease),background .4s,color .4s}
-.badge:hover{scale:1.06;background:var(--vivid);color:#fff}
-.badge .ring{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);animation:spin 24s linear infinite}
-.badge .arrow{width:26px;height:26px;transition:translate .4s var(--ease)}.badge:hover .arrow{translate:0 4px}
-@keyframes spin{to{rotate:360deg}}
+.badge{position:absolute;z-index:3;width:calc(var(--r)*2 - 22px);height:calc(var(--r)*2 - 22px);left:calc((100% + 14px)*7/12 - 7px);top:calc(100% - var(--rowb) - 7px);translate:-50% -50%;border-radius:50%;background:#061733;color:#8fb4ff;text-decoration:none;overflow:hidden;outline:1px solid rgb(143 180 255/.35);outline-offset:-1px;transition:outline-color .4s,color .4s}
+.badge:hover,.badge:focus-visible{outline-color:#8fb4ff;color:#fff}
+.badge .qfx{position:absolute;inset:11%;width:78%;height:78%;pointer-events:none}
+.badge .dial{position:absolute;inset:0;width:100%;height:100%;stroke:currentColor;stroke-width:1.2;opacity:.55;rotate:var(--dial,0deg);transition:opacity .4s}.badge:hover .dial{opacity:.9}
+.badge .dial line:nth-child(6n+1){stroke-width:1.8}
+.badge .arrow{position:absolute;left:50%;bottom:9%;width:13px;height:13px;translate:-50% 0;transition:translate .4s var(--ease)}.badge:hover .arrow{translate:-50% 3px}
+
 .hero .pins{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 .page.on .bento .duo{animation:rise 1.1s var(--ease) backwards}.page.on .b-p1{animation-delay:.35s!important}.page.on .b-p2{animation-delay:.5s!important}.page.on .b-p3{animation-delay:.6s!important}
 .page.on .badge{animation:pop .9s .9s var(--ease) backwards}@keyframes pop{from{scale:.4;opacity:0}}
@@ -319,7 +321,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .wrap:has(>.bgw) .statement{max-width:28ch}
 @media(max-width:1150px){.bgw{display:none}}@media(max-width:900px){.yr{display:none}.evwrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.ts-row span{-webkit-text-stroke-width:1px}}
-/* hero upgrade: live fact strip, brutalist headline, personal tally */
+/* hero headline and question tally */
 .b-text .h-brut{text-transform:uppercase;font-weight:800!important;font-size:clamp(24px,4.3vw,64px)!important;line-height:.92!important;letter-spacing:-.045em;max-width:13ch!important}
 @media(min-width:601px) and (max-width:980px){.b-text .h-brut{font-size:clamp(40px,6.6vw,60px)!important}}
 @media(max-width:600px){.b-text .h-brut{font-size:min(34px,calc((100vw - 44px)/8.6))!important}}
@@ -499,8 +501,9 @@ section.page{display:none}section.page.on{display:block}
    <figure class="duo b-p2"><img decoding="async" src="img/speaker-mic.webp" alt="An RHRC executive speaking at Cohort 1 Launch Day" style="object-position:50% 30%"><figcaption class="tagc">Launch Day, Nov 20</figcaption></figure>
    <figure class="duo b-p3"><img decoding="async" src="img/listening.webp" alt="RHRC members listening during a meeting" style="object-position:50% 35%"><figcaption class="tagc">Cohort 01</figcaption></figure>
    <a class="badge" href="#journey" aria-label="See the research route">
-    <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><text font-family="Montserrat,Inter,sans-serif" font-weight="800" font-size="13" fill="currentColor"><textPath href="#circ" textLength="462" lengthAdjust="spacing">REGINA · HIGH SCHOOL · RESEARCH CLUB · </textPath></text></svg>
-    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+    <canvas class="qfx" data-ascii="qmark" data-fs="4.6" data-hover=".badge" aria-hidden="true"></canvas>
+    <svg class="dial" viewBox="0 0 200 200" aria-hidden="true"><g><line x1="100" y1="6" x2="100" y2="15" transform="rotate(0 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(5 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(10 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(15 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(20 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(25 100 100)"/><line x1="100" y1="6" x2="100" y2="15" transform="rotate(30 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(35 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(40 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(45 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(50 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(55 100 100)"/><line x1="100" y1="6" x2="100" y2="15" transform="rotate(60 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(65 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(70 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(75 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(80 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(85 100 100)"/><line x1="100" y1="6" x2="100" y2="15" transform="rotate(90 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(95 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(100 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(105 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(110 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(115 100 100)"/><line x1="100" y1="6" x2="100" y2="15" transform="rotate(120 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(125 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(130 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(135 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(140 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(145 100 100)"/><line x1="100" y1="6" x2="100" y2="15" transform="rotate(150 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(155 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(160 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(165 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(170 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(175 100 100)"/><line x1="100" y1="6" x2="100" y2="15" transform="rotate(180 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(185 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(190 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(195 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(200 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(205 100 100)"/><line x1="100" y1="6" x2="100" y2="15" transform="rotate(210 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(215 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(220 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(225 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(230 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(235 100 100)"/><line x1="100" y1="6" x2="100" y2="15" transform="rotate(240 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(245 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(250 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(255 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(260 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(265 100 100)"/><line x1="100" y1="6" x2="100" y2="15" transform="rotate(270 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(275 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(280 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(285 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(290 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(295 100 100)"/><line x1="100" y1="6" x2="100" y2="15" transform="rotate(300 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(305 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(310 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(315 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(320 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(325 100 100)"/><line x1="100" y1="6" x2="100" y2="15" transform="rotate(330 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(335 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(340 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(345 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(350 100 100)"/><line x1="100" y1="9" x2="100" y2="13" transform="rotate(355 100 100)"/></g></svg>
+    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M7 13l5 5 5-5"/></svg>
    </a>
    <canvas class="pins" id="pins" aria-hidden="true"></canvas>
   </div>
@@ -779,9 +782,9 @@ mb.onclick=e=>{e.stopPropagation();const o=menu.classList.toggle('open');mb.setA
 document.addEventListener('click',()=>{menu.classList.remove('open');mb.setAttribute('aria-expanded','false')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.classList.remove('open')});
 
-const hdr=document.querySelector('header'),prog=document.getElementById('prog');
+const hdr=document.querySelector('header'),prog=document.getElementById('prog'),dial=document.querySelector('.badge');
 const onScroll=()=>{const y=scrollY;hdr.classList.toggle('scrolled',y>10);const max=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${max>0?y/max:0})`;
- if(typeof parallax==='function')parallax();if(typeof JOURNEY!=='undefined'&&JOURNEY)JOURNEY.upd()};
+ if(dial)dial.style.setProperty('--dial',(y*.12).toFixed(1)+'deg');if(typeof parallax==='function')parallax();if(typeof JOURNEY!=='undefined'&&JOURNEY)JOURNEY.upd()};
 addEventListener('scroll',onScroll,{passive:true});
 
 // motion
@@ -870,15 +873,15 @@ const FIELDS=[
  const rot=()=>{si=(si+1)%samples.length;tryBtn.textContent=samples[si];tryBtn.dataset.q=samples[si]};setInterval(()=>{if(document.activeElement!==inp)rot()},5000);
  tryBtn.addEventListener('click',()=>{inp.value=tryBtn.dataset.q;form.requestSubmit()});
  form.addEventListener('submit',e=>{e.preventDefault();const q=inp.value.trim();
-  const res=window.RHRCSort?RHRCSort.sort(q):{type:'open'};const out=window.RHRCSort?RHRCSort.respond(res):{h:'That could become research in more than one field.',t:'',pin:true};
-  if(res.type==='empty'){inp.focus();toast(out.toast);return}
+  const sorted=window.RHRCSort?RHRCSort.sort(q):{type:'open'};const reply=window.RHRCSort?RHRCSort.respond(sorted):{h:'That could become research in more than one field.',t:'',pin:true};
+  if(sorted.type==='empty'){inp.focus();toast(reply.toast);return}
   const r=inp.getBoundingClientRect();
-  const nice=q.charAt(0).toUpperCase()+q.slice(1)+(/[?.!]$/.test(q)?'':'?');const echo=document.getElementById('ansEcho');echo.textContent=out.pin?`“${nice}”`:'';echo.hidden=!out.pin;
-  document.getElementById('ansField').textContent=out.h;document.getElementById('ansText').textContent=out.t;
-  ans.classList.toggle('care',!!out.care);document.getElementById('ansActs').hidden=!(out.pin||out.about);
-  ans.classList.add('open');document.getElementById('askTry').hidden=!!out.pin;
-  if(out.pin){res.type==='field'&&window.__tallyAdd&&__tallyAdd(res.field);MAP&&MAP.pin(nice,res.type==='field'?res.fieldName:'Open question',r.left+r.width/2,r.top+r.height/2);toast('Your question is pinned to the map.');inp.value=''}
-  else if(!out.care)inp.select();
+  const nice=q.charAt(0).toUpperCase()+q.slice(1)+(/[?.!]$/.test(q)?'':'?');const echo=document.getElementById('ansEcho');echo.textContent=reply.pin?`“${nice}”`:'';echo.hidden=!reply.pin;
+  document.getElementById('ansField').textContent=reply.h;document.getElementById('ansText').textContent=reply.t;
+  ans.classList.toggle('care',!!reply.care);document.getElementById('ansActs').hidden=!(reply.pin||reply.about);
+  ans.classList.add('open');document.getElementById('askTry').hidden=!!reply.pin;
+  if(reply.pin){sorted.type==='field'&&window.__tallyAdd&&__tallyAdd(sorted.field);MAP&&MAP.pin(nice,sorted.type==='field'?sorted.fieldName:'Open question',r.left+r.width/2,r.top+r.height/2);toast('Your question is pinned to the map.');window.__qPulse&&__qPulse();inp.value=''}
+  else if(!reply.care)inp.select();
  });}
 
 // fields
@@ -886,6 +889,8 @@ const FIELDS=[
  document.getElementById('fields').innerHTML=FIELDS.map((f,i)=>`<div class="field"><figure class="fx"><canvas data-ascii="${f.key}" data-fs="7" data-hover=".field" aria-hidden="true"></canvas><figcaption>${FIG[f.key]}</figcaption><span class="hint">drag to turn 360°, tap to pulse</span></figure><h3>${esc(f.name)}</h3><ul>${f.ex.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
 
 window.ASCIIFX&&ASCIIFX.mount();
+// a mapped question sets the hero question mark spinning
+window.__qPulse=()=>{const it=document.querySelector('.qfx')?.__it;if(!it)return;it.speed=6;it.rip.push({x:it.cols/2,y:it.rows/2,t:performance.now()})};
 // hero tally of mapped questions
 { const ORDER=[['health','Health and life'],['phys','Physical and engineering'],['comp','Computing and data'],['soc','Social and humanities']];
  const counts={health:0,phys:0,comp:0,soc:0};const tl=document.getElementById('tally');

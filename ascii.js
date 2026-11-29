@@ -9,9 +9,9 @@ const items=[];let raf=0,last=0,running=false;
 const io=new IntersectionObserver(es=>{for(const e of es){const it=e.target.__it;if(it)it.vis=e.isIntersecting}tick()},{rootMargin:'80px'});
 
 // engine
-function size(it){const r=it.cv.getBoundingClientRect();const dpr=Math.min(devicePixelRatio||1,2);it.dpr=dpr;it.w=r.width;it.h=r.height;
+function size(it){const b=it.cv.getBoundingClientRect(),r={width:it.cv.clientWidth||b.width,height:it.cv.clientHeight||b.height};const dpr=Math.min(devicePixelRatio||1,2);it.dpr=dpr;it.w=r.width;it.h=r.height;
  it.cv.width=Math.max(1,Math.round(r.width*dpr));it.cv.height=Math.max(1,Math.round(r.height*dpr));it.ctx.setTransform(dpr,0,0,dpr,0,0);
- it.fs=it.w<420?Math.max(6.5,it.base-1):it.base;it.font=`600 ${it.fs}px ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace`;
+ it.fs=it.w<420?Math.max(Math.min(6.5,it.base),it.base-1):it.base;it.font=`600 ${it.fs}px ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace`;
  it.ctx.font=it.font;it.cw=it.ctx.measureText('M').width||it.fs*.6;it.ch=Math.round(it.fs*1.16*10)/10;
  it.cols=Math.max(0,Math.floor(it.w/it.cw));it.rows=Math.max(0,Math.floor(it.h/it.ch));const n=it.cols*it.rows;
  it.buf=new Float32Array(n);it.tn=new Float32Array(n);it.zb=new Float32Array(n);it.chr=new Array(n);it.glyphs=new Map();it.ready=it.cols>8&&it.rows>4}
@@ -87,11 +87,11 @@ const dust=(S,n,seed,sp=.04)=>{for(let k=0;k<n;k++){const h=Math.sin(k*91.7+seed
 const surf=(S,P,p,n,tone,amb=.05,kd=.72,ks=1,pw=36)=>{const q=P(p);const i=Math.round(q[0]),j=Math.round(q[1]);if(i<0||j<0||i>=S.C||j>=S.R)return;const k=j*S.C+i;
  if(p[2]>=S.zb[k])return;S.zb[k]=p[2];S.b[k]=Math.min(1.1,shadeN(n[0],n[1],n[2],amb,kd,ks,pw)+Math.pow(1-Math.abs(n[2]),3)*.22);S.tn[k]=tone;S.c[k]=undefined};
 // sweep a tube of radius r along a list of points
-const tube=(S,P,pts,r,tone,around,ks=1)=>{for(let k=0;k<pts.length;k++){const a=pts[Math.max(0,k-1)],b=pts[Math.min(pts.length-1,k+1)],c=pts[k];
+const tube=(S,P,pts,r,tone,around,ks=1,amb=.05)=>{for(let k=0;k<pts.length;k++){const a=pts[Math.max(0,k-1)],b=pts[Math.min(pts.length-1,k+1)],c=pts[k];
  const T=N3(b[0]-a[0],b[1]-a[1],b[2]-a[2]);let U=Math.abs(T[1])<.9?[0,1,0]:[1,0,0];
  let Nn=N3(T[1]*U[2]-T[2]*U[1],T[2]*U[0]-T[0]*U[2],T[0]*U[1]-T[1]*U[0]);const B=[T[1]*Nn[2]-T[2]*Nn[1],T[2]*Nn[0]-T[0]*Nn[2],T[0]*Nn[1]-T[1]*Nn[0]];
  for(let v=0;v<around;v++){const an=v/around*Math.PI*2,cv=Math.cos(an),sv=Math.sin(an);const n=[Nn[0]*cv+B[0]*sv,Nn[1]*cv+B[1]*sv,Nn[2]*cv+B[2]*sv];
-  surf(S,P,[c[0]+n[0]*r,c[1]+n[1]*r,c[2]+n[2]*r],n,tone,.05,.72,ks)}}};
+  surf(S,P,[c[0]+n[0]*r,c[1]+n[1]*r,c[2]+n[2]*r],n,tone,amb,.72,ks)}}};
 const seg=(A,B,n)=>{const o=[];for(let k=0;k<=n;k++){const f=k/n;o.push([A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f,A[2]+(B[2]-A[2])*f])}return o};
 
 // health: DNA double helix as smooth tubes with base-pair rungs
@@ -239,7 +239,20 @@ const ridge=S=>{const {C,R,a,t}=S;const H=x=>R*.5+R*.42*(Math.sin(x*.11+t*.22)*.
  for(let i=0;i<C;i++){const x=i*a;const h=H(x),dh=(H(x+a)-H(x-a))/2;const top=Math.round(R-1-h);const ch=dh>.28?'/':dh<-.28?'\\':(H(x+a)<h&&H(x-a)<h?'^':'_');
   for(let j=Math.max(0,top);j<R;j++){const d=j-top,k=j*C+i;if(d===0){S.b[k]=.62;S.c[k]=ch;S.tn[k]=.7}else if((i*7+j*3)%(d<2?2:4)===0){S.b[k]=Math.max(.08,.3-d*.04);S.c[k]=d<2?':':'.';S.tn[k]=.2}}}};
 
-const FX={health:helix,phys:atom,comp:chip,soc:globe,logo,ridge};
+// hero badge: a question mark bent from one tube, turning slowly
+const QPATH=(()=>{const o=[],cx=0,cy=-.36,r=.4;for(let a=Math.PI+.25;a<=2*Math.PI+.75;a+=.05)o.push([cx+r*Math.cos(a),cy+r*Math.sin(a),0]);
+ const e=o[o.length-1];for(let k=1;k<=14;k++){const f=k/14,g=1-f;o.push([e[0]*g*g+.02*2*f*g+0*f*f,e[1]*g*g+(-.02)*2*f*g+.16*f*f,0])}
+ for(let k=1;k<=6;k++)o.push([0,.16+k*.028,0]);return o})();
+const qmark=S=>{dust(S,26,7,.03);
+ const D=4,F=S.R*.54*D/1.1;const P=cam(S,D,F);
+ const yaw=Math.sin(S.t*.55)*1.05+S.t*.12+S.yaw,pitch=-.12+Math.sin(S.t*.4)*.12+S.pitch;const xf=p=>rotX(rotY([p[0],p[1]-.03,p[2]],yaw),pitch);
+ tube(S,P,QPATH.map(xf),.1,.85,16,1.1,.3);ball(S,P,xf([0,.6,0]),.12,1,1.25);
+ // a thin orbit around it, with one bright mark travelling the loop
+ const orb=a=>rotX([Math.cos(a)*.95,0,Math.sin(a)*.95],1.2);const m=Math.round(S.C*2.4);
+ for(let k=0;k<m;k++){const p=xf(orb(k/m*Math.PI*2)),q=P(p);if(k%2)plot(S,q[0],q[1],p[2],.32,.3,'.')}
+ const e0=S.t*1.4;for(let k=14;k>=0;k--){const p=xf(orb(e0-k*.05)),q=P(p);plot(S,q[0],q[1],p[2]-.02,1-k/15,1,k?(k<5?'+':'-'):'@')}};
+
+const FX={health:helix,phys:atom,comp:chip,soc:globe,logo,ridge,qmark};
 window.ASCIIFX={mount(root=document){for(const cv of root.querySelectorAll('canvas[data-ascii]')){if(cv.__it)continue;const fn=FX[cv.dataset.ascii];if(!fn)continue;
  add(cv,fn,{fs:+cv.dataset.fs||8,hover:cv.dataset.hover})}}};
 })();
