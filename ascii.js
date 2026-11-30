@@ -35,10 +35,6 @@ function draw(it){if(!it.ready)return;const {ctx,cols,rows,buf,tn,zb,chr}=it;buf
  if(!it.drag){it.yaw+=it.vy;it.pitch+=it.vp;it.vy*=.95;it.vp*=.95}it.hot+=((it.target>1?1:0)-it.hot)*.1;
  setLight(it.lx,it.ly);
  it.fn({t:it.t,C:cols,R:rows,b:buf,tn,zb,c:chr,a:it.cw/it.ch,it,q:it.q??1,yaw:it.yaw+it.ax*.25,pitch:it.pitch+it.ay*.2});
- // ripples from taps: a ring of bright characters spreading out
- const now=performance.now();it.rip=it.rip.filter(r=>now-r.t<1300);const asp=it.cw/it.ch;
- for(const r of it.rip){const age=(now-r.t)/1000,rad=age*Math.max(cols*asp,rows)*.5,fade=1-age/1.3;
-  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const d=Math.hypot((i-r.x)*asp,j-r.y);const w=Math.abs(d-rad);if(w<1.6){const k=j*cols+i;buf[k]=Math.max(buf[k],.35+.7*fade*(1-w/1.6));tn[k]=1;chr[k]=w<.6?'#':w<1.1?'+':'.'}}}
  setLight(-.55,-.65);
  const d=it.dpr,sh=it.sheet,gw=sh.gw,gh=sh.gh,src=sh.cv;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,it.cv.width,it.cv.height);
  const ox=(it.w-cols*it.cw)/2*d,oy=(it.h-rows*it.ch)/2*d,cw=it.cw*d,chh=it.ch*d,hot=it.hot>.5;
@@ -53,7 +49,14 @@ function draw(it){if(!it.ready)return;const {ctx,cols,rows,buf,tn,zb,chr}=it;buf
 let turn=0,scrollAt=0;addEventListener('scroll',()=>{scrollAt=performance.now()},{passive:true});
 const SLOW=innerWidth<760||(navigator.hardwareConcurrency||8)<=4;
 function loop(now){if(!running)return;
- const live=items.filter(it=>it.vis&&it.ready);
+ let live=items.filter(it=>it.vis&&it.ready);
+ // figures in a group (the four field panels) share one full-speed slot: the hovered one,
+ // or the one nearest the middle of the screen; the others move on a slow tick
+ const groups={};for(const it of live)if(it.group)(groups[it.group]=groups[it.group]||[]).push(it);
+ for(const g in groups){const list=groups[g];let lead=list.find(it=>it.target>1);
+  if(!lead){let best=1e9;for(const it of list){const r=it.cv.getBoundingClientRect();const d=Math.abs(r.top+r.height/2-innerHeight/2);if(d<best){best=d;lead=it}}}
+  for(const it of list)it.lead=it===lead}
+ live=live.filter(it=>!it.group||it.lead||now-(it.lastT||0)>(SLOW?700:400));
  if(live.length&&now-last>=(SLOW?40:30)){last=now;const budget=(now-scrollAt<160?2.5:SLOW?6:8);const t0=performance.now();
   for(let n=0;n<live.length;n++){const it=live[(turn+n)%live.length];if(n>0&&performance.now()-t0>budget)break;
    const dt=Math.min(.12,(now-(it.lastT||now))/1000);it.lastT=now;it.speed+=(it.target-it.speed)*Math.min(1,dt*2.4);it.t+=dt*it.speed;
@@ -64,20 +67,19 @@ function loop(now){if(!running)return;
  raf=requestAnimationFrame(loop)}
 function tick(){const any=!RM&&items.some(i=>i.vis);if(any&&!running){running=true;last=performance.now();raf=requestAnimationFrame(loop)}else if(!any&&running){running=false;cancelAnimationFrame(raf)}}
 
-function add(cv,fn,opt={}){const it={cv,fn,ctx:cv.getContext('2d'),base:opt.fs||8,speed:1,target:1,vis:false,slowN:0,q:SLOW?.6:1,t:opt.t0??(2+Math.random()*4),ax:0,ay:0,tx:0,ty:0,yaw:0,pitch:0,vy:0,vp:0,drag:false,hot:0,lx:-.55,ly:-.65,lt:[-.55,-.65],rip:[]};
+function add(cv,fn,opt={}){const it={cv,fn,ctx:cv.getContext('2d'),base:opt.fs||8,speed:1,target:1,vis:false,slowN:0,q:SLOW?.6:1,t:opt.t0??(2+Math.random()*4),ax:0,ay:0,tx:0,ty:0,yaw:0,pitch:0,vy:0,vp:0,drag:false,hot:0,lx:-.55,ly:-.65,lt:[-.55,-.65],group:opt.group||''};
  cv.__it=it;size(it);items.push(it);draw(it);
  new ResizeObserver(()=>{size(it);draw(it)}).observe(cv);io.observe(cv);
  const host=(opt.hover&&cv.closest(opt.hover))||cv;
  host.addEventListener('pointerenter',()=>it.target=2.2);
  host.addEventListener('pointerleave',()=>{it.target=1;it.tx=0;it.ty=0;it.lt=[-.55,-.65]});
  let lastX=0,lastY=0,moved=0;
- const cell=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left-(it.w-it.cols*it.cw)/2)/it.cw,(e.clientY-r.top-(it.h-it.rows*it.ch)/2)/it.ch]};
  cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();const nx=((e.clientX-r.left)/r.width-.5)*2,ny=((e.clientY-r.top)/r.height-.5)*2;it.tx=nx;it.ty=ny;
   // the light sits where the pointer is
   it.lt=[nx*1.4,ny*1.4];
   if(it.drag){const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);const k=Math.PI*1.6/Math.max(260,r.width);it.yaw+=dx*k;it.pitch+=dy*k;it.vy=dx*k;it.vp=dy*k}if(RM)draw(it)},{passive:true});
  cv.addEventListener('pointerdown',e=>{it.drag=true;lastX=e.clientX;lastY=e.clientY;moved=0;it.vy=it.vp=0;cv.closest('.fx')?.classList.add('dragging');if(cv.setPointerCapture&&e.isPrimary)cv.setPointerCapture(e.pointerId)});
- const up=e=>{if(!it.drag)return;it.drag=false;if(moved<6){const [x,y]=cell(e);it.rip.push({x,y,t:performance.now()});it.speed=3.2}if(RM)draw(it)};
+ const up=()=>{if(!it.drag)return;it.drag=false;if(RM)draw(it)};
  cv.addEventListener('pointerup',e=>{cv.closest('.fx')?.classList.remove('dragging');up(e)});cv.addEventListener('pointercancel',()=>{it.drag=false;cv.closest('.fx')?.classList.remove('dragging')});
  cv.addEventListener('dblclick',()=>{it.yaw=it.pitch=it.vy=it.vp=0});
  return it}
@@ -353,5 +355,5 @@ const ric=S=>{dust(S,30,13,.02);
 
 const FX={health:helix,phys:atom,comp:chip,soc:globe,logo,ridge,qmark,bldg,ric};
 window.ASCIIFX={mount(root=document){for(const cv of root.querySelectorAll('canvas[data-ascii]')){if(cv.__it)continue;const fn=FX[cv.dataset.ascii];if(!fn)continue;
- add(cv,fn,{fs:+cv.dataset.fs||8,hover:cv.dataset.hover})}}};
+ add(cv,fn,{fs:+cv.dataset.fs||8,hover:cv.dataset.hover,group:cv.dataset.group})}}};
 })();
