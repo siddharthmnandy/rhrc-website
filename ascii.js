@@ -6,7 +6,9 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const RAMP=" .`'-:;=+*ox#%&@$";
 const NR=RAMP.length-1;
 const items=[];let raf=0,last=0,running=false;
-const io=new IntersectionObserver(es=>{for(const e of es){const it=e.target.__it;if(it)it.vis=e.isIntersecting}tick()},{rootMargin:'80px'});
+// figures set themselves up the first time they come near the screen, not at page load
+const io=new IntersectionObserver(es=>{for(const e of es){const it=e.target.__it;if(!it)continue;it.vis=e.isIntersecting;
+ if(it.vis&&it.stale){it.stale=false;size(it);draw(it)}}tick()},{rootMargin:'200px'});
 
 // engine
 function size(it){const b=it.cv.getBoundingClientRect(),r={width:it.cv.clientWidth||b.width,height:it.cv.clientHeight||b.height};const dpr=Math.min(devicePixelRatio||1,1.5);it.dpr=dpr;it.w=r.width;it.h=r.height;
@@ -68,8 +70,8 @@ function loop(now){if(!running)return;
 function tick(){const any=!RM&&items.some(i=>i.vis);if(any&&!running){running=true;last=performance.now();raf=requestAnimationFrame(loop)}else if(!any&&running){running=false;cancelAnimationFrame(raf)}}
 
 function add(cv,fn,opt={}){const it={cv,fn,ctx:cv.getContext('2d'),base:opt.fs||8,speed:1,target:1,vis:false,slowN:0,q:SLOW?.6:1,t:opt.t0??(2+Math.random()*4),ax:0,ay:0,tx:0,ty:0,yaw:0,pitch:0,vy:0,vp:0,drag:false,hot:0,lx:-.55,ly:-.65,lt:[-.55,-.65],group:opt.group||''};
- cv.__it=it;size(it);items.push(it);draw(it);
- new ResizeObserver(()=>{size(it);draw(it)}).observe(cv);io.observe(cv);
+ cv.__it=it;it.stale=true;items.push(it);
+ new ResizeObserver(()=>{if(it.vis){size(it);draw(it)}else it.stale=true}).observe(cv);io.observe(cv);
  const host=(opt.hover&&cv.closest(opt.hover))||cv;
  host.addEventListener('pointerenter',()=>it.target=2.2);
  host.addEventListener('pointerleave',()=>{it.target=1;it.tx=0;it.ty=0;it.lt=[-.55,-.65]});

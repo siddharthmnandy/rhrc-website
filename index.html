@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RHRC | Regina High School Research Club</title>
 <meta name="description" content="The Regina High School Research Club (RHRC) is a student-led organization connecting Regina high school students with university researchers.">
@@ -25,11 +27,10 @@
 <meta name="twitter:image" content="https://siddharthmnandy.github.io/rhrc-website/og-image.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Regina High School Research Club","alternateName":"RHRC","url":"https://siddharthmnandy.github.io/rhrc-website/","logo":"https://siddharthmnandy.github.io/rhrc-website/apple-touch-icon.png","email":"rhrc.yqr@gmail.com","foundingDate":"2026","address":{"@type":"PostalAddress","addressLocality":"Regina","addressRegion":"SK","addressCountry":"CA"},"sameAs":["https://www.instagram.com/rhrc.yqr/","https://www.linkedin.com/company/regina-highschool-research-club-rhrc/"]}</script>
 <link rel="preload" as="image" href="img/welcome.webp" fetchpriority="high">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Montserrat;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/montserrat-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Montserrat;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/montserrat-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Montserrat;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/montserrat-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Montserrat;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/montserrat-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Montserrat;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/montserrat-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Montserrat;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/montserrat-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <style>
-:root{--vivid:#2f6bff;--vivid2:#5b8cff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;color-scheme:light dark;
+:root{--vivid:#2c66f5;--vivid2:#5b8cff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;color-scheme:light dark;
 --bg:light-dark(#ffffff,#071a36);--ink:light-dark(#0b1f3d,#eef4fc);--mut:light-dark(#4d607d,#a9bcd8);
 --cob:#004679;--navy:#0b274f;--tint:#24508a;
 --line:light-dark(#d3deec,#1f3c68);--soft:light-dark(#f2f6fb,#0b2142);--link:light-dark(#0a5a9c,#8cc2ff);--ease:cubic-bezier(.16,1,.3,1)}
@@ -500,7 +501,7 @@ section.page{display:none}section.page.on{display:block}
 .page.on .logo-xl .L{animation:letter .9s var(--ease) backwards}
 .page.on .logo-xl .L:nth-child(2){animation-delay:.08s}.page.on .logo-xl .L:nth-child(3){animation-delay:.16s}.page.on .logo-xl .L:nth-child(4){animation-delay:.24s}
 @keyframes letter{from{transform:translateY(46%) scaleY(.6);opacity:0}}
-.page.on .club{animation:up .8s .35s var(--ease) backwards}.page.on .hero h1{animation:up .9s .45s var(--ease) backwards}.page.on .hero p{animation:up .9s .55s var(--ease) backwards}.page.on .hero .row{animation:up .9s .65s var(--ease) backwards}
+.page.on .club{animation:up .8s .35s var(--ease) backwards}.page.on .hero h1{animation:slideup .9s .2s var(--ease) backwards}@keyframes slideup{from{translate:0 22px}}.page.on .hero p{animation:up .9s .55s var(--ease) backwards}.page.on .hero .row{animation:up .9s .65s var(--ease) backwards}
 @keyframes up{from{transform:translateY(16px);opacity:0}}
 @keyframes rise{from{transform:translateY(90px)}}
 .progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--vivid);transform-origin:left;transform:scaleX(0);z-index:40}
@@ -528,7 +529,7 @@ section.page{display:none}section.page.on{display:block}
 
 <header>
  <div class="bar">
-  <a class="brand" href="#home" aria-label="RHRC home"><svg viewBox="0 0 1054 381" aria-hidden="true"><use href="#rhrc"/></svg><span>Regina High School<br>Research Club</span></a>
+  <a class="brand" href="#home" aria-label="RHRC, Regina High School Research Club, home"><svg viewBox="0 0 1054 381" aria-hidden="true"><use href="#rhrc"/></svg><span>Regina High School<br>Research Club</span></a>
   <nav class="links" aria-label="Main"><a href="#research">Research</a><a href="#grants">Grants</a><a href="#team">Team</a><a href="#calendar">Calendar</a></nav>
   <div class="menu" id="menu">
    <button class="btn" id="menuBtn" aria-expanded="false" aria-controls="menuList"><span class="burger" aria-hidden="true"></span>Menu</button>
@@ -543,7 +544,7 @@ section.page{display:none}section.page.on{display:block}
 
 <main>
 <!-- HOME -->
-<section class="page" id="p-home">
+<section class="page on" id="p-home">
  <div class="hero">
   <canvas class="map" id="map" aria-hidden="true"></canvas>
   <div class="bento">
@@ -664,7 +665,7 @@ section.page{display:none}section.page.on{display:block}
 <section class="page" id="p-research">
  <div class="phead navy topo"><div class="wrap">
   <div><h1>From a question to a finished project</h1><p class="lead">Every member follows the same path, from learning the fundamentals to presenting original work.</p></div>
-  <figure class="duo"><img decoding="async" src="img/research-slide.webp" alt="An RHRC executive presenting the research and mentorship timeline" style="object-position:50% 35%"></figure>
+  <figure class="duo"><img loading="lazy" decoding="async" src="img/research-slide.webp" alt="An RHRC executive presenting the research and mentorship timeline" style="object-position:50% 35%"></figure>
  </div></div>
  <div class="band"><div class="wrap">
   <div class="track">
@@ -689,7 +690,7 @@ section.page{display:none}section.page.on{display:block}
 <section class="page" id="p-grants">
  <div class="phead navy topo"><div class="wrap">
   <div><h1>Free for students, funded by community</h1><p class="lead">Every dollar goes into research and programming for Regina students.</p></div>
-  <figure class="duo"><img decoding="async" src="img/crowd.webp" alt="Students mingling at an RHRC meeting"></figure>
+  <figure class="duo"><img loading="lazy" decoding="async" src="img/crowd.webp" alt="Students mingling at an RHRC meeting"></figure>
  </div></div>
  <div class="band"><div class="wrap cols">
   <div><h3>What funding covers</h3><p>Research materials, workshop supplies, guest speakers, and club-fair and science-fair costs.</p></div>
@@ -709,7 +710,7 @@ section.page{display:none}section.page.on{display:block}
 <section class="page" id="p-team">
  <div class="phead navy topo"><div class="wrap">
   <div><h1>Run by students, for students</h1><p class="lead">Twelve executives across events, outreach, finance, marketing and records, supported by a staff advisor.</p></div>
-  <figure class="duo"><img decoding="async" src="img/pool.webp" alt="RHRC executives laughing over a game of pool at a team social"></figure>
+  <figure class="duo"><img loading="lazy" decoding="async" src="img/pool.webp" alt="RHRC executives laughing over a game of pool at a team social"></figure>
  </div></div>
  <div class="band"><div class="wrap roster" id="teamList"></div></div>
 
@@ -802,9 +803,9 @@ section.page{display:none}section.page.on{display:block}
  <div class="legal"><span>© 2026 Regina High School Research Club</span><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a></div>
 </div></footer>
 
-<script src="sorter.js?v=2611300936"></script>
-<script src="ascii.js?v=2611300936"></script>
-<script src="vendor/lenis.min.js?v=2611300936" defer></script>
+<script src="sorter.js?v=2611301008"></script>
+<script src="ascii.js?v=2611301008"></script>
+<script src="vendor/lenis.min.js?v=2611301008" defer></script>
 <script>
 addEventListener('DOMContentLoaded',()=>{if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){window.lenis=new Lenis({duration:1.1,smoothWheel:true});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}});
 </script>
@@ -1011,7 +1012,9 @@ const MAP=(()=>{const cv=document.getElementById('map');if(!cv)return null;const
  const loop=now=>{const gap=now-scrollAt<160?90:innerWidth<760?50:33;
   if(now-lastDraw>=gap){lastDraw=now;const t=(now-t0)/1000;mx+=(tmx-mx)*.2;my+=(tmy-my)*.2;for(let i=ripples.length-1;i>=0;i--)if(t-ripples[i].t>5)ripples.splice(i,1);draw(t)}
   if(run)raf=requestAnimationFrame(loop)};
- const start=()=>{if(run||RM)return;run=true;raf=requestAnimationFrame(loop)};const stop=()=>{run=false;cancelAnimationFrame(raf)};
+ // the live terrain starts once the page has finished loading
+ let loaded=document.readyState==='complete';if(!loaded)addEventListener('load',()=>{loaded=true;setTimeout(()=>start(),300)},{once:true});
+ const start=()=>{if(run||RM||!loaded)return;run=true;raf=requestAnimationFrame(loop)};const stop=()=>{run=false;cancelAnimationFrame(raf)};
  size();draw(0);
  new ResizeObserver(()=>{size();draw((performance.now()-t0)/1000)}).observe(cv.parentElement);
  const hero=cv.parentElement;
@@ -1062,13 +1065,15 @@ const FIELDS=[
  // suggestions keep coming, picked from whichever field has the emptiest bar
  const extra=['Why do some people never catch colds?','Does caffeine change how fast we react?','Why do some kids get more allergies than others?','Does music help you remember what you study?','Could solar panels work through a Saskatchewan winter?','Can we teach a computer to spot potholes?','Can a phone app tell when a plant needs water?','Can AI predict when the bus will be late?','Why do people trust some news more than others?','Do part-time jobs change how students do in school?'];
  const byField={health:[],phys:[],comp:[],soc:[]};
- for(const q of [...extra,...FIELDS.flatMap(f=>f.ex)]){const f=window.RHRCSort?RHRCSort.sort(q).field:null;if(f in byField&&!byField[f].includes(q))byField[f].push(q)}
+ // sorting the sample questions waits until the browser is idle, so it never slows the first load
+ let sortedPool=false;const pool=()=>{if(sortedPool)return;sortedPool=true;for(const q of [...extra,...FIELDS.flatMap(f=>f.ex)]){const f=window.RHRCSort?RHRCSort.sort(q).field:null;if(f in byField&&!byField[f].includes(q))byField[f].push(q)}};
  const used=new Set();let turn=0;const tryBtn=document.querySelector('#askTry button');
- const nextTry=()=>{const counts=window.__tallyCounts||{};const keys=Object.keys(byField).filter(k=>byField[k].length);
+ const nextTry=()=>{pool();const counts=window.__tallyCounts||{};const keys=Object.keys(byField).filter(k=>byField[k].length);
   const low=Math.min(...keys.map(k=>counts[k]||0));const open=keys.filter(k=>(counts[k]||0)===low);const k=open[turn++%open.length];
   let left=byField[k].filter(q=>!used.has(q));if(!left.length){byField[k].forEach(q=>used.delete(q));left=byField[k]}
   const q=left[Math.floor(Math.random()*left.length)];tryBtn.textContent=q;tryBtn.dataset.q=q};
- nextTry();setInterval(()=>{if(document.activeElement!==inp&&!tryBtn.matches(':hover'))nextTry()},6000);
+ tryBtn.textContent=extra[0];tryBtn.dataset.q=extra[0];
+ (window.requestIdleCallback||setTimeout)(pool,{timeout:4000});setInterval(()=>{if(document.activeElement!==inp&&!tryBtn.matches(':hover'))nextTry()},6000);
  tryBtn.addEventListener('click',()=>{used.add(tryBtn.dataset.q);inp.value=tryBtn.dataset.q;form.requestSubmit()});
  form.addEventListener('submit',e=>{e.preventDefault();const q=inp.value.trim();
   const sorted=window.RHRCSort?RHRCSort.sort(q):{type:'open'};const reply=window.RHRCSort?RHRCSort.respond(sorted):{h:'That could become research in more than one field.',t:'',pin:true};
@@ -1133,7 +1138,7 @@ const JOURNEY=(()=>{const j=document.getElementById('journey');if(!j)return null
  lay();upd();addEventListener('resize',()=>{lay();upd()});return{upd,lay}})();
 
 // odometer
-{const odo=document.getElementById('odo');if(odo){for(const dd of odo.querySelectorAll('dd')){const n=dd.dataset.n,s=dd.dataset.s||'';dd.textContent='';dd.setAttribute('aria-label',n+s);
+{const odo=document.getElementById('odo');if(odo){for(const dd of odo.querySelectorAll('dd')){const n=dd.dataset.n,s=dd.dataset.s||'';dd.textContent='';{const t=document.createElement('span');t.className='sr';t.textContent=n+s;dd.append(t)}
   [...n].forEach(()=>{const c=document.createElement('span');c.className='col';c.setAttribute('aria-hidden','true');for(let d=0;d<10;d++){const x=document.createElement('span');x.textContent=d;c.append(x)}dd.append(c)});
   if(s){const x=document.createElement('span');x.textContent=s;x.setAttribute('aria-hidden','true');dd.append(x)}}
  const roll=()=>odo.querySelectorAll('dd').forEach(dd=>[...dd.dataset.n].forEach((ch,i)=>{const c=dd.querySelectorAll('.col')[i];c.style.transitionDelay=(i*.12)+'s';c.style.translate=`0 -${ch*1.15}em`}));
