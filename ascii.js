@@ -9,41 +9,62 @@ const items=[];let raf=0,last=0,running=false;
 const io=new IntersectionObserver(es=>{for(const e of es){const it=e.target.__it;if(it)it.vis=e.isIntersecting}tick()},{rootMargin:'80px'});
 
 // engine
-function size(it){const b=it.cv.getBoundingClientRect(),r={width:it.cv.clientWidth||b.width,height:it.cv.clientHeight||b.height};const dpr=Math.min(devicePixelRatio||1,2);it.dpr=dpr;it.w=r.width;it.h=r.height;
+function size(it){const b=it.cv.getBoundingClientRect(),r={width:it.cv.clientWidth||b.width,height:it.cv.clientHeight||b.height};const dpr=Math.min(devicePixelRatio||1,1.5);it.dpr=dpr;it.w=r.width;it.h=r.height;
  it.cv.width=Math.max(1,Math.round(r.width*dpr));it.cv.height=Math.max(1,Math.round(r.height*dpr));it.ctx.setTransform(dpr,0,0,dpr,0,0);
- it.fs=it.w<420?Math.max(Math.min(6.5,it.base),it.base-1):it.base;it.font=`600 ${it.fs}px ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace`;
+ it.fs=(it.w<420?Math.max(Math.min(6.5,it.base),it.base-1):it.base)+(it.boost||0);it.font=`600 ${it.fs}px ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace`;
  it.ctx.font=it.font;it.cw=it.ctx.measureText('M').width||it.fs*.6;it.ch=Math.round(it.fs*1.16*10)/10;
  it.cols=Math.max(0,Math.floor(it.w/it.cw));it.rows=Math.max(0,Math.floor(it.h/it.ch));const n=it.cols*it.rows;
- it.buf=new Float32Array(n);it.tn=new Float32Array(n);it.zb=new Float32Array(n);it.chr=new Array(n);it.glyphs=new Map();it.ready=it.cols>8&&it.rows>4}
+ it.buf=new Float32Array(n);it.tn=new Float32Array(n);it.zb=new Float32Array(n);it.chr=new Array(n);it.sheet=sheet(it);it.warm=4;it.ready=it.cols>8&&it.rows>4}
 
-// glyph atlas: every character in every tone is drawn once, then stamped
-function glyph(it,ch,lvl,tb,hot){const k=ch+lvl+'_'+tb+(hot?'h':'');let g=it.glyphs.get(k);if(g)return g;
- g=document.createElement('canvas');g.width=Math.ceil(it.cw*it.dpr)+1;g.height=Math.ceil(it.ch*it.dpr)+1;const x=g.getContext('2d');x.scale(it.dpr,it.dpr);x.font=it.font;x.textBaseline='top';
+// glyph atlas: every character in every tone is drawn once into one shared sheet per
+// text size, then stamped at its exact pixel size (no resampling, one image source)
+const SHEETS=new Map();const SC=64,SR=72;
+function sheet(it){const key=it.fs+'|'+it.dpr;let sh=SHEETS.get(key);if(sh)return sh;
+ const gw=Math.ceil(it.cw*it.dpr)+1,gh=Math.ceil(it.ch*it.dpr)+1;const cv=document.createElement('canvas');cv.width=gw*SC;cv.height=gh*SR;
+ const x=cv.getContext('2d');x.font=`600 ${it.fs*it.dpr}px ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace`;x.textBaseline='top';
+ sh={cv,x,gw,gh,slots:new Map(),n:0,fy:(it.ch-it.fs)/2*it.dpr};SHEETS.set(key,sh);return sh}
+function glyph(sh,ch,lvl,tb,hot){const k=ch+lvl+'_'+tb+(hot?'h':'');let g=sh.slots.get(k);if(g)return g;
+ if(sh.n>=SC*SR){sh.slots.clear();sh.n=0;sh.x.clearRect(0,0,sh.cv.width,sh.cv.height)}
+ const sx=(sh.n%SC)*sh.gw,sy=Math.floor(sh.n/SC)*sh.gh;sh.n++;
  const v=lvl/15,t=tb/4;const lo=hot?[70,130,255]:[86,128,196],hi=[255,255,255],mid=hot?[120,185,255]:[159,198,255];
  const col=t<.5?lo.map((c,i)=>c+(mid[i]-c)*t*2):mid.map((c,i)=>c+(hi[i]-c)*(t-.5)*2);
- x.fillStyle=`rgba(${col.map(Math.round).join(',')},${(.16+v*.84).toFixed(3)})`;x.fillText(ch,0,(it.ch-it.fs)/2);it.glyphs.set(k,g);return g}
+ sh.x.fillStyle=`rgba(${col.map(Math.round).join(',')},${(.16+v*.84).toFixed(3)})`;sh.x.fillText(ch,sx,sy+sh.fy);g=[sx,sy];sh.slots.set(k,g);return g}
 
 function draw(it){if(!it.ready)return;const {ctx,cols,rows,buf,tn,zb,chr}=it;buf.fill(0);tn.fill(.5);zb.fill(1e9);chr.fill(undefined);
  it.ax+=(it.tx-it.ax)*.12;it.ay+=(it.ty-it.ay)*.12;it.lx+=(it.lt[0]-it.lx)*.15;it.ly+=(it.lt[1]-it.ly)*.15;
  if(!it.drag){it.yaw+=it.vy;it.pitch+=it.vp;it.vy*=.95;it.vp*=.95}it.hot+=((it.target>1?1:0)-it.hot)*.1;
  setLight(it.lx,it.ly);
- it.fn({t:it.t,C:cols,R:rows,b:buf,tn,zb,c:chr,a:it.cw/it.ch,it,yaw:it.yaw+it.ax*.25,pitch:it.pitch+it.ay*.2});
+ it.fn({t:it.t,C:cols,R:rows,b:buf,tn,zb,c:chr,a:it.cw/it.ch,it,q:it.q??1,yaw:it.yaw+it.ax*.25,pitch:it.pitch+it.ay*.2});
  // ripples from taps: a ring of bright characters spreading out
  const now=performance.now();it.rip=it.rip.filter(r=>now-r.t<1300);const asp=it.cw/it.ch;
  for(const r of it.rip){const age=(now-r.t)/1000,rad=age*Math.max(cols*asp,rows)*.5,fade=1-age/1.3;
   for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const d=Math.hypot((i-r.x)*asp,j-r.y);const w=Math.abs(d-rad);if(w<1.6){const k=j*cols+i;buf[k]=Math.max(buf[k],.35+.7*fade*(1-w/1.6));tn[k]=1;chr[k]=w<.6?'#':w<1.1?'+':'.'}}}
  setLight(-.55,-.65);
- ctx.clearRect(0,0,it.w,it.h);const ox=(it.w-cols*it.cw)/2,oy=(it.h-rows*it.ch)/2;
- for(let k=0;k<buf.length;k++){const v=buf[k];if(v<.012)continue;const vv=Math.min(1,v);
-  const ch=chr[k]||RAMP[Math.max(1,Math.min(NR,Math.round(vv*NR)))];if(ch===' ')continue;
-  ctx.drawImage(glyph(it,ch,Math.round(vv*15),Math.round(Math.min(1,Math.max(0,tn[k]))*4),it.hot>.5),ox+(k%cols)*it.cw,oy+Math.floor(k/cols)*it.ch,it.cw+1/it.dpr,it.ch+1/it.dpr)}}
+ const d=it.dpr,sh=it.sheet,gw=sh.gw,gh=sh.gh,src=sh.cv;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,it.cv.width,it.cv.height);
+ const ox=(it.w-cols*it.cw)/2*d,oy=(it.h-rows*it.ch)/2*d,cw=it.cw*d,chh=it.ch*d,hot=it.hot>.5;
+ for(let k=0;k<buf.length;k++){const v=buf[k];if(v<.012)continue;const vv=v>1?1:v;
+  const ch=chr[k]||RAMP[Math.max(1,Math.min(NR,Math.round(vv*NR)))];if(ch===' '||ch==='\u00a0')continue;
+  const tt=tn[k];const g=glyph(sh,ch,Math.round(vv*15),Math.round((tt<0?0:tt>1?1:tt)*4),hot);const i=k%cols,j=(k-i)/cols;
+  ctx.drawImage(src,g[0],g[1],gw,gh,Math.round(ox+i*cw),Math.round(oy+j*chh),gw,gh)}}
 
-function loop(now){if(!running)return;const dt=Math.min(.05,(now-last)/1000);
- if(now-last>=(innerWidth<760?40:32)){last=now;for(const it of items)if(it.vis&&it.ready){it.speed+=(it.target-it.speed)*.08;it.t+=dt*it.speed;draw(it)}}
+// one shared clock: figures take turns inside a small time budget each frame,
+// each keeps its own time so motion speed stays right even when it skips a turn,
+// and the budget shrinks while the page is scrolling so scrolling stays smooth
+let turn=0,scrollAt=0;addEventListener('scroll',()=>{scrollAt=performance.now()},{passive:true});
+const SLOW=innerWidth<760||(navigator.hardwareConcurrency||8)<=4;
+function loop(now){if(!running)return;
+ const live=items.filter(it=>it.vis&&it.ready);
+ if(live.length&&now-last>=(SLOW?40:30)){last=now;const budget=(now-scrollAt<160?2.5:SLOW?6:8);const t0=performance.now();
+  for(let n=0;n<live.length;n++){const it=live[(turn+n)%live.length];if(n>0&&performance.now()-t0>budget)break;
+   const dt=Math.min(.12,(now-(it.lastT||now))/1000);it.lastT=now;it.speed+=(it.target-it.speed)*Math.min(1,dt*2.4);it.t+=dt*it.speed;
+   const s0=performance.now();draw(it);const c=Math.min(40,performance.now()-s0);if(it.warm>0)it.warm--;else it.cost=(it.cost||c)*.9+c*.1;
+   // a figure that keeps running slow on this device gets coarser characters (at most twice)
+   if(it.cost>(SLOW?5:7)&&++it.slowN>20){it.slowN=0;it.cost=0;if((it.q??1)>=1)it.q=.6;else if((it.boost||0)<2){it.boost=(it.boost||0)+1;size(it)}}else if(it.cost<=(SLOW?5:7))it.slowN=0}
+  turn=(turn+1)%Math.max(1,live.length)}
  raf=requestAnimationFrame(loop)}
 function tick(){const any=!RM&&items.some(i=>i.vis);if(any&&!running){running=true;last=performance.now();raf=requestAnimationFrame(loop)}else if(!any&&running){running=false;cancelAnimationFrame(raf)}}
 
-function add(cv,fn,opt={}){const it={cv,fn,ctx:cv.getContext('2d'),base:opt.fs||8,speed:1,target:1,vis:false,t:opt.t0??(2+Math.random()*4),ax:0,ay:0,tx:0,ty:0,yaw:0,pitch:0,vy:0,vp:0,drag:false,hot:0,lx:-.55,ly:-.65,lt:[-.55,-.65],rip:[]};
+function add(cv,fn,opt={}){const it={cv,fn,ctx:cv.getContext('2d'),base:opt.fs||8,speed:1,target:1,vis:false,slowN:0,q:SLOW?.6:1,t:opt.t0??(2+Math.random()*4),ax:0,ay:0,tx:0,ty:0,yaw:0,pitch:0,vy:0,vp:0,drag:false,hot:0,lx:-.55,ly:-.65,lt:[-.55,-.65],rip:[]};
  cv.__it=it;size(it);items.push(it);draw(it);
  new ResizeObserver(()=>{size(it);draw(it)}).observe(cv);io.observe(cv);
  const host=(opt.hover&&cv.closest(opt.hover))||cv;
@@ -87,7 +108,7 @@ const dust=(S,n,seed,sp=.04)=>{for(let k=0;k<n;k++){const h=Math.sin(k*91.7+seed
 const surf=(S,P,p,n,tone,amb=.05,kd=.72,ks=1,pw=36)=>{const q=P(p);const i=Math.round(q[0]),j=Math.round(q[1]);if(i<0||j<0||i>=S.C||j>=S.R)return;const k=j*S.C+i;
  if(p[2]>=S.zb[k])return;S.zb[k]=p[2];S.b[k]=Math.min(1.1,shadeN(n[0],n[1],n[2],amb,kd,ks,pw)+Math.pow(1-Math.abs(n[2]),3)*.22);S.tn[k]=tone;S.c[k]=undefined};
 // sweep a tube of radius r along a list of points
-const tube=(S,P,pts,r,tone,around,ks=1,amb=.05)=>{for(let k=0;k<pts.length;k++){const a=pts[Math.max(0,k-1)],b=pts[Math.min(pts.length-1,k+1)],c=pts[k];
+const tube=(S,P,pts,r,tone,around,ks=1,amb=.05)=>{const st=S.q<1?2:1;if(S.q<1)around=Math.max(4,Math.round(around*.7));for(let k=0;k<pts.length;k+=st){const a=pts[Math.max(0,k-1)],b=pts[Math.min(pts.length-1,k+1)],c=pts[k];
  const T=N3(b[0]-a[0],b[1]-a[1],b[2]-a[2]);let U=Math.abs(T[1])<.9?[0,1,0]:[1,0,0];
  let Nn=N3(T[1]*U[2]-T[2]*U[1],T[2]*U[0]-T[0]*U[2],T[0]*U[1]-T[1]*U[0]);const B=[T[1]*Nn[2]-T[2]*Nn[1],T[2]*Nn[0]-T[0]*Nn[2],T[0]*Nn[1]-T[1]*Nn[0]];
  for(let v=0;v<around;v++){const an=v/around*Math.PI*2,cv=Math.cos(an),sv=Math.sin(an);const n=[Nn[0]*cv+B[0]*sv,Nn[1]*cv+B[1]*sv,Nn[2]*cv+B[2]*sv];
