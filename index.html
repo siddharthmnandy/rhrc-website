@@ -332,6 +332,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .marq span i{font-style:normal;color:var(--vivid)}
 .marq .lane+.lane span i{-webkit-text-stroke:0;color:var(--vivid)}
 @keyframes marq{to{translate:-50% 0}}
+.skip{position:fixed;left:12px;top:-60px;z-index:200;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font:600 14px Inter,sans-serif;text-decoration:none;transition:top .2s}.skip:focus{top:12px}
+#main:focus{outline:none}
+.ask:focus-within{outline:2px solid #8fb4ff;outline-offset:3px}
 /* where we meet */
 .where{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;border-top:3px solid var(--ink);padding:30px 0 60px;margin-bottom:20px}
 .where-fig{position:relative;aspect-ratio:5/4;background:var(--navy);border-radius:18px;overflow:hidden;touch-action:pan-y;cursor:grab}
@@ -513,6 +516,7 @@ section.page{display:none}section.page.on{display:block}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="progress" id="prog" aria-hidden="true"></div>
 
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
@@ -542,7 +546,7 @@ section.page{display:none}section.page.on{display:block}
  </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 <!-- HOME -->
 <section class="page on" id="p-home">
  <div class="hero">
@@ -563,7 +567,7 @@ section.page{display:none}section.page.on{display:block}
    <button class="btn white" type="submit">Map it</button>
   </form>
   <div class="tally" id="tally" aria-label="Questions you have mapped, by field"></div>
-  <div class="answer" id="answer" aria-live="polite"><div>
+  <div class="answer" id="answer" aria-live="polite" inert><div>
    <p class="echo" id="ansEcho"></p>
    <h2 class="ans-h" id="ansField"></h2>
    <p id="ansText"></p>
@@ -605,14 +609,14 @@ section.page{display:none}section.page.on{display:block}
   <div>
    <h2>Research shouldn't wait until university</h2>
    <p class="statement">We give high school students the chance to explore their interests, build original projects, and work alongside university researchers, academics and industry professionals.</p>
-   <p class="lead">RHRC was founded in 2026. In our first term we grew to more than 45 student researchers, led by a student executive team of 12, with one goal: making academic research accessible to students in Regina and beyond. The club is supervised by a staff advisor at Campbell Collegiate.</p>
+   <p class="lead">RHRC was founded in 2026. In our first term we grew to more than 45 student researchers, led by a student executive team of <span data-exec>14</span>, with one goal: making academic research accessible to students in Regina and beyond. The club is supervised by a staff advisor at Campbell Collegiate.</p>
   </div>
   <figure class="duo" style="margin-top:8px"><img decoding="async" src="img/speaker-timeline.webp" alt="An RHRC executive presenting the research timeline at Launch Day" loading="lazy" style="object-position:68% 50%"><figcaption style="position:absolute;left:0;right:0;bottom:0;padding:14px 16px;color:#fff;background:linear-gradient(transparent,rgb(6 20 45/.7));z-index:1">Walking new members through the research timeline at Cohort 1 Launch Day</figcaption></figure>
  </div></div>
 
  <div class="band jband"><div class="wrap">
   <div class="head"><div><h2 style="margin:0 0 8px">The route from question to finding</h2><p class="lead" style="margin:0">Every member walks the same trail. Scroll to follow it.</p></div>
-   <dl class="odo" id="odo"><div><dt>Student researchers</dt><dd data-n="45" data-s="+">0</dd></div><div><dt>Executives</dt><dd data-n="12">0</dd></div><div><dt>Research fields</dt><dd data-n="4">0</dd></div></dl></div>
+   <dl class="odo" id="odo"><div><dt>Student researchers</dt><dd data-n="45" data-s="+">0</dd></div><div><dt>Executives</dt><dd data-n="14" data-exec-n>0</dd></div><div><dt>Research fields</dt><dd data-n="4">0</dd></div></dl></div>
   <div class="journey" id="journey">
    <svg class="trail" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs></defs>
     <path class="trail-bg" d="M20,240 C140,240 160,90 260,90 S400,210 500,200 S640,70 740,80 S900,40 980,38"/>
@@ -709,7 +713,7 @@ section.page{display:none}section.page.on{display:block}
 <!-- TEAM -->
 <section class="page" id="p-team">
  <div class="phead navy topo"><div class="wrap">
-  <div><h1>Run by students, for students</h1><p class="lead">Twelve executives across events, outreach, finance, marketing and records, supported by a staff advisor.</p></div>
+  <div><h1>Run by students, for students</h1><p class="lead"><span data-exec>14</span> student executives across events, outreach, finance, marketing and records, supported by a staff advisor.</p></div>
   <figure class="duo"><img loading="lazy" decoding="async" src="img/pool.webp" alt="RHRC executives laughing over a game of pool at a team social"></figure>
  </div></div>
  <div class="band"><div class="wrap roster" id="teamList"></div></div>
@@ -772,7 +776,7 @@ section.page{display:none}section.page.on{display:block}
 <!-- SCHOOLS & CONTACT -->
 <section class="page" id="p-contact"><div class="band"><div class="wrap">
  <h1 class="pg-h">Get involved</h1>
- <p class="lead" style="margin-bottom:44px">RHRC is open to high school students across Regina. Registration for new members opens soon, so email us and we'll send you the form as soon as it's live.</p>
+ <p class="lead" style="margin-bottom:44px">RHRC is open to high school students across Regina, and joining is free. Fill in our member sign-up form, or email us with any questions first.</p>
  <button class="mail-xl" id="mailXL" type="button" aria-label="Copy rhrc.yqr@gmail.com">rhrc.yqr<wbr>@gmail.com</button>
  <div class="mrow" style="margin-bottom:44px"><span class="meta"><span class="hov">Click</span><span class="tap">Tap</span> the address to copy it</span><a class="meta" href="mailto:rhrc.yqr@gmail.com">Or open your email app</a></div>
  <div class="split">
@@ -803,9 +807,9 @@ section.page{display:none}section.page.on{display:block}
  <div class="legal"><span>© 2026 Regina High School Research Club</span><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a></div>
 </div></footer>
 
-<script src="sorter.js?v=2611301008"></script>
-<script src="ascii.js?v=2611301008"></script>
-<script src="vendor/lenis.min.js?v=2611301008" defer></script>
+<script src="sorter.js?v=2612010958"></script>
+<script src="ascii.js?v=2612010958"></script>
+<script src="vendor/lenis.min.js?v=2612010958" defer></script>
 <script>
 addEventListener('DOMContentLoaded',()=>{if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){window.lenis=new Lenis({duration:1.1,smoothWheel:true});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}});
 </script>
@@ -841,6 +845,9 @@ const team=[
  ['Marketing Directors',[['Charles S.','',''],['Priyansh G.','',''],['Nora T.','','']]],
  ['Staff Advisor',[['Paul G.','','']]]
 ];
+// executive count everywhere on the site comes from the roster (everyone except founders and the staff advisor)
+{const n=team.filter(([g])=>g!=='Founders'&&g!=='Staff Advisor').reduce((t,[,ps])=>t+ps.length,0);
+ for(const el of document.querySelectorAll('[data-exec]'))el.textContent=n;for(const el of document.querySelectorAll('[data-exec-n]'))el.dataset.n=n}
 const ROLE1={'Founders':'Founder','President':'President','Event Directors':'Event Director','Secretaries':'Secretary','Outreach Directors':'Outreach Director','Treasurers':'Treasurer','Marketing Directors':'Marketing Director','Staff Advisor':'Staff Advisor, Campbell Collegiate'};
 const initials=n=>n.replace(/\./g,'').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
 const BLANK='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="17"/><path d="M16 92c3-19 17-30 34-30s31 11 34 30z"/></svg>';
@@ -941,7 +948,9 @@ nl.addEventListener('submit',e=>{
 const menu=document.getElementById('menu'),mb=document.getElementById('menuBtn');
 mb.onclick=e=>{e.stopPropagation();const o=menu.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
 document.addEventListener('click',()=>{menu.classList.remove('open');mb.setAttribute('aria-expanded','false')});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.classList.remove('open')});
+// skip link jumps keyboard focus to the content without touching the page address
+document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();const m=document.getElementById('main');m.focus({preventScroll:true});scrollTo(0,0)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){menu.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.focus()}});
 
 const hdr=document.querySelector('header'),prog=document.getElementById('prog'),dial=document.querySelector('.badge');
 const onScroll=()=>{const y=scrollY;hdr.classList.toggle('scrolled',y>10);const max=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${max>0?y/max:0})`;
@@ -1082,7 +1091,7 @@ const FIELDS=[
   const nice=q.charAt(0).toUpperCase()+q.slice(1)+(/[?.!]$/.test(q)?'':'?');const echo=document.getElementById('ansEcho');echo.textContent=reply.pin?`“${nice}”`:'';echo.hidden=!reply.pin;
   document.getElementById('ansField').textContent=reply.h;document.getElementById('ansText').textContent=reply.t;
   ans.classList.toggle('care',!!reply.care);document.getElementById('ansActs').hidden=!(reply.pin||reply.about);
-  ans.classList.add('open');document.getElementById('askTry').hidden=false;
+  ans.classList.add('open');ans.inert=false;document.getElementById('askTry').hidden=false;
   if(reply.pin){sorted.type==='field'&&window.__tallyAdd&&__tallyAdd(sorted.field);MAP&&MAP.pin(nice,sorted.type==='field'?sorted.fieldName:'Open question',r.left+r.width/2,r.top+r.height/2);toast('Your question is pinned to the map.');window.__qPulse&&__qPulse();nextTry();inp.value=''}
   else if(!reply.care)inp.select();
  });}
@@ -1182,7 +1191,7 @@ const show=(h,anchor)=>{document.title=meta[h][0];md.setAttribute('content',meta
  const fromRoute=cur!==null;cur=h;setTimeout(()=>window.__tsUpd&&__tsUpd(),30);onScroll();motion(fromRoute);parallax();if(h==='home'){window.__placeSeg&&__placeSeg();JOURNEY&&(JOURNEY.lay(),JOURNEY.upd())}};
 const route=()=>{let h=location.hash.slice(1)||'home';let anchor=null;
  if(!pages.includes(h)){anchor=document.getElementById(h);h=anchor&&anchor.closest('section.page')?anchor.closest('section.page').id.slice(2):'home'}
- menu.classList.remove('open');
+ menu.classList.remove('open');mb.setAttribute('aria-expanded','false');
  if(cur===h){if(anchor)window.lenis?lenis.scrollTo(anchor,{offset:-80}):anchor.scrollIntoView({behavior:reduce?'auto':'smooth'});return}
  if(cur&&!reduce){wipe.classList.remove('go');void wipe.offsetWidth;wipe.classList.add('go');setTimeout(()=>show(h,anchor),400)}else show(h,anchor)};
 window.addEventListener('hashchange',route);route();
