@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://siddharthmnandy.github.io/rhrc-website/sitemap.xml
+Sitemap: https://rhrcyqr.ca/sitemap.xml
